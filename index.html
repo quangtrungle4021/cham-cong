@@ -627,6 +627,12 @@ button{cursor:pointer;touch-action:manipulation}
 .late p{margin:0}.late p+p{margin-top:10px}
 #err{background:var(--warn);color:#fff;padding:14px 24px;font-size:20px;font-weight:600}
 /* 2.0 */
+#dPh{width:220px;height:220px;border-radius:50%;object-fit:cover;border:8px solid #fff;transform:scaleX(-1)}
+@media(max-height:800px){#dPh{width:140px;height:140px}}
+#pToday{display:flex;gap:10px;justify-content:center;width:min(680px,92vw);margin:0}.p4{flex:1 1 0;min-width:0;border:3px solid var(--line);border-radius:18px;background:var(--card);padding:8px 4px;font-size:30px;font-weight:800;color:var(--mut);line-height:1.15}.p4 small{display:block;font-size:17px;font-weight:600}.p4.i{border-color:var(--in);color:var(--in)}.p4.o{border-color:var(--out);color:var(--out)}
+@media(max-width:600px){.p4{font-size:20px}.p4 small{font-size:13px}}
+#camB{display:block;width:calc(100% - 48px);margin:10px 24px 0;border:3px solid #d97706;background:#fffbeb;color:#78350f;border-radius:18px;padding:12px 18px;font-size:20px;font-weight:800;text-align:start}
+.tile .dots{gap:6px;margin:1px 0}.tile .dots i{width:15px;height:15px}
 html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
 #kiosk header{padding:10px 24px;padding-top:calc(10px + env(safe-area-inset-top));flex-wrap:nowrap}
 #clock{font-size:60px}#today{font-size:22px;text-align:right}
@@ -635,8 +641,8 @@ html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:non
 #tag{background:#fde68a;color:#422006;font-size:15px;font-weight:800;border-radius:8px;padding:2px 10px;margin-left:12px;vertical-align:middle;letter-spacing:0}
 .hint{margin:8px 24px 0;font-size:20px}.knext{margin-top:10px!important;padding:8px 18px!important;font-size:20px!important}
 #grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:8px 24px 14px}
-/**/.tile{min-height:140px;padding:8px 6px 7px;gap:4px;border-radius:22px;justify-content:center;transition:transform .08s}
-.tile .face{width:72px;height:72px}.tile .ini{font-size:32px}
+/**/.tile{min-height:146px;padding:7px 6px 7px;gap:4px;border-radius:22px;justify-content:center;transition:transform .08s}
+.tile .face{width:66px;height:66px}.tile .ini{font-size:30px}
 .tile b{font-size:23px;line-height:1.15;overflow-wrap:anywhere}
 .tile .st{font-size:17px;font-weight:600;color:var(--mut);line-height:1.2}.tile .st.i{color:var(--in)}.tile .st.o{color:var(--out)}.tile .st.n{color:#a16207}
 .tile.i{border-color:var(--in)}
@@ -658,6 +664,7 @@ html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:non
 <main id="kiosk">
   <header><div><span id="clock">--:--</span><span id="tag" hidden>BẢN THỬ</span></div><div style="text-align:right"><div id="today"></div><div id="net" class="off"><i></i><span id="netT">Đang mở…</span></div></div></header>
   <div id="err" hidden></div>
+  <button id="camB" hidden></button>
   <button id="kNext" class="knext" hidden></button>
   <p class="hint" id="kHint">Chạm vào ảnh của mình để chấm công</p>
   <div id="grid"><p class="empty">Đang tải danh sách…</p></div>
@@ -807,7 +814,7 @@ html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:non
   <button class="no" id="dn2X">Huỷ</button>
 </section>
 <section id="done" class="ov" hidden>
-  <div id="dIcon" class="ok in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <img id="dPh" alt="" hidden><div id="dIcon" class="ok in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2 id="dName"></h2>
   <p id="dMsg"></p>
   <p id="dBig"></p>
@@ -1255,7 +1262,7 @@ details table{border-radius:0}
     }
     const h = L2.map((w) => {
       const c = cham[w.id] || {};
-      return '<button class="tile '.concat(tst2(c)[0] === "i" ? "i" : "", '" data-id="').concat(esc(w.id), '">').concat(av(w, "face"), "<b>").concat(esc(w.ten), '</b><span class="st ').concat(tst2(c)[0], '">').concat(tst2(c)[1], "</span></button>");
+      return '<button class="tile '.concat(tst2(c)[0] === "i" ? "i" : "", '" data-id="').concat(esc(w.id), '">').concat(av(w, "face"), "<b>").concat(esc(w.ten), '</b><span class="dots">').concat(SL.map((s) => '<i class="'.concat(c[s[0]] ? s[2] ? "di" : "do" : "", '"></i>')).join(""), '</span><span class="st ').concat(tst2(c)[0], '">').concat(tst2(c)[1], "</span></button>");
     }).join("");
     if (h !== kHtml) {
       kHtml = h;
@@ -1298,7 +1305,7 @@ details table{border-radius:0}
     const c = cham[id] || {};
     $("#pFace").innerHTML = av(w, "big");
     $("#pName").textContent = w.ten;
-    $("#pToday").textContent = SL.filter((s) => c[s[0]]).map((s) => s[1] + " " + c[s[0]]).join(" \xB7 ");
+    $("#pToday").innerHTML = SL.map((s) => '<span class="p4 '.concat(c[s[0]] ? s[2] ? "i" : "o" : "", '"><small>').concat(s[1], "</small>").concat(c[s[0]] || "\u2013", "</span>")).join("");
     let wn = c.lt && Date.now() - c.lt < 18e4 ? "V\u1EEBa ch\u1EA5m l\xFAc " + hm(new Date(c.lt)) + " r\u1ED3i" : "";
     if (!wn && loai(w) === "pt") {
       const ev = weekEval2(w, wkStart(today), wmap(w.id));
@@ -1344,6 +1351,8 @@ details table{border-radius:0}
     });
     return x;
   }, doneBg2 = function(c) {
+    $("#dPh").hidden = true;
+    $("#dIcon").hidden = false;
     const d = $("#done");
     d.className = "ov " + c;
   }, ngDone2 = function(w, icon, msg, lines, speech, big) {
@@ -1513,8 +1522,16 @@ details table{border-radius:0}
     };
     const md = w.cam === "no" ? "off" : w.cam === "yes" ? "all" : cfg.anhMode || "all";
     finish();
-    if (md === "all" || md === "rand" && Math.random() < 0.25) camSnap(w, k, today);
-    else camStop2();
+    if (md === "all" || md === "rand" && Math.random() < 0.25) {
+      delete camX[today + "_" + w.id + "_" + k];
+      const im = camT0 && Date.now() - camT0 > 400 ? camGrab2() : "";
+      if (im) {
+        camSave2(w, k, today, im);
+        $("#camv").className = "off";
+        clearTimeout(camOff);
+        camOff = setTimeout(camStop2, 2e4);
+      } else camSnap(w, k, today);
+    } else camStop2();
     $("#rTxt").textContent = "V\u1EEBa ch\u1EA5m: " + w.ten + " \xB7 " + s[1] + " " + t;
     $("#recent").hidden = false;
     clearTimeout(tm.r);
@@ -1525,46 +1542,106 @@ details table{border-radius:0}
     tm.r2 = setTimeout(() => {
       last = null;
     }, 6e4);
-  }, camStart2 = function() {
+  }, camNote2 = function() {
+    const b = $("#camB");
+    let k = false;
+    try {
+      k = CC.role().kiosk;
+    } catch (e) {
+    }
+    b.hidden = !k || camOk || (cfg.anhMode || "all") === "off";
+    b.textContent = camBad === "NotAllowedError" ? "\u{1F4F7} M\xE1y \u1EA3nh \u0111ang b\u1ECB ch\u1EB7n. Ch\u1EA1m v\xE0o \u0111\xE2y r\u1ED3i b\u1EA5m Cho ph\xE9p" : camBad ? "\u{1F4F7} M\xE1y \u1EA3nh ch\u01B0a ch\u1EA1y (" + camBad + "). Ch\u1EA1m v\xE0o \u0111\xE2y \u0111\u1EC3 b\u1EADt l\u1EA1i" : "\u{1F4F7} Ch\u1EA1m v\xE0o \u0111\xE2y \u0111\u1EC3 b\u1EADt m\xE1y \u1EA3nh, r\u1ED3i b\u1EA5m Cho ph\xE9p";
+  }, camStart2 = function(wait) {
     clearTimeout(camOff);
-    if (camS && camS.active) return Promise.resolve(true);
+    if (camLive()) return Promise.resolve(true);
     if (camP) return camP;
-    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return Promise.resolve(false);
-    camP = navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } }).then((s) => {
-      camS = s;
-      camBad = false;
-      const v = $("#camv");
-      v.srcObject = s;
-      v.hidden = false;
-      const p = v.play();
-      if (p && p.catch) p.catch(() => {
-      });
-      return true;
-    }).catch(() => {
-      camBad = true;
+    if (camS) camKill2();
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+      camBad = "kh\xF4ng h\u1ED7 tr\u1EE3";
+      camNote2();
+      return Promise.resolve(false);
+    }
+    let late = false, got = false, g;
+    try {
+      g = navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } });
+    } catch (e) {
+      g = Promise.reject(e);
+    }
+    const p = Promise.race([
+      g.then((s) => {
+        if (late) {
+          s.getTracks().forEach((t) => t.stop());
+          camOk = true;
+          camBad = "";
+          camNote2();
+          return false;
+        }
+        got = true;
+        camS = s;
+        camBad = "";
+        camOk = true;
+        const v = $("#camv");
+        v.srcObject = s;
+        v.hidden = false;
+        const q = v.play();
+        if (q && q.catch) q.catch(() => {
+        });
+        return true;
+      }),
+      new Promise((r) => setTimeout(() => {
+        if (got) return;
+        late = true;
+        camBad = camBad || "ch\u1EDD qu\xE1 l\xE2u";
+        camOk = false;
+        r(false);
+      }, wait || 7e3))
+    ]).catch((e) => {
+      camBad = e && e.name || "l\u1ED7i";
+      camOk = false;
       return false;
     }).then((r) => {
-      camP = null;
+      if (camP === p) camP = null;
+      camNote2();
       return r;
     });
-    return camP;
+    camP = p;
+    return p;
+  }, camGrab2 = function() {
+    const v = $("#camv");
+    if (!camLive() || v.readyState < 2 || !v.videoWidth) return "";
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 240;
+      const r = Math.min(v.videoWidth, v.videoHeight);
+      c.getContext("2d").drawImage(v, (v.videoWidth - r) / 2, (v.videoHeight - r) / 2, r, r, 0, 0, 240, 240);
+      const u = c.toDataURL("image/jpeg", 0.6);
+      return u.length < 1500 ? "" : u;
+    } catch (e) {
+      return "";
+    }
+  }, camSave2 = function(w, k, day, img) {
+    db.doc("anh/" + day + "_" + w.id + "_" + k).set({ ngay: day, nv: w.id, k, img, ts: Date.now() }).catch(() => {
+    });
+    if (last && last.w.id === w.id && last.k === k) {
+      $("#dPh").src = img;
+      $("#dPh").hidden = false;
+      $("#dIcon").hidden = true;
+    }
+  }, camKill2 = function() {
+    camT0 = 0;
+    const v = $("#camv");
+    v.hidden = true;
+    v.srcObject = null;
+    if (camS) {
+      camS.getTracks().forEach((t) => t.stop());
+      camS = null;
+    }
   }, camStop2 = function() {
     clearTimeout(camOff);
-    const kill = () => {
-      const v = $("#camv");
-      v.hidden = true;
-      v.srcObject = null;
-      if (camS) {
-        camS.getTracks().forEach((t) => t.stop());
-        camS = null;
-      }
-    };
-    if (camP) camP.then(kill);
-    else kill();
+    if (camP) camP.then(camKill2);
+    else camKill2();
   }, camWarm2 = function(w) {
-    if (viewOnly || camMode(w) === "off") {
-      return;
-    }
+    if (viewOnly || camMode(w) === "off") return;
     camStart2();
     camOff = setTimeout(camStop2, 3e4);
   }, skipPhoto2 = function(timeout) {
@@ -1586,8 +1663,8 @@ details table{border-radius:0}
     });
   }, undo2 = function() {
     if (!last || !db) return;
-    camTk++;
     const { w, k, prev, day } = last;
+    camX[day + "_" + w.id + "_" + k] = 1;
     const c = day === today ? cham[w.id] || {} : {};
     const patch = { [k]: prev, lt: 0, ["t_" + k]: 0, ["np_" + k]: 0 };
     logEdit2(day, w, k, last.t, prev, "C\xF4ng nh\xE2n b\u1EA5m l\u1EA1i");
@@ -2231,11 +2308,11 @@ details table{border-radius:0}
     window.scrollTo(0, 0);
   }, renderKioskBox2 = function() {
     const r = CC.role(), s = lastSt || {};
-    $("#kState").innerHTML = (r.kiosk ? '<b class="okc">M\xE1y n\xE0y l\xE0 m\xE1y ch\u1EA5m c\xF4ng.</b>' : "M\xE1y n\xE0y ch\u01B0a ph\u1EA3i m\xE1y ch\u1EA5m c\xF4ng.") + (r.kiosk ? "<br>" + (s.sw ? "\u2713 App \u0111\xE3 l\u01B0u trong m\xE1y, m\u1EDF \u0111\u01B0\u1EE3c khi m\u1EA5t m\u1EA1ng." : "\u0110ang l\u01B0u app v\xE0o m\xE1y, gi\u1EEF wifi\u2026") + (viVoice ? "" : "<br>Gi\u1ECDng \u0111\u1ECDc \u0111\xE3 l\u01B0u: " + preN + "/" + (preAll || "\u2026") + " c\xE2u.") + "<br>Ch\u1EDD g\u1EEDi: " + (s.q || 0) + " l\u1EA7n ch\u1EA5m, " + (s.qa || 0) + " \u1EA3nh.<br>M\xE1y \u1EA3nh: " + (camBad ? '<b class="miss">ch\u01B0a \u0111\u01B0\u1EE3c cho ph\xE9p</b>' : "b\u1EA5m Th\u1EED m\xE1y \u1EA3nh \u0111\u1EC3 ki\u1EC3m tra") + "." : "") + (s.rej ? '<br><b class="miss">' + s.rej + " m\u1EE5c m\xE1y ch\u1EE7 kh\xF4ng nh\u1EADn:</b> " + CC.rej().map((x) => esc((nv.find((w) => w.id === (x.data && x.data.nv)) || {}).ten || x.c) + " " + esc(x.data && x.data.ngay || "") + " (" + esc(x.ly || "") + ")").join("; ") + '<br><button class="btn alt" onclick="CC.rejRetry()">G\u1EEDi l\u1EA1i</button> <button class="btn alt" onclick="if(confirm(\'B\u1ECF c\xE1c m\u1EE5c n\xE0y?\'))CC.rejClear()">B\u1ECF</button>' : "");
+    $("#kState").innerHTML = (r.kiosk ? '<b class="okc">M\xE1y n\xE0y l\xE0 m\xE1y ch\u1EA5m c\xF4ng.</b>' : "M\xE1y n\xE0y ch\u01B0a ph\u1EA3i m\xE1y ch\u1EA5m c\xF4ng.") + (r.kiosk ? "<br>" + (s.sw ? "\u2713 App \u0111\xE3 l\u01B0u trong m\xE1y, m\u1EDF \u0111\u01B0\u1EE3c khi m\u1EA5t m\u1EA1ng." : "\u0110ang l\u01B0u app v\xE0o m\xE1y, gi\u1EEF wifi\u2026") + (viVoice ? "" : "<br>Gi\u1ECDng \u0111\u1ECDc \u0111\xE3 l\u01B0u: " + preN + "/" + (preAll || "\u2026") + " c\xE2u.") + "<br>Ch\u1EDD g\u1EEDi: " + (s.q || 0) + " l\u1EA7n ch\u1EA5m, " + (s.qa || 0) + " \u1EA3nh.<br>M\xE1y \u1EA3nh: " + (camOk ? '<b class="okc">\u0111ang ch\u1EA1y</b>' : camBad ? '<b class="miss">' + esc(camBad) + "</b>" : "b\u1EA5m Th\u1EED m\xE1y \u1EA3nh \u0111\u1EC3 b\u1EADt") + "." : "") + (s.rej ? '<br><b class="miss">' + s.rej + " m\u1EE5c m\xE1y ch\u1EE7 kh\xF4ng nh\u1EADn:</b> " + CC.rej().map((x) => esc((nv.find((w) => w.id === (x.data && x.data.nv)) || {}).ten || x.c) + " " + esc(x.data && x.data.ngay || "") + " (" + esc(x.ly || "") + ")").join("; ") + '<br><button class="btn alt" onclick="CC.rejRetry()">G\u1EEDi l\u1EA1i</button> <button class="btn alt" onclick="if(confirm(\'B\u1ECF c\xE1c m\u1EE5c n\xE0y?\'))CC.rejClear()">B\u1ECF</button>' : "");
   }, copy22 = function(t, m) {
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast2(m), () => prompt("Ch\xE9p link n\xE0y:", t));
   };
-  var eff = eff2, lateM = lateM2, forgots = forgots2, regOf = regOf2, weekEval = weekEval2, loi = loi2, phepPT = phepPT2, absPC = absPC2, absPT = absPT2, pcSum = pcSum2, shortPT = shortPT2, lates = lates2, toast = toast2, err = err2, beep = beep2, pickVoice = pickVoice2, ensureAC = ensureAC2, playB64 = playB642, phrases = phrases2, say = say2, show = show2, closeOv = closeOv2, autoClose = autoClose2, tick = tick2, active = active2, tst = tst2, renderK = renderK2, applyView = applyView2, setMode = setMode2, openPick = openPick2, guess = guess2, drawP = drawP2, ngSave = ngSave2, doneBg = doneBg2, ngDone = ngDone2, goOut = goOut2, backIn = backIn2, slotFor = slotFor2, needAsk = needAsk2, tapDir = tapDir2, save = save2, punch = punch2, camStart = camStart2, camStop = camStop2, camWarm = camWarm2, skipPhoto = skipPhoto2, logEdit = logEdit2, undo = undo2, subToday = subToday2, subDay = subDay2, anomalies = anomalies2, ptDay = ptDay2, renderLog = renderLog2, renderDay = renderDay2, copy = copy3, renderNv = renderNv2, shrink = shrink2, upd = upd2, saveCfg = saveCfg2, renderVoice = renderVoice2, absents = absents2, cc = cc2, openLich = openLich2, loadDraft = loadDraft2, renderLich = renderLich2, ftHtml = ftHtml2, myReqs = myReqs2, pcHtml = pcHtml2, plHtml = plHtml2, ptStat = ptStat2, ptHtml = ptHtml2, congHtml = congHtml2, renderLA = renderLA2, refreshL = refreshL2, pinDots = pinDots2, renderA = renderA2, dayCh = dayCh2, thieuTxt = thieuTxt2, left = left2, cls = cls2, fmtL = fmtL2, renderDon = renderDon2, drawDon = drawDon2, kNext = kNext2, openDon = openDon2, openRep = openRep2, whoPool = whoPool2, drawWho = drawWho2, drawSp = drawSp2, saveRep = saveRep2, drawPick = drawPick2, renderG = renderG2, renderSCh = renderSCh2, route = route2, renderKioskBox = renderKioskBox2, copy2 = copy22;
+  var eff = eff2, lateM = lateM2, forgots = forgots2, regOf = regOf2, weekEval = weekEval2, loi = loi2, phepPT = phepPT2, absPC = absPC2, absPT = absPT2, pcSum = pcSum2, shortPT = shortPT2, lates = lates2, toast = toast2, err = err2, beep = beep2, pickVoice = pickVoice2, ensureAC = ensureAC2, playB64 = playB642, phrases = phrases2, say = say2, show = show2, closeOv = closeOv2, autoClose = autoClose2, tick = tick2, active = active2, tst = tst2, renderK = renderK2, applyView = applyView2, setMode = setMode2, openPick = openPick2, guess = guess2, drawP = drawP2, ngSave = ngSave2, doneBg = doneBg2, ngDone = ngDone2, goOut = goOut2, backIn = backIn2, slotFor = slotFor2, needAsk = needAsk2, tapDir = tapDir2, save = save2, punch = punch2, camNote = camNote2, camStart = camStart2, camGrab = camGrab2, camSave = camSave2, camKill = camKill2, camStop = camStop2, camWarm = camWarm2, skipPhoto = skipPhoto2, logEdit = logEdit2, undo = undo2, subToday = subToday2, subDay = subDay2, anomalies = anomalies2, ptDay = ptDay2, renderLog = renderLog2, renderDay = renderDay2, copy = copy3, renderNv = renderNv2, shrink = shrink2, upd = upd2, saveCfg = saveCfg2, renderVoice = renderVoice2, absents = absents2, cc = cc2, openLich = openLich2, loadDraft = loadDraft2, renderLich = renderLich2, ftHtml = ftHtml2, myReqs = myReqs2, pcHtml = pcHtml2, plHtml = plHtml2, ptStat = ptStat2, ptHtml = ptHtml2, congHtml = congHtml2, renderLA = renderLA2, refreshL = refreshL2, pinDots = pinDots2, renderA = renderA2, dayCh = dayCh2, thieuTxt = thieuTxt2, left = left2, cls = cls2, fmtL = fmtL2, renderDon = renderDon2, drawDon = drawDon2, kNext = kNext2, openDon = openDon2, openRep = openRep2, whoPool = whoPool2, drawWho = drawWho2, drawSp = drawSp2, saveRep = saveRep2, drawPick = drawPick2, renderG = renderG2, renderSCh = renderSCh2, route = route2, renderKioskBox = renderKioskBox2, copy2 = copy22;
   const $ = (s) => document.querySelector(s);
   const p2 = (n) => String(n).padStart(2, "0");
   const ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
@@ -2445,37 +2522,54 @@ details table{border-radius:0}
   $("#pIn").onclick = () => tapDir2("in");
   $("#pOut").onclick = () => tapDir2("out");
   $("#pNo").onclick = closeOv2;
-  let camS = null, camP = null, camTk = 0, camOff = 0, camBad = false;
+  let camS = null, camP = null, camOff = 0, camBad = "", camOk = false, camX = {};
   const camMode = (w) => w.cam === "no" ? "off" : w.cam === "yes" ? "all" : cfg.anhMode || "all";
+  const camLive = () => {
+    const t = camS && camS.getVideoTracks()[0];
+    return !!(t && t.readyState === "live" && !t.muted);
+  };
+  let camT0 = 0;
+  $("#camv").addEventListener("playing", () => {
+    camT0 = Date.now();
+  });
   async function camSnap(w, k, day) {
-    const tk = ++camTk, sl = (ms) => new Promise((r) => setTimeout(r, ms));
-    let img = "";
+    const key = day + "_" + w.id + "_" + k, sl = (ms) => new Promise((r) => setTimeout(r, ms)), other = () => cur && cur.id !== w.id;
+    delete camX[key];
+    let img = "", ly = "";
     try {
       if (await camStart2()) {
         const v = $("#camv");
-        for (let i = 0; i < 30 && !(v.readyState >= 2 && v.videoWidth); i++) await sl(100);
-        await sl(500);
-        if (v.videoWidth && tk === camTk) {
-          const c = document.createElement("canvas");
-          c.width = c.height = 240;
-          const r = Math.min(v.videoWidth, v.videoHeight);
-          c.getContext("2d").drawImage(v, (v.videoWidth - r) / 2, (v.videoHeight - r) / 2, r, r, 0, 0, 240, 240);
-          img = c.toDataURL("image/jpeg", 0.6);
+        for (let i = 0; i < 40 && !(v.readyState >= 2 && v.videoWidth); i++) {
+          if (i === 15) {
+            const q = v.play();
+            if (q && q.catch) q.catch(() => {
+            });
+          }
+          await sl(100);
         }
-      }
+        await sl(700);
+        if (!v.videoWidth) ly = "kh\xF4ng c\xF3 h\xECnh";
+        else if (other()) ly = "ng\u01B0\u1EDDi kh\xE1c \u0111\xE3 ch\u1EA1m";
+        else {
+          img = camGrab2();
+          if (!img) ly = "h\xECnh tr\u1ED1ng";
+        }
+      } else ly = camBad;
     } catch (e) {
+      ly = e && e.name || "l\u1ED7i";
     }
-    if (tk !== camTk) return;
-    if (img.length > 1500) db.doc("anh/" + day + "_" + w.id + "_" + k).set({ ngay: day, nv: w.id, k, img, ts: Date.now() }).catch(() => {
-    });
+    if (camX[key]) return;
+    if (img) camSave2(w, k, day, img);
     else {
-      const p = { ["np_" + k]: 1 };
+      const p = { ["np_" + k]: 1, ["ly_" + k]: ly || "?" };
       if (day === today) cham[w.id] = Object.assign({}, cham[w.id], p);
       save2(day, w, p).catch(() => {
       });
     }
-    clearTimeout(camOff);
-    camOff = setTimeout(camStop2, 1200);
+    if (!other()) {
+      clearTimeout(camOff);
+      camOff = setTimeout(camStop2, 2e4);
+    }
   }
   $("#cSkip").onclick = () => skipPhoto2(false);
   $("#camIn").addEventListener("change", async (e) => {
@@ -3235,9 +3329,21 @@ details table{border-radius:0}
     h.className = "note" + (old ? " miss" : "");
     h.textContent = "iPad g\u1EEDi d\u1EEF li\u1EC7u l\u1EA7n cu\u1ED1i l\xFAc " + hm(d) + (ymd(d) === today ? "" : " ng\xE0y " + p2(d.getDate()) + "/" + p2(d.getMonth() + 1)) + (old ? ". iPad \u0111ang m\u1EA5t m\u1EA1ng ho\u1EB7c t\u1EAFt, s\u1ED1 li\u1EC7u c\xF3 th\u1EC3 thi\u1EBFu." : s.hb.q ? ". C\xF2n " + s.hb.q + " m\u1EE5c ch\u1EDD g\u1EEDi." : ".");
   };
-  setInterval(() => CC.status(), 5e3);
-  $("#kCam").onclick = () => camStart2().then((ok) => {
-    toast2(ok ? "M\xE1y \u1EA3nh ch\u1EA1y t\u1ED1t" : "Ch\u01B0a m\u1EDF \u0111\u01B0\u1EE3c m\xE1y \u1EA3nh");
+  setInterval(() => {
+    CC.status();
+    camNote2();
+  }, 5e3);
+  $("#camB").onclick = () => {
+    ensureAC2();
+    camStart2(2e4).then((ok) => {
+      toast2(ok ? "M\xE1y \u1EA3nh \u0111\xE3 b\u1EADt" : "Ch\u01B0a b\u1EADt \u0111\u01B0\u1EE3c m\xE1y \u1EA3nh: " + camBad);
+      setTimeout(() => {
+        if ($("#pick").hidden && $("#done").hidden) camStop2();
+      }, 2500);
+    });
+  };
+  $("#kCam").onclick = () => camStart2(2e4).then((ok) => {
+    toast2(ok ? "M\xE1y \u1EA3nh ch\u1EA1y t\u1ED1t" : "Ch\u01B0a m\u1EDF \u0111\u01B0\u1EE3c m\xE1y \u1EA3nh: " + camBad);
     renderKioskBox2();
     setTimeout(camStop2, 4e3);
   });
@@ -3302,11 +3408,7 @@ details table{border-radius:0}
     });
     subToday2();
     setTimeout(preloadTTS, 4e3);
-    setTimeout(() => {
-      if (CC.role().kiosk && (cfg.anhMode || "all") !== "off" && !camS) camStart2().then(() => {
-        if ($("#pick").hidden && $("#done").hidden) camStop2();
-      });
-    }, 1500);
+    setTimeout(camNote2, 800);
     const keep = (sn, o) => {
       for (const k in o) delete o[k];
       sn.docs.forEach((d2) => o[d2.id] = Object.assign({ id: d2.id }, d2.data()));
