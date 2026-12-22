@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chấm Công 2.0</title>
-<!-- build cc2-55837e4c -->
+<!-- build cc2-9e0c1f2d -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chấm Công 2.0">
@@ -1207,6 +1207,77 @@ details table{border-radius:0}
     });
     for (let i = 1; i <= 60; i++) add(L("muon", { phut: i, ten: "" }));
     return o;
+  }, audOpen2 = function() {
+    ensureAC2();
+    if (audOK || audBusy) return;
+    audBusy = true;
+    try {
+      aud.src = SIL;
+      const p = aud.play();
+      (p && p.then ? p : Promise.resolve()).then(() => {
+        audOK = true;
+      }, () => {
+      }).then(() => {
+        audBusy = false;
+      });
+    } catch (e) {
+      audBusy = false;
+    }
+  }, playEl2 = function(d) {
+    return new Promise((ok, no) => {
+      let done = false, z;
+      const fin = (f, v) => {
+        if (done) return;
+        done = true;
+        clearTimeout(z);
+        aud.onended = aud.onerror = aud.onplaying = null;
+        f(v);
+      };
+      aud.onended = () => fin(ok);
+      aud.onerror = () => fin(no, new Error("t\u1EC7p l\u1ED7i"));
+      aud.onplaying = () => {
+        clearTimeout(z);
+        z = setTimeout(() => fin(ok), 9e3);
+      };
+      z = setTimeout(() => fin(no, new Error("kh\xF4ng ph\xE1t \u0111\u01B0\u1EE3c")), 2500);
+      try {
+        aud.muted = false;
+        aud.volume = 1;
+        aud.src = d;
+        const p = aud.play();
+        if (p && p.catch) p.catch((e) => fin(no, e));
+      } catch (e) {
+        fin(no, e);
+      }
+    });
+  }, playAC2 = function(d) {
+    return new Promise((ok, no) => {
+      const z = setTimeout(() => no(new Error("c\xE2m")), 7e3);
+      try {
+        if (ac && ac.state === "closed") ac = null;
+        ensureAC2();
+        const bin = atob(d.split(",")[1]), u = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        const pr = ac.decodeAudioData(u.buffer, (b) => {
+          const s = ac.createBufferSource();
+          s.buffer = b;
+          s.connect(ac.destination);
+          s.onended = () => {
+            clearTimeout(z);
+            ok();
+          };
+          s.start(0);
+        }, () => {
+          clearTimeout(z);
+          no(new Error("t\u1EC7p l\u1ED7i"));
+        });
+        if (pr && pr.catch) pr.catch(() => {
+        });
+      } catch (e) {
+        clearTimeout(z);
+        no(e);
+      }
+    });
   }, say2 = function(t) {
     if (cfg.giong === false || !t) return;
     try {
@@ -1463,7 +1534,7 @@ details table{border-radius:0}
     $("#dUndo").hidden = false;
     const t = hm(/* @__PURE__ */ new Date()), c = cham[w.id] || {}, prev = c[k] || "", s = SL.find((x2) => x2[0] === k);
     const mth = today.slice(0, 7), fb = loi2(w, monDocs(w.id), mth, wmap(w.id));
-    const patch = { [k]: t, lt: Date.now(), ["t_" + k]: Date.now(), ["np_" + k]: 0 };
+    const patch = { [k]: t, lt: Date.now(), am: audLast, ["t_" + k]: Date.now(), ["np_" + k]: 0 };
     const x = cham[w.id] = Object.assign({}, c, patch, { ngay: today, nv: w.id });
     (mon[w.id] = mon[w.id] || {})[today] = x;
     (wkd[w.id] = wkd[w.id] || {})[today] = x;
@@ -2309,11 +2380,11 @@ details table{border-radius:0}
     window.scrollTo(0, 0);
   }, renderKioskBox2 = function() {
     const r = CC.role(), s = lastSt || {};
-    $("#kState").innerHTML = (r.kiosk ? '<b class="okc">M\xE1y n\xE0y l\xE0 m\xE1y ch\u1EA5m c\xF4ng.</b>' : "M\xE1y n\xE0y ch\u01B0a ph\u1EA3i m\xE1y ch\u1EA5m c\xF4ng.") + (r.kiosk ? "<br>" + (s.sw ? "\u2713 App \u0111\xE3 l\u01B0u trong m\xE1y, m\u1EDF \u0111\u01B0\u1EE3c khi m\u1EA5t m\u1EA1ng." : "\u0110ang l\u01B0u app v\xE0o m\xE1y, gi\u1EEF wifi\u2026") + (viVoice ? "" : "<br>Gi\u1ECDng \u0111\u1ECDc \u0111\xE3 l\u01B0u: " + preN + "/" + (preAll || "\u2026") + " c\xE2u.") + "<br>Ch\u1EDD g\u1EEDi: " + (s.q || 0) + " l\u1EA7n ch\u1EA5m, " + (s.qa || 0) + " \u1EA3nh.<br>M\xE1y \u1EA3nh: " + (camOk ? '<b class="okc">\u0111ang ch\u1EA1y</b>' : camBad ? '<b class="miss">' + esc(camBad) + "</b>" : "b\u1EA5m Th\u1EED m\xE1y \u1EA3nh \u0111\u1EC3 b\u1EADt") + "." : "") + (s.rej ? '<br><b class="miss">' + s.rej + " m\u1EE5c m\xE1y ch\u1EE7 kh\xF4ng nh\u1EADn:</b> " + CC.rej().map((x) => esc((nv.find((w) => w.id === (x.data && x.data.nv)) || {}).ten || x.c) + " " + esc(x.data && x.data.ngay || "") + " (" + esc(x.ly || "") + ")").join("; ") + '<br><button class="btn alt" onclick="CC.rejRetry()">G\u1EEDi l\u1EA1i</button> <button class="btn alt" onclick="if(confirm(\'B\u1ECF c\xE1c m\u1EE5c n\xE0y?\'))CC.rejClear()">B\u1ECF</button>' : "");
+    $("#kState").innerHTML = (r.kiosk ? '<b class="okc">M\xE1y n\xE0y l\xE0 m\xE1y ch\u1EA5m c\xF4ng.</b>' : "M\xE1y n\xE0y ch\u01B0a ph\u1EA3i m\xE1y ch\u1EA5m c\xF4ng.") + (r.kiosk ? "<br>" + (s.sw ? "\u2713 App \u0111\xE3 l\u01B0u trong m\xE1y, m\u1EDF \u0111\u01B0\u1EE3c khi m\u1EA5t m\u1EA1ng." : "\u0110ang l\u01B0u app v\xE0o m\xE1y, gi\u1EEF wifi\u2026") + (viVoice ? "" : "<br>Gi\u1ECDng \u0111\u1ECDc \u0111\xE3 l\u01B0u: " + preN + "/" + (preAll || "\u2026") + " c\xE2u.") + "<br>Ph\xE1t ti\u1EBFng l\u1EA7n cu\u1ED1i: " + (audLast === "ok" ? '<b class="okc">t\u1ED1t</b>' : esc(audLast || "ch\u01B0a ph\xE1t")) + ".<br>Ch\u1EDD g\u1EEDi: " + (s.q || 0) + " l\u1EA7n ch\u1EA5m, " + (s.qa || 0) + " \u1EA3nh.<br>M\xE1y \u1EA3nh: " + (camOk ? '<b class="okc">\u0111ang ch\u1EA1y</b>' : camBad ? '<b class="miss">' + esc(camBad) + "</b>" : "b\u1EA5m Th\u1EED m\xE1y \u1EA3nh \u0111\u1EC3 b\u1EADt") + "." : "") + (s.rej ? '<br><b class="miss">' + s.rej + " m\u1EE5c m\xE1y ch\u1EE7 kh\xF4ng nh\u1EADn:</b> " + CC.rej().map((x) => esc((nv.find((w) => w.id === (x.data && x.data.nv)) || {}).ten || x.c) + " " + esc(x.data && x.data.ngay || "") + " (" + esc(x.ly || "") + ")").join("; ") + '<br><button class="btn alt" onclick="CC.rejRetry()">G\u1EEDi l\u1EA1i</button> <button class="btn alt" onclick="if(confirm(\'B\u1ECF c\xE1c m\u1EE5c n\xE0y?\'))CC.rejClear()">B\u1ECF</button>' : "");
   }, copy22 = function(t, m) {
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast2(m), () => prompt("Ch\xE9p link n\xE0y:", t));
   };
-  var eff = eff2, lateM = lateM2, forgots = forgots2, regOf = regOf2, weekEval = weekEval2, loi = loi2, phepPT = phepPT2, absPC = absPC2, absPT = absPT2, pcSum = pcSum2, shortPT = shortPT2, lates = lates2, toast = toast2, err = err2, beep = beep2, pickVoice = pickVoice2, ensureAC = ensureAC2, playB64 = playB642, phrases = phrases2, say = say2, show = show2, closeOv = closeOv2, autoClose = autoClose2, tick = tick2, active = active2, tst = tst2, renderK = renderK2, applyView = applyView2, setMode = setMode2, openPick = openPick2, guess = guess2, drawP = drawP2, ngSave = ngSave2, doneBg = doneBg2, ngDone = ngDone2, goOut = goOut2, backIn = backIn2, slotFor = slotFor2, needAsk = needAsk2, tapDir = tapDir2, save = save2, punch = punch2, camNote = camNote2, camStart = camStart2, camGrab = camGrab2, camSave = camSave2, camKill = camKill2, camStop = camStop2, camWarm = camWarm2, skipPhoto = skipPhoto2, logEdit = logEdit2, undo = undo2, subToday = subToday2, subDay = subDay2, anomalies = anomalies2, ptDay = ptDay2, renderLog = renderLog2, renderDay = renderDay2, copy = copy3, renderNv = renderNv2, shrink = shrink2, upd = upd2, saveCfg = saveCfg2, renderVoice = renderVoice2, absents = absents2, cc = cc2, openLich = openLich2, loadDraft = loadDraft2, renderLich = renderLich2, ftHtml = ftHtml2, myReqs = myReqs2, pcHtml = pcHtml2, plHtml = plHtml2, ptStat = ptStat2, ptHtml = ptHtml2, congHtml = congHtml2, renderLA = renderLA2, refreshL = refreshL2, pinDots = pinDots2, renderA = renderA2, dayCh = dayCh2, thieuTxt = thieuTxt2, left = left2, cls = cls2, fmtL = fmtL2, renderDon = renderDon2, drawDon = drawDon2, kNext = kNext2, openDon = openDon2, openRep = openRep2, whoPool = whoPool2, drawWho = drawWho2, drawSp = drawSp2, saveRep = saveRep2, drawPick = drawPick2, renderG = renderG2, renderSCh = renderSCh2, route = route2, renderKioskBox = renderKioskBox2, copy2 = copy22;
+  var eff = eff2, lateM = lateM2, forgots = forgots2, regOf = regOf2, weekEval = weekEval2, loi = loi2, phepPT = phepPT2, absPC = absPC2, absPT = absPT2, pcSum = pcSum2, shortPT = shortPT2, lates = lates2, toast = toast2, err = err2, beep = beep2, pickVoice = pickVoice2, ensureAC = ensureAC2, playB64 = playB642, phrases = phrases2, audOpen = audOpen2, playEl = playEl2, playAC = playAC2, say = say2, show = show2, closeOv = closeOv2, autoClose = autoClose2, tick = tick2, active = active2, tst = tst2, renderK = renderK2, applyView = applyView2, setMode = setMode2, openPick = openPick2, guess = guess2, drawP = drawP2, ngSave = ngSave2, doneBg = doneBg2, ngDone = ngDone2, goOut = goOut2, backIn = backIn2, slotFor = slotFor2, needAsk = needAsk2, tapDir = tapDir2, save = save2, punch = punch2, camNote = camNote2, camStart = camStart2, camGrab = camGrab2, camSave = camSave2, camKill = camKill2, camStop = camStop2, camWarm = camWarm2, skipPhoto = skipPhoto2, logEdit = logEdit2, undo = undo2, subToday = subToday2, subDay = subDay2, anomalies = anomalies2, ptDay = ptDay2, renderLog = renderLog2, renderDay = renderDay2, copy = copy3, renderNv = renderNv2, shrink = shrink2, upd = upd2, saveCfg = saveCfg2, renderVoice = renderVoice2, absents = absents2, cc = cc2, openLich = openLich2, loadDraft = loadDraft2, renderLich = renderLich2, ftHtml = ftHtml2, myReqs = myReqs2, pcHtml = pcHtml2, plHtml = plHtml2, ptStat = ptStat2, ptHtml = ptHtml2, congHtml = congHtml2, renderLA = renderLA2, refreshL = refreshL2, pinDots = pinDots2, renderA = renderA2, dayCh = dayCh2, thieuTxt = thieuTxt2, left = left2, cls = cls2, fmtL = fmtL2, renderDon = renderDon2, drawDon = drawDon2, kNext = kNext2, openDon = openDon2, openRep = openRep2, whoPool = whoPool2, drawWho = drawWho2, drawSp = drawSp2, saveRep = saveRep2, drawPick = drawPick2, renderG = renderG2, renderSCh = renderSCh2, route = route2, renderKioskBox = renderKioskBox2, copy2 = copy22;
   const $ = (s) => document.querySelector(s);
   const p2 = (n) => String(n).padStart(2, "0");
   const ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
@@ -2444,13 +2515,23 @@ details table{border-radius:0}
       const P = phrases2();
       preAll = P.length;
       preN = 0;
+      let miss = 0;
       for (const t of P) {
-        if (TTSC[t] || await CC.tts.get(t)) {
+        if (TTSC[t]) {
+          preN++;
+          continue;
+        }
+        const h = await CC.tts.get(t);
+        if (h) {
+          if (h.length < 6e4) TTSC[t] = h;
           preN++;
           continue;
         }
         const d = await ttsGet(t);
-        if (!d) break;
+        if (!d) {
+          if (++miss > 3) break;
+          continue;
+        }
         preN++;
         await new Promise((r) => setTimeout(r, 700));
       }
@@ -2462,36 +2543,41 @@ details table{border-radius:0}
     if (preN < preAll || !preAll) preloadTTS();
   }, 6e4);
   let sayTk = 0;
+  const SIL = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+  const aud = new Audio();
+  aud.setAttribute("playsinline", "");
+  aud.preload = "auto";
+  let audOK = false, audBusy = false, audLast = "";
+  document.addEventListener("click", audOpen2, true);
+  document.addEventListener("touchend", audOpen2, true);
   async function sayNet(t) {
     const tk = ++sayTk;
-    const L0 = await Promise.all(parts(t).map(ttsGet));
-    if (tk !== sayTk) return;
-    ensureAC2();
-    for (const d of L0) {
-      if (!d || tk !== sayTk) continue;
-      await new Promise((r) => {
-        let z = setTimeout(r, 6e3);
-        const end = () => {
-          clearTimeout(z);
-          r();
-        };
-        try {
-          const bin = atob(d.split(",")[1]), u = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-          const pr = ac.decodeAudioData(u.buffer, (b) => {
-            const s = ac.createBufferSource();
-            s.buffer = b;
-            s.connect(ac.destination);
-            s.onended = end;
-            s.start(0);
-          }, end);
-          if (pr && pr.catch) pr.catch(() => {
-          });
-        } catch (e) {
-          end();
-        }
-      });
+    try {
+      aud.pause();
+    } catch (e) {
     }
+    const L0 = parts(t).map((x) => Promise.race([ttsGet(x), new Promise((r) => setTimeout(() => r(null), 6e3))]));
+    let n = 0;
+    for (const q of L0) {
+      const d = await q;
+      if (tk !== sayTk) return;
+      if (!d) continue;
+      n++;
+      try {
+        await playEl2(d);
+        audLast = "ok";
+      } catch (e) {
+        if (tk !== sayTk) return;
+        const m = e && e.name !== "Error" && e.name || e && e.message || "?";
+        try {
+          await playAC2(d);
+          audLast = "du phong (" + m + ")";
+        } catch (e2) {
+          audLast = "loi: " + m + " / " + (e2 && e2.message);
+        }
+      }
+    }
+    if (!n) audLast = "loi: chua tai duoc giong";
   }
   tick2();
   setInterval(tick2, 1e4);
