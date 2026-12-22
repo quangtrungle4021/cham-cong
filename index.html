@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chấm Công 2.0</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chấm Công 2.0">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:'Be Vietnam Pro';font-weight:400;font-display:swap;src:url(v400.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-weight:400;font-display:swap;src:url(l400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Be Vietnam Pro';font-weight:600;font-display:swap;src:url(v600.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-weight:600;font-display:swap;src:url(l600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-display:swap;src:url(v800.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-display:swap;src:url(l800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;--bg:#eef2f9;--card:#fff;--ink:#0f172a;--mut:#56607a;--pri:#1746d1;--pri2:#0f2f8f;--in:#0b8a49;--out:#d9480f;--line:#d7deeb;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1020;--card:#151d33;--ink:#edf1fa;--mut:#9ba7c0;--pri:#3d6bff;--pri2:#13225a;--in:#22b866;--out:#ff6a2b;--line:#273250;--warn:#ff7b6b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1020;--card:#151d33;--ink:#edf1fa;--mut:#9ba7c0;--pri:#3d6bff;--pri2:#13225a;--in:#22b866;--out:#ff6a2b;--line:#273250;--warn:#ff7b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--out);outline-offset:2px}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(() => {
+  var _a;
+  for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
+    let i = 0, p = c;
+    while (p = p.previousElementSibling) i += p.colSpan;
+    c.dataset.l = ((_a = c.closest("table").rows[0].cells[i]) == null ? void 0 : _a.textContent) || "";
+  }
+}).observe(document, { childList: true, subtree: true });
+</script>
+<script>(function() {
+  const LS0 = (() => {
+    try {
+      return window.localStorage;
+    } catch (e) {
+      return null;
+    }
+  })(), SS0 = (() => {
+    try {
+      return window.sessionStorage;
+    } catch (e) {
+      return null;
+    }
+  })();
+  const st = (o) => ({ get: (k) => {
+    try {
+      return o.getItem(k) || "";
+    } catch (e) {
+      return "";
+    }
+  }, set: (k, v) => {
+    try {
+      v ? o.setItem(k, v) : o.removeItem(k);
+    } catch (e) {
+    }
+  } });
+  const ls = st(LS0), ss = st(SS0);
+  let idbP = null;
+  function idb() {
+    if (idbP) return idbP;
+    idbP = new Promise((ok2, no) => {
+      let r;
+      try {
+        r = indexedDB.open("cc2", 1);
+      } catch (e) {
+        return no(e);
+      }
+      r.onupgradeneeded = () => {
+        const d = r.result;
+        d.createObjectStore("kv");
+        d.createObjectStore("q");
+        d.createObjectStore("tts");
+      };
+      r.onsuccess = () => {
+        const d = r.result;
+        d.onclose = () => {
+          idbP = null;
+        };
+        d.onversionchange = () => {
+          d.close();
+          idbP = null;
+        };
+        ok2(d);
+      };
+      r.onerror = () => no(r.error);
+      setTimeout(() => no(new Error("idb")), 8e3);
+    });
+    idbP.catch(() => {
+      idbP = null;
+    });
+    return idbP;
+  }
+  async function tx(store, mode, fn, again2) {
+    try {
+      const d = await idb();
+      return await new Promise((ok2, no) => {
+        const t = d.transaction(store, mode), r = fn(t.objectStore(store));
+        t.oncomplete = () => ok2(r && r.result);
+        t.onerror = t.onabort = () => no(t.error || new Error("idb"));
+      });
+    } catch (e) {
+      idbP = null;
+      if (again2) throw e;
+      return tx(store, mode, fn, true);
+    }
+  }
+  const kvGet = (k) => tx("kv", "readonly", (s) => s.get(k)).catch(() => void 0), kvSet = (k, v) => tx("kv", "readwrite", (s) => s.put(v, k)).catch(() => {
+  });
+  const conf = { s: "", k: "" };
+  const parse = (h) => {
+    const o = {};
+    String(h || "").replace(/^#/, "").split("&").forEach((p) => {
+      const i = p.indexOf("=");
+      if (i > 0) o[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1));
+    });
+    return o;
+  };
+  const okS = (s) => /^[\w-]{20,200}$/.test(s || ""), okK = (k) => /^[0-9a-f-]{20,40}$/i.test(k || "");
+  const h0 = parse(location.hash);
+  try {
+    Object.assign(conf, JSON.parse(ls.get("cc2_conf") || "{}"));
+  } catch (e) {
+  }
+  if (okS(h0.s)) {
+    if (conf.s && conf.s !== h0.s) conf.k = "";
+    conf.s = h0.s;
+  }
+  if (okK(h0.k)) conf.k = h0.k;
+  const saveConf = () => {
+    ls.set("cc2_conf", JSON.stringify(conf));
+    kvSet("conf", { s: conf.s, k: conf.k });
+  };
+  const homeHash = () => conf.s ? "#s=" + conf.s + (conf.k ? "&k=" + conf.k : "") : "#";
+  const T = () => ({ k: conf.k, a: ss.get("cc_admin") });
+  async function RUN(fn) {
+    const a = [].slice.call(arguments, 1);
+    if (!conf.s) {
+      const e = new Error("Ch\u01B0a c\xF3 link m\xE1y ch\u1EE7");
+      e.net = true;
+      throw e;
+    }
+    const ctl = window.AbortController ? new AbortController() : null;
+    let to;
+    try {
+      const p = fetch("https://script.google.com/macros/s/" + conf.s + "/exec", { method: "POST", body: JSON.stringify({ fn, t: T(), a }), credentials: "omit", redirect: "follow", signal: ctl ? ctl.signal : void 0 }).then((r) => r.text());
+      const tx2 = await Promise.race([p, new Promise((_, no) => {
+        to = setTimeout(() => {
+          no(new Error("Qu\xE1 l\xE2u"));
+          if (ctl) ctl.abort();
+        }, 45e3);
+      })]);
+      let j;
+      try {
+        j = JSON.parse(tx2);
+      } catch (e) {
+        throw new Error("M\xE1y ch\u1EE7 ch\u01B0a tr\u1EA3 l\u1EDDi");
+      }
+      if (j.err) {
+        const e = new Error(j.err);
+        e.srv = true;
+        e.deny = !!j.deny;
+        throw e;
+      }
+      return j.r;
+    } catch (e) {
+      if (!e.srv) e.net = true;
+      throw e;
+    } finally {
+      clearTimeout(to);
+    }
+  }
+  const REMOTE = { nk: 1, anh: 1 }, LS = [];
+  let S = {}, C = {}, hash = "", Q = [], REJ = [], DONE = [], DIR = [];
+  let ROLE = { kiosk: false, admin: false }, srvKiosk = null, info = {}, lastOk = 0, lastPoll = 0, fails = 0, skew = 0, swReady = false, booted = false;
+  let readyRes;
+  const ready = new Promise((r) => readyRes = r);
+  const match = (d, f) => f.every(([k, op, v]) => {
+    const x = d[k];
+    return op === "==" ? x === v : op === ">=" ? x >= v : op === "<" ? x < v : op === "<=" ? x <= v : op === ">" ? x > v : op === "!=" ? x !== v : true;
+  });
+  const snap = (id, d) => ({ id, exists: !!d, data: () => d });
+  const local = (c, f) => {
+    const m = C[c] || {};
+    return { docs: Object.keys(m).filter((id) => match(m[id], f)).map((id) => snap(id, m[id])) };
+  };
+  function emit(l) {
+    try {
+      if (l.doc) {
+        const [c, id] = l.doc.split("/");
+        l.cb(snap(id, (C[c] || {})[id]));
+      } else if (!REMOTE[l.c]) l.cb(local(l.c, l.f));
+    } catch (e) {
+      setTimeout(() => {
+        throw e;
+      });
+    }
+  }
+  function remote(l) {
+    RUN("api_query", l.c, l.f).then((L) => {
+      if (LS.indexOf(l) >= 0) l.cb({ docs: L.map((x) => snap(x.id, x.d)) });
+    }).catch((e) => {
+      l.err && l.err(e);
+    });
+  }
+  function status() {
+    if (window.ccStatus) window.ccStatus({ on: !!lastOk && fails === 0, last: lastOk, q: Q.filter((x) => !x.ph).length, qa: Q.filter((x) => x.ph).length, rej: REJ.length, skew, need: !!conf.k && srvKiosk === false, sw: swReady, thu: !!info.thu, hb: info.hb, kiosk: ROLE.kiosk, conf: !!conf.s });
+  }
+  const lay = (x) => {
+    const m = C[x.c] = C[x.c] || {};
+    if (x.op === "delete") delete m[x.id];
+    else m[x.id] = x.op === "update" ? Object.assign({}, m[x.id] || {}, x.data) : x.data;
+  };
+  const sig = {};
+  function rebuild(all) {
+    DONE = DONE.filter((x) => Date.now() - x.done < 6e4);
+    const N = {};
+    Object.keys(S).forEach((c) => {
+      N[c] = Object.assign({}, S[c]);
+    });
+    C = N;
+    DONE.concat(Q, DIR).forEach((x) => {
+      if (!REMOTE[x.c]) lay(x);
+    });
+    const ch = {};
+    Object.keys(C).forEach((c) => {
+      const j = JSON.stringify(C[c]);
+      if (j !== sig[c]) {
+        sig[c] = j;
+        ch[c] = 1;
+      }
+    });
+    LS.slice().forEach((l) => {
+      const c = l.doc ? l.doc.split("/")[0] : l.c;
+      if ((all || ch[c]) && !REMOTE[c]) emit(l);
+    });
+  }
+  function acked(xs) {
+    let any = false;
+    xs.forEach((x) => {
+      x.done = Date.now();
+      if (REMOTE[x.c]) return;
+      DONE.push(x);
+      any = true;
+      const m = S[x.c] = S[x.c] || {};
+      if (x.op === "delete") delete m[x.id];
+      else m[x.id] = x.op === "update" ? Object.assign({}, m[x.id] || {}, x.data) : x.data;
+    });
+    if (any) {
+      hash = "";
+      kvSet("snap", { S, hash: "", start: info.start, thu: info.thu });
+    }
+  }
+  let seq = 0;
+  const nid = () => {
+    const t = Date.now();
+    seq = Math.max(seq + 1, t * 100);
+    return seq;
+  };
+  const mir = () => {
+    try {
+      LS0.setItem("cc2_q", JSON.stringify(Q.filter((x) => !x.ph)));
+    } catch (e) {
+    }
+  };
+  function qAdd(x) {
+    x.n = nid();
+    x.at = Date.now();
+    x.ph = x.c === "anh";
+    Q.push(x);
+    mir();
+    tx("q", "readwrite", (s) => s.put(x, x.n)).catch(() => {
+    });
+    status();
+  }
+  function qDel(xs) {
+    Q = Q.filter((x) => xs.indexOf(x) < 0);
+    mir();
+    tx("q", "readwrite", (s) => {
+      xs.forEach((x) => s.delete(x.n));
+    }).catch(() => {
+    });
+    status();
+  }
+  const wire = (x) => ({ op: x.op, path: x.c + "/" + x.id, data: x.data || null, at: x.at });
+  async function flush() {
+    if (srvKiosk === false) return;
+    for (; ; ) {
+      const a = Q.filter((x) => !x.ph), B = a.length ? a.slice(0, 15) : Q.slice(0, 1);
+      if (!B.length) return;
+      try {
+        await RUN("api_write", B.map(wire));
+        acked(B);
+        qDel(B);
+        ok();
+      } catch (e) {
+        if (!e.deny) throw e;
+        const r = await RUN("api_recent", "");
+        srvKiosk = !!r.role.kiosk;
+        if (!srvKiosk) {
+          status();
+          return;
+        }
+        for (const x of B) {
+          try {
+            await RUN("api_write", [wire(x)]);
+            acked([x]);
+            qDel([x]);
+          } catch (e2) {
+            if (!e2.deny) throw e2;
+            qDel([x]);
+            REJ.push(Object.assign({}, x, { ly: e2.message }));
+            kvSet("rej", REJ);
+          }
+        }
+        rebuild();
+      }
+    }
+  }
+  const ok = () => {
+    lastOk = Date.now();
+    fails = 0;
+  };
+  async function poll() {
+    const t0 = Date.now(), r = await RUN("api_recent", hash, { q: Q.length });
+    const t1 = Date.now();
+    ok();
+    lastPoll = t1;
+    skew = r.now ? Math.round(((t0 + t1) / 2 - r.now) / 6e4) : 0;
+    info = r;
+    const was = srvKiosk;
+    srvKiosk = conf.k ? !!r.role.kiosk : null;
+    ROLE = { kiosk: !!conf.k, admin: !!r.role.admin };
+    if (!ROLE.admin) ss.set("cc_admin", "");
+    if (r.start && window.ccStart) window.ccStart(r.start);
+    if (!r.same) {
+      S = {};
+      Object.keys(r.data).forEach((c) => {
+        const m = {};
+        r.data[c].forEach((x) => m[x.id] = x.d);
+        S[c] = m;
+      });
+      hash = r.hash;
+      kvSet("snap", { S, hash, start: r.start, thu: r.thu });
+    }
+    rebuild();
+    if (!booted) {
+      booted = true;
+      readyRes();
+    }
+    LS.slice().forEach((l) => {
+      if (!l.doc && REMOTE[l.c] && Date.now() - (l.at || 0) > 14e3) {
+        l.at = Date.now();
+        remote(l);
+      }
+    });
+    return was === false && srvKiosk;
+  }
+  let running = null, again = false, retry = 0;
+  function sync(force) {
+    if (running) {
+      again = true;
+      return running;
+    }
+    running = (async () => {
+      try {
+        do {
+          again = false;
+          await flush();
+          if (force || again || Date.now() - lastPoll > 9e3) {
+            if (await poll()) again = true;
+          }
+        } while (again && (force = true));
+      } catch (e) {
+        fails++;
+        clearTimeout(retry);
+        retry = setTimeout(() => {
+          if (!document.hidden) sync();
+        }, Math.min(3e4, 3e3 * fails));
+      }
+      running = null;
+      status();
+    })();
+    return running;
+  }
+  setInterval(() => {
+    if (!document.hidden) sync(true);
+  }, conf.k ? 15e3 : 3e4);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) sync(true);
+  });
+  window.addEventListener("online", () => sync(true));
+  window.addEventListener("offline", () => {
+    fails = Math.max(1, fails);
+    status();
+  });
+  function coll(c, f) {
+    f = f || [];
+    return {
+      where: (k, op, v) => coll(c, f.concat([[k, op, v]])),
+      onSnapshot(cb, err) {
+        const l = { c, f, cb, err, at: Date.now() };
+        LS.push(l);
+        setTimeout(() => REMOTE[c] ? remote(l) : emit(l), 0);
+        return () => {
+          const i = LS.indexOf(l);
+          if (i >= 0) LS.splice(i, 1);
+        };
+      },
+      get() {
+        return RUN("api_query", c, f).then((L) => ({ docs: L.map((x) => snap(x.id, x.d)) })).catch((e) => {
+          if (REMOTE[c] || !e.net) throw e;
+          return local(c, f);
+        });
+      }
+    };
+  }
+  function write(op, p, data) {
+    const [c, id] = p.split("/"), x = { op, c, id, data: data || null };
+    if (conf.k && !ROLE.admin) {
+      qAdd(x);
+      rebuild();
+      setTimeout(() => sync(), 150);
+      return Promise.resolve();
+    }
+    x.at = Date.now();
+    DIR.push(x);
+    rebuild();
+    return RUN("api_write", [wire(x)]).then(() => {
+      ok();
+      DIR = DIR.filter((y) => y !== x);
+      acked([x]);
+      setTimeout(() => sync(true), 300);
+    }).catch((e) => {
+      DIR = DIR.filter((y) => y !== x);
+      rebuild();
+      throw e;
+    });
+  }
+  const DB = { collection: (c) => coll(c), doc: (p) => ({
+    set: (d) => write("set", p, d),
+    update: (d) => write("update", p, d),
+    delete: () => write("delete", p),
+    onSnapshot(cb) {
+      const l = { doc: p, cb };
+      LS.push(l);
+      setTimeout(() => emit(l), 0);
+      return () => {
+        const i = LS.indexOf(l);
+        if (i >= 0) LS.splice(i, 1);
+      };
+    }
+  }) };
+  const netMsg = (e) => {
+    if (e.net) throw new Error("C\u1EA7n c\xF3 m\u1EA1ng \u0111\u1EC3 l\xE0m vi\u1EC7c n\xE0y");
+    throw e;
+  };
+  window.CC = {
+    RUN,
+    role: () => ROLE,
+    sync: () => sync(true),
+    home: homeHash,
+    info: () => info,
+    login: (pin) => RUN("api_login", String(pin)).then((t) => {
+      ss.set("cc_admin", t);
+      return sync(true);
+    }).then(() => {
+      if (!ROLE.admin) throw new Error("M\u1EA1ng y\u1EBFu, th\u1EED l\u1EA1i");
+    }).catch(netMsg),
+    logout: () => {
+      ss.set("cc_admin", "");
+      ROLE.admin = false;
+    },
+    setKiosk: () => RUN("api_kiosk").then((k) => {
+      conf.k = k;
+      srvKiosk = true;
+      saveConf();
+    }).catch(netMsg),
+    unKiosk: () => Q.length ? Promise.reject(new Error("C\xF2n " + Q.length + " m\u1EE5c ch\u01B0a g\u1EEDi, ch\u1EDD g\u1EEDi xong \u0111\xE3")) : RUN("api_kioskOff", conf.k).then(() => {
+      conf.k = "";
+      srvKiosk = null;
+      saveConf();
+    }).catch(netMsg),
+    link: (k) => location.origin + location.pathname + "#s=" + conf.s + (k && conf.k ? "&k=" + conf.k : ""),
+    setServer: (v) => {
+      const m = String(v || "").match(/(?:\/s\/|s=)([\w-]{20,200})/) || String(v || "").trim().match(/^([\w-]{20,200})$/);
+      if (!m) return false;
+      conf.s = m[1];
+      const k = String(v).match(/[?&#]k=([0-9a-f-]{20,40})/i);
+      if (k) conf.k = k[1];
+      saveConf();
+      return true;
+    },
+    rej: () => REJ.slice(),
+    rejRetry: () => {
+      const L = REJ;
+      REJ = [];
+      kvSet("rej", REJ);
+      L.forEach((x) => {
+        const y = { op: x.op, c: x.c, id: x.id, data: x.data };
+        qAdd(y);
+        y.at = x.at;
+      });
+      rebuild();
+      sync(true);
+    },
+    rejClear: () => {
+      REJ = [];
+      kvSet("rej", REJ);
+      status();
+    },
+    status,
+    pending: () => Q.length,
+    tts: { get: (t) => tx("tts", "readonly", (s) => s.get(t)).catch(() => null), put: (t, d) => tx("tts", "readwrite", (s) => s.put(d, t)).catch(() => {
+    }) }
+  };
+  window.claude = { use: (n) => n === "db" ? ready.then(() => DB) : n === "user" ? ready.then(() => ({ canEdit: async () => ROLE.kiosk || ROLE.admin })) : Promise.resolve(null) };
+  (async () => {
+    const c1 = await kvGet("conf");
+    if (c1 && (!conf.s || conf.s === c1.s)) {
+      conf.s = conf.s || c1.s;
+      conf.k = conf.k || c1.k;
+    }
+    saveConf();
+    ROLE.kiosk = !!conf.k;
+    let q = [];
+    try {
+      const r = await tx("q", "readonly", (s2) => s2.getAll());
+      q = r || [];
+    } catch (e) {
+    }
+    let q2 = [];
+    try {
+      q2 = JSON.parse(ls.get("cc2_q") || "[]");
+    } catch (e) {
+    }
+    q2.forEach((x) => {
+      if (!q.some((y) => y.n === x.n)) q.push(x);
+    });
+    q.sort((a, b) => a.n - b.n);
+    Q = q.concat(Q.filter((x) => !q.some((y) => y.n === x.n)));
+    if (Q.length) seq = Math.max(seq, Q[Q.length - 1].n);
+    REJ = await kvGet("rej") || [];
+    const s = await kvGet("snap");
+    if (s && s.S && !booted) {
+      S = s.S;
+      hash = s.hash || "";
+      info.thu = s.thu;
+      info.start = s.start;
+      if (s.start && window.ccStart) window.ccStart(s.start);
+      rebuild(true);
+      booted = true;
+      readyRes();
+    }
+    status();
+    if (conf.s) sync(true);
+    else if (window.ccNoServer) window.ccNoServer();
+    try {
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    } catch (e) {
+    }
+  })();
+  let touch = Date.now(), newer = false;
+  ["pointerdown", "touchstart"].forEach((n) => document.addEventListener(n, () => {
+    touch = Date.now();
+  }, true));
+  if ("serviceWorker" in navigator) {
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js").then((r) => {
+      setInterval(() => {
+        if (navigator.onLine) r.update().catch(() => {
+        });
+      }, 36e5);
+    }).catch(() => {
+    });
+    navigator.serviceWorker.ready.then(() => {
+      swReady = true;
+      status();
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (had) newer = true;
+    });
+  }
+  setInterval(() => {
+    if (newer && !(window.ccBusy && window.ccBusy()) && Date.now() - touch > 12e4) location.reload();
+    status();
+  }, 2e4);
+})();
+</script>
+</head>
+<body>
+
+<style>
+#kiosk header{background:var(--pri);color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+#clock{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#today{font-size:24px;font-weight:600;opacity:.92}
+.hint{margin:18px 24px 6px;font-size:24px;font-weight:600;color:var(--mut)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:12px 24px 24px}
+.tile{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:200px}
+.tile:active{transform:scale(.97);border-color:var(--pri)}
+.tile b{font-size:22px;line-height:1.2;text-align:center}
+.face{width:104px;height:104px;border-radius:50%;object-fit:cover}
+.ini{display:grid;place-items:center;color:#fff;font-weight:800;font-size:44px}
+.big{width:200px;height:200px;border-radius:50%;object-fit:cover}
+.big.ini{font-size:84px}
+.dots{display:flex;gap:7px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.dots .di{background:var(--in);border-color:var(--in)}
+.dots .do{background:var(--out);border-color:var(--out)}
+.empty{grid-column:1/-1;font-size:22px;text-align:center;padding:40px;color:var(--mut)}
+#recent{position:sticky;bottom:0;margin:0;background:var(--ink);color:var(--bg);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:20px}
+#recent button{background:var(--bg);color:var(--ink);border:0;border-radius:14px;padding:12px 22px;font-weight:800;font-size:20px;min-height:56px}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:20px 24px 32px}
+.fbtn{min-height:80px;padding:8px 28px;border-radius:22px;font-size:24px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:3px solid var(--pri);background:var(--card);color:var(--pri);line-height:1.2}
+.fbtn.alt{border-color:var(--line);color:var(--ink)}
+.fbtn.on{background:var(--pri);color:#fff}
+.hint.xem{background:var(--pri);color:#fff;border-radius:18px;padding:14px 18px}
+.pbtns{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;width:min(760px,100%)}
+.pbtns .go{flex:1 1 280px;width:auto}
+.ptoday{font-size:20px;color:var(--mut);margin:0}
+.late p{margin:0}.late p+p{margin-top:10px}
+#err{background:var(--warn);color:#fff;padding:14px 24px;font-size:20px;font-weight:600}
+/* 2.0 */
+html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
+#kiosk header{padding:10px 24px;padding-top:calc(10px + env(safe-area-inset-top));flex-wrap:nowrap}
+#clock{font-size:60px}#today{font-size:22px;text-align:right}
+#net{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 14px;margin-top:4px}
+#net i{width:12px;height:12px;border-radius:50%;background:#4ade80;flex:none}#net.off{background:#fde68a;color:#422006}#net.off i{background:#d97706}
+#tag{background:#fde68a;color:#422006;font-size:15px;font-weight:800;border-radius:8px;padding:2px 10px;margin-left:12px;vertical-align:middle;letter-spacing:0}
+.hint{margin:8px 24px 0;font-size:20px}.knext{margin-top:10px!important;padding:8px 18px!important;font-size:20px!important}
+#grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:8px 24px 14px}
+/**/.tile{min-height:140px;padding:8px 6px 7px;gap:4px;border-radius:22px;justify-content:center;transition:transform .08s}
+.tile .face{width:72px;height:72px}.tile .ini{font-size:32px}
+.tile b{font-size:23px;line-height:1.15;overflow-wrap:anywhere}
+.tile .st{font-size:17px;font-weight:600;color:var(--mut);line-height:1.2}.tile .st.i{color:var(--in)}.tile .st.o{color:var(--out)}.tile .st.n{color:#a16207}
+.tile.i{border-color:var(--in)}
+@media(max-width:600px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 12px}.tile{min-height:132px}.tile .face{width:62px;height:62px}.tile b{font-size:17px}.tile .st{font-size:14px}#clock{font-size:40px}#today{font-size:16px}#net{font-size:14px}#kiosk header{padding-inline:14px}}
+#pick h2{font-size:52px}#pick .big{width:190px;height:190px}
+#p1{width:min(680px,92vw);min-height:230px;font-size:84px;line-height:1.05;border-radius:40px}#p1 small{display:block;font-size:30px;font-weight:600;margin-top:6px}
+.prow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:min(680px,92vw)}.prow .no{flex:1 1 220px;min-height:76px;padding:6px 14px}
+#done{transition:none}#done.fi{background:#0b8a49;color:#fff}#done.fo{background:#d9480f;color:#fff}#done.fn{background:#a16207;color:#fff}
+#done h2{font-size:64px}#dMsg{font-size:34px}#dBig{font-size:120px;font-weight:800;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+#done .ok{width:130px;height:130px;background:rgba(255,255,255,.2)}#done .ok svg{width:84px;height:84px}
+#dHours{color:#fff}#done .late{background:#fff;color:#8f1d14}#done #dOk{background:#fff;color:#0f172a;box-shadow:none}#done .no{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+#camv{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:150px;height:150px;border-radius:24px;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.35);z-index:15;transform:scaleX(-1);background:#0f172a}
+#camv.off{opacity:0;width:2px;height:2px;border:0;pointer-events:none}
+@media(max-height:800px) and (min-width:700px){#pick{gap:10px;padding:12px}#pick .big{width:120px;height:120px}#pick h2{font-size:42px}#p1{min-height:180px}#pick .warn:empty,#pToday:empty{display:none}#done{gap:10px;padding:12px}#done .ok{width:90px;height:90px}#dBig{font-size:96px}}
+#tag{white-space:nowrap}
+@media(max-width:600px){#tag{font-size:12px;margin-left:6px;padding:1px 6px}#today{font-size:14px}}
+.toast{white-space:normal;max-width:90vw;text-align:center}
+</style>
+<main id="kiosk">
+  <header><div><span id="clock">--:--</span><span id="tag" hidden>BẢN THỬ</span></div><div style="text-align:right"><div id="today"></div><div id="net" class="off"><i></i><span id="netT">Đang mở…</span></div></div></header>
+  <div id="err" hidden></div>
+  <button id="kNext" class="knext" hidden></button>
+  <p class="hint" id="kHint">Chạm vào ảnh của mình để chấm công</p>
+  <div id="grid"><p class="empty">Đang tải danh sách…</p></div>
+  <p id="recent" hidden><span id="rTxt"></span><button id="rUndo">Bấm lại</button></p>
+  <div class="foot"><button class="fbtn" id="kDon" hidden>Xử lý đơn</button><a href="#quanly" class="fbtn alt">Quản lý (chủ xưởng)</a></div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;overflow:auto}
+.ov h2{margin:0;font-size:40px;line-height:1.1}
+.go{width:min(600px,92vw);min-height:150px;border:0;border-radius:32px;color:#fff;font-size:48px;font-weight:800;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.go:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.in{background:var(--in)}.out{background:var(--out)}
+.no{min-height:72px;padding:0 40px;border-radius:20px;border:3px solid var(--line);background:var(--card);font-size:24px;font-weight:600}
+.warn{color:var(--warn);font-size:24px;font-weight:600;min-height:1em;margin:0}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:18px;min-height:44px}
+.sm{min-height:60px;padding:0 20px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:600}
+.ok{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ok svg{width:100px;height:100px}
+#dMsg{font-size:34px;font-weight:800;margin:0}
+#lich{justify-content:flex-start}
+.lwrap{width:min(780px,100%);display:flex;flex-direction:column;gap:16px;text-align:start}
+.lhead{display:flex;gap:16px;align-items:center}.lhead .face{width:84px;height:84px}.lhead h2{font-size:34px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.card h3{margin:0 0 10px;font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:64px;min-width:92px;padding:6px 14px;border-radius:16px;border:3px solid var(--line);background:var(--bg);font-size:20px;font-weight:600;line-height:1.2}
+.chip small{font-size:14px;font-weight:400}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip:disabled{opacity:.45}
+.go:disabled{opacity:.4;box-shadow:none}
+.wk{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:10px 12px;align-items:center}
+.wk b{font-size:20px}
+.cnt{font-size:28px;font-weight:800}
+.okc{color:var(--in)}.cho{color:#b7791f}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;font-size:15px;color:#fff}
+.pill.cho{background:#d69e2e}
+.th{border:0;padding:0;background:none;margin-top:4px;display:block}.th img{width:44px;height:44px;border-radius:10px;object-fit:cover;display:block}
+.anom{background:var(--card);border:2px solid var(--warn);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.pill2{display:inline-block;padding:4px 10px;margin:2px 0;border-radius:10px;border:2px solid var(--line);font-size:17px;font-weight:600}.pill2.miss{border-color:var(--warn)}.pill2.okc{border-color:var(--in)}.pill.ok{background:var(--in)}.pill.no{background:var(--warn)}
+.lrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lrow .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#t-lich h3{margin:22px 0 8px;font-size:22px}
+#dHours{font-size:26px;font-weight:600;margin:0;color:var(--mut)}
+.late{background:var(--warn);color:#fff;border-radius:24px;padding:18px 28px;font-size:28px;font-weight:800;line-height:1.3;margin:0;max-width:640px}
+.late small{display:block;font-size:22px;font-weight:600}
+</style>
+<video id="camv" playsinline muted autoplay hidden></video>
+<section id="pick" class="ov" hidden>
+  <div id="pFace"></div>
+  <h2 id="pName"></h2>
+  <p id="pToday" class="ptoday"></p>
+  <p id="pWarn" class="warn"></p>
+  <button id="p1" class="go in" hidden></button>
+  <div class="pbtns" id="p2"><button id="pIn" class="go in">VÀO</button><button id="pOut" class="go out">RA</button></div>
+  <div class="prow"><button id="pNo" class="no">Không phải tôi</button><button id="pAlt" class="no" hidden>Chọn khác</button></div>
+  <button id="pCong" class="no" style="min-height:84px;font-size:24px;width:min(760px,100%)">Xem công tháng này / Lịch làm việc / Nghỉ phép</button>
+</section>
+<section id="lich" class="ov" hidden>
+  <div class="lwrap">
+    <div class="lhead"><div id="lFace"></div><div><h2 id="lName"></h2><p id="lType" class="note" style="font-size:17px;margin:0"></p></div></div>
+    <div id="lBody"></div>
+    <button id="lClose" class="no">Đóng</button>
+  </div>
+</section>
+<section id="cam" class="ov" hidden>
+  <div id="cFace"></div>
+  <h2 id="cName"></h2>
+  <p style="font-size:28px;font-weight:600;margin:0">Nhìn vào máy rồi bấm <b>CHỤP ẢNH</b></p>
+  <label for="camIn" class="go in" style="display:grid;place-items:center;cursor:pointer">CHỤP ẢNH</label>
+  <input type="file" id="camIn" accept="image/*" capture="user" style="position:absolute;width:1px;height:1px;opacity:0">
+  <p id="cWait" class="ptoday" hidden>Đang lưu ảnh…</p>
+  <button id="cSkip" class="lnk">Không chụp được</button>
+</section>
+<section id="photo" class="ov" hidden style="z-index:40">
+  <img id="phImg" alt="Ảnh chấm công" style="width:min(420px,90vw);height:auto;border-radius:24px">
+  <p id="phCap" style="font-size:22px;font-weight:600;margin:0"></p>
+  <button id="phClose" class="no">Đóng</button>
+</section>
+<section id="ask" class="ov" hidden>
+  <div id="askFace"></div>
+  <h2 id="askName"></h2>
+  <p style="font-size:30px;font-weight:800;margin:0">Bạn về hẳn hay ra ngoài một lúc?</p>
+  <div class="pbtns"><button id="askVe" class="go out">VỀ HẲN</button><button id="askNg" class="go" style="background:#a16207">RA NGOÀI<br><span style="font-size:26px">một lúc</span></button></div>
+  <button id="askNo" class="no">Quay lại</button>
+</section>
+<style>
+#don{justify-content:flex-start;align-items:stretch;text-align:start;padding:16px}
+.dwrap{width:min(900px,100%);margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dtop h2{font-size:34px}
+.dpt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:20px;font-weight:600}
+.dpt button{min-height:56px;padding:4px 18px;border-radius:14px;border:3px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.dpt button.none{border-style:dashed;color:var(--mut)}
+.dca{margin:8px 0 0;font-size:24px}
+.dc{margin-bottom:10px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.dc h3{margin:0;font-size:26px;line-height:1.15}.dc h3 small{font-size:18px;color:var(--mut);font-weight:600}
+.dcd{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dc.g{border-color:var(--in)}.dc.g .dcd{color:var(--in)}
+.dc.y{border-color:#d69e2e;background:#fffbeb}.dc.y .dcd{color:#b7791f}
+.dc.r{border-color:var(--warn);background:#fff5f5}.dc.r .dcd{color:var(--warn)}
+.dc.q{border-color:var(--warn);background:#fed7d7;animation:blink 1s steps(2) infinite}.dc.q .dcd{color:var(--warn)}
+@keyframes blink{50%{background:#fff5f5}}
+.dc.x{border-color:var(--in);background:#f0fff4}
+.dres{grid-column:1/-1;font-size:20px;font-weight:700}
+.dres .bad{color:var(--warn)}
+.dbtn{min-height:72px;padding:0 22px;border-radius:18px;border:0;background:var(--pri);color:#fff;font-size:22px;font-weight:800;max-width:220px;line-height:1.15}
+.dst{display:inline-block;padding:4px 12px;border-radius:999px;font-size:18px;font-weight:800;color:#fff;background:#dd6b20;vertical-align:middle;margin-bottom:4px}.dst.dn{background:var(--in)}
+.dwho{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px;font-weight:600}.dwho button{min-height:52px;padding:4px 16px;border-radius:14px;border:3px solid var(--line);background:var(--card);font-size:18px;font-weight:700}.dwho button.none{border-style:dashed;color:var(--mut)}
+.dbtn.alt{background:var(--card);color:var(--ink);border:3px solid var(--line);font-size:18px;min-height:56px}
+#dn2 .sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(600px,92vw)}
+#dn2 .spb{border:3px solid var(--line);background:var(--card);border-radius:22px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:40px;font-weight:800}
+#dn2 .spb.on{border-color:var(--warn);background:#fff5f5}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:60px;height:60px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font-size:32px;font-weight:800;line-height:1}
+.qty b{font-size:36px;min-width:1.5em;text-align:center;color:var(--warn)}
+.knext{display:block;width:calc(100% - 48px);margin:14px 24px 0;border:3px solid var(--in);background:var(--card);border-radius:18px;padding:12px 18px;font-size:22px;font-weight:700;text-align:start}
+.knext.y{border-color:#d69e2e;background:#fffbeb}.knext.r,.knext.q{border-color:var(--warn);background:#fff5f5;color:var(--warn)}
+</style>
+<section id="don" class="ov" hidden>
+  <div class="dwrap">
+    <div class="dtop"><h2>Xử lý đơn hôm nay</h2><button class="no" id="dnBack">← Về chấm công</button></div>
+    <div id="dnBody"></div>
+  </div>
+</section>
+<section id="dnPick" class="ov" hidden>
+  <h2 id="dnPickT">Ai phụ trách gói?</h2>
+  <p class="warn" id="dnPickW" style="color:var(--mut)">Chạm vào tên để chọn hoặc bỏ chọn, chọn được nhiều người</p>
+  <div id="dnPickL" class="chips" style="justify-content:center;max-width:760px"></div>
+  <button class="go in" id="dnPickOk" style="min-height:90px;font-size:34px">XONG</button>
+  <button class="no" id="dnPickX">Huỷ</button>
+</section>
+<section id="dn2" class="ov" hidden>
+  <h2 id="dn2T"></h2>
+  <div id="dn2W" hidden style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <p class="warn" style="color:var(--ink)">Ai đã làm đơn này? Chạm vào tên (chọn được nhiều người)</p>
+    <div id="dn2WL" class="chips" style="justify-content:center;max-width:760px"></div>
+    <p class="warn" id="dn2WErr"></p>
+    <button class="go in" id="dn2WOk" style="min-height:90px;font-size:34px">TIẾP TỤC</button>
+  </div>
+  <div id="dn2A" class="pbtns"><button class="go in" id="dn2Du">ĐỦ HÀNG</button><button class="go out" id="dn2Thieu" style="background:var(--warn)">THIẾU HÀNG</button></div>
+  <div id="dn2B" hidden style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <p class="warn" style="color:var(--ink)">Chạm vào sản phẩm bị thiếu, rồi chỉnh số đơn thiếu</p>
+    <div class="sp" id="dn2Sp"></div>
+    <button class="go in" id="dn2Luu" style="min-height:100px;font-size:38px">LƯU</button>
+  </div>
+  <button class="no" id="dn2X">Huỷ</button>
+</section>
+<section id="done" class="ov" hidden>
+  <div id="dIcon" class="ok in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 id="dName"></h2>
+  <p id="dMsg"></p>
+  <p id="dBig"></p>
+  <p id="dLate" class="late" hidden></p>
+  <p id="dHours" hidden></p>
+  <button id="dUndo" class="no">Bấm nhầm – Bấm lại</button>
+  <button id="dOk" class="go in" style="min-height:96px;font-size:36px">XONG</button>
+</section>
+
+<style>
+#admin{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#admin>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:18px 0 10px}
+#admin h1{margin:0;font-size:32px;line-height:1.05}
+#admin a{color:var(--pri)}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tabs button{flex:none;border:0;background:none;padding:12px 16px;min-height:48px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--pri);border-color:var(--pri)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input,.fld{font-size:16px;min-height:46px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--pri);color:#fff;font-weight:600}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.stat{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.stat div{background:var(--card);border-radius:16px;padding:12px 18px;border:2px solid var(--line)}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td input[type=time]{font-size:16px;min-height:42px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:2px 6px;width:7.2em}
+.who{display:flex;align-items:center;gap:10px;font-weight:600}
+.who .face{width:40px;height:40px}.who .ini{font-size:18px}
+.miss{color:var(--warn);font-weight:600}
+.nvrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.nvrow.off{opacity:.5}
+.nvrow .face{width:64px;height:64px}.nvrow .ini{font-size:28px}
+.nvrow label{cursor:pointer;position:relative}
+.nvrow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+.note{color:var(--mut);font-size:14px}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin-bottom:8px}
+summary{padding:12px 14px;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+details table{border-radius:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:30;font-weight:600}
+#pin{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#pinDots{display:flex;gap:14px;height:24px}
+#pinDots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--pri)}
+#pinDots i.f{background:var(--pri)}
+#pad{display:grid;grid-template-columns:repeat(3,84px);gap:12px}
+#pad button{height:84px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:30px;font-weight:600}
+</style>
+<main id="admin" hidden>
+  <header><h1>Quản lý chấm công</h1><a href="#">← Trang chấm công</a></header>
+  <nav class="tabs" role="tablist">
+    <button data-t="ngay" aria-selected="true">Công theo ngày</button>
+    <button data-t="thang" aria-selected="false">Bảng công tháng</button>
+    <button data-t="lich" aria-selected="false">Lịch &amp; nghỉ phép</button>
+    <button data-t="don" aria-selected="false">Gói đơn</button>
+    <button data-t="nv" aria-selected="false">Công nhân</button>
+    <button data-t="cd" aria-selected="false">Cài đặt</button>
+  </nav>
+
+  <section id="t-ngay">
+    <div class="bar"><input type="date" id="aDay" aria-label="Chọn ngày"><button class="btn alt" id="aToday">Hôm nay</button></div>
+    <p id="hb" class="note"></p>
+    <div class="stat" id="aStat"></div>
+    <div id="aAnom"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Công nhân</th><th>Vào sáng</th><th>Ra trưa</th><th>Vào chiều</th><th>Ra tối</th><th>Giờ làm</th></tr></thead><tbody id="aRows"></tbody></table></div>
+    <h3 style="margin:22px 0 8px">Lịch sử sửa giờ ngày này</h3><div id="aLog"><p class="note">Chưa có lần sửa nào.</p></div>
+    <p class="note">Sửa giờ trực tiếp trong ô, máy tự lưu. Xoá giờ trong ô để bỏ một lần chấm. Chữ đỏ dưới ô là số phút đi muộn.</p>
+  </section>
+
+  <section id="t-thang" hidden>
+    <div class="bar"><input type="month" id="aMonth" aria-label="Chọn tháng"><button class="btn" id="aLoad">Xem bảng công</button><button class="btn alt" id="aCopy1">Chép bảng tổng</button><button class="btn alt" id="aCopy2">Chép chi tiết từng ngày</button></div>
+    <div class="stat" id="mStat"></div>
+    <div id="mList"><p class="note">Chọn tháng rồi bấm Xem bảng công.</p></div>
+    <p class="note">Giờ làm tính đúng từng phút: (Ra trưa − Vào sáng) + (Ra tối − Vào chiều), đến sớm cũng được tính. Thiếu một lần chấm là "quên chấm": lần 1 nhắc nhở, lần 2 trừ 20k, lần 3 trừ 40k, từ lần 4 trừ ½ lương ngày đó. Anh sửa giờ trong mục Công theo ngày thì lỗi quên chấm ngày đó được xoá. Đi muộn: Fulltime/Chạy máy quá 10 phút sau giờ vào; Partime sau 7:40; ca chiều quá 10 phút sau 1 tiếng nghỉ trưa. Chuyên cần (Fulltime): muộn 3 lần trừ ½, 5 lần hoặc phép quá 2 ngày hoặc vắng bị tính lỗi thì mất. App không hiện tiền lương: anh bấm Chép, dán vào Google Sheet rồi tự nhân lương.</p>
+  </section>
+
+  <section id="t-lich" hidden>
+    <h3>Đơn xin nghỉ chờ duyệt</h3><div id="laPhep"></div>
+    <h3>Vắng không đăng ký, cần xem xét</h3><p class="note">Fulltime và Partime cố định không chấm công và không có phép đã duyệt. Partime cố định: không phép thì 1 ngày tính bằng 2 ngày phép. Bất khả kháng (con ốm, cấp cứu…) thì không phạt; tính lỗi thì mất chuyên cần.</p><div id="laXet"></div>
+    <h3>Chuyên cần tháng này (Fulltime)</h3><div id="laCC"></div>
+    <h3>Partime tuần này</h3><p class="note">Ca sáng đủ khi vào trước 7:40 và ra từ 11:00; ca chiều đủ khi làm 13:30–16:30. Thiếu ca phải có ca bù được duyệt trong tuần, hết tuần chưa bù thì tính lỗi (chung chuỗi với quên chấm).</p><div class="scroll" id="laPTnow"></div>
+    <h3>Lịch Partime tuần sau</h3><div id="laPT"></div>
+    <h3>Partime cố định tháng này</h3><p class="note">Làm thứ 2 – thứ 6, cả sáng và chiều. Về sớm (trước 11:00 hoặc 16:00) tính lỗi chung chuỗi quên chấm. Nghỉ quá 2 ngày/tháng thì xem xét lại lương.</p><div id="laPC"></div>
+  </section>
+
+  <section id="t-nv" hidden>
+    <div class="bar">
+      <input class="fld" id="nTen" placeholder="Tên gọi, ví dụ: Cô Lan" aria-label="Tên công nhân" style="flex:1 1 220px">
+      <select class="fld" id="nLoai" aria-label="Loại công nhân"><option value="ft">Fulltime (7:00)</option><option value="cm">Chạy máy fulltime (6:30)</option><option value="pt">Partime (đăng ký lịch)</option><option value="pc">Partime cố định (T2–T6)</option><option value="pl">Partime linh hoạt</option></select>
+      <button class="btn" id="nAdd">Thêm công nhân</button>
+    </div>
+    <p class="note">Gõ tên đúng như mọi người hay gọi (Cô Lan, Chú Hùng…) vì máy sẽ đọc tên này. Chạm vào ảnh tròn để chụp hoặc chọn ảnh mặt.</p>
+    <div id="nList"></div>
+  </section>
+
+  <section id="t-don" hidden>
+    <div class="bar"><input type="date" id="gDay" aria-label="Chọn ngày"><button class="btn alt" id="gToday">Hôm nay</button></div>
+    <div class="stat" id="gStat"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Chuyến</th><th>Giờ lấy</th><th>Xong lúc</th><th>Kết quả</th><th>Phụ trách</th><th></th></tr></thead><tbody id="gRows"></tbody></table></div>
+    <h3 style="margin:22px 0 8px;font-size:22px">Tháng này</h3><div id="gMon"></div>
+    <p class="note">Dòng đỏ: quá giờ lấy hàng mà chưa báo xong, hoặc báo xong sau giờ lấy hàng.</p>
+  </section>
+
+  <section id="t-cd" hidden>
+    <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 8px;font-size:22px">Xử lý đơn: các chuyến lấy hàng</h3>
+    <p class="note" style="font-size:15px">Giờ lấy để trống (như đơn sỉ) thì không đếm ngược. Thay đổi áp dụng cho những chuyến chưa báo xong.</p>
+    <div id="sCh"></div>
+    <div class="bar"><button class="btn alt" id="sChAdd">+ Thêm chuyến</button><label><input type="checkbox" id="sChTieng" style="width:22px;height:22px;vertical-align:middle"> Đọc nhắc trước 15 phút</label><button class="btn" id="sChSave">Lưu chuyến</button><button class="btn alt" id="sChDef">Về mặc định</button></div></div>
+    <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 8px;font-size:22px">Giọng đọc khi chấm công</h3>
+    <p id="vState" class="note" style="font-size:16px"></p>
+    <div class="bar"><label><input type="checkbox" id="vOn" style="width:22px;height:22px;vertical-align:middle"> Bật giọng đọc</label></div>
+    <div id="vList"></div>
+    <p class="note">Gõ câu muốn máy đọc. Có thể thêm {ten} để đọc tên người chấm, ví dụ: Chào buổi sáng {ten}. Để trống thì dùng câu mặc định.</p>
+    <div class="bar"><button class="btn" id="vSave">Lưu giọng đọc</button><button class="btn alt" id="vReset">Về câu mặc định</button></div></div>
+    <div class="bar"><label for="cAnh">Chụp ảnh khi chấm</label><select class="fld" id="cAnh"><option value="all">Mọi lần chấm</option><option value="rand">Ngẫu nhiên (khoảng 1/4 số lần)</option><option value="off">Tắt</option></select><label for="cDays">Giữ ảnh</label><select class="fld" id="cDays"><option value="30">30 ngày</option><option value="60" selected>60 ngày</option><option value="90">90 ngày</option></select><button class="btn" id="cAnhSave">Lưu</button></div>
+    <p class="note">Ảnh cũ hơn số ngày đã chọn sẽ tự xoá khi anh mở phần quản lý.</p>
+    <div class="bar"><input class="fld" id="cPin" inputmode="numeric" maxlength="4" placeholder="Mã PIN mới (4 số)" aria-label="Mã PIN mới"><button class="btn" id="cSave">Đổi mã PIN</button></div>
+    <div class="bar"><label for="cPhat">Tiền phạt đi muộn lần 1, 2, 3 trong tháng</label><input class="fld" id="cPhat" inputmode="numeric" placeholder="0,20000,40000" style="flex:1 1 180px"><button class="btn" id="cPhatSave">Lưu mức phạt</button></div>
+    <p class="note">0 nghĩa là chỉ nhắc nhở. Từ lần thứ 4 trở đi phạt bằng mức cuối cùng.</p>
+    <p class="note">Mã PIN mặc định là 1234, anh nên đổi ngay.</p>
+    <div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px;font-size:22px">Máy chấm công</h3><p id="kState" class="note" style="font-size:16px"></p>
+    <div class="bar"><button class="btn" id="kSet">Đặt máy này làm máy chấm công</button><button class="btn alt" id="kCam">Thử máy ảnh</button><button class="btn alt" id="kLinkW">Chép link cho công nhân</button><button class="btn alt" id="kOff">Bỏ máy chấm công</button></div>
+    <div class="bar"><label><input type="checkbox" id="n2" style="width:22px;height:22px;vertical-align:middle"> Luôn hiện 2 nút VÀO và RA (thay vì một nút to tự đoán)</label></div>
+    <p class="note">Chỉ máy được đặt làm máy chấm công mới có nút VÀO/RA. Điện thoại của công nhân mở link chỉ xem công, đăng ký lịch và xin nghỉ.</p></div>
+  </section>
+
+  <div id="pin" hidden>
+    <h2 style="margin:0">Nhập mã quản lý</h2>
+    <div id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <p id="pinErr" class="warn"></p>
+    <div id="pad"></div>
+    <a href="#" style="margin-top:8px">← Quay lại chấm công</a>
+  </div>
+</main>
+
+<script>{
+  let eff2 = function(x) {
+    if (!x) return x;
+    const o = ngOpen(x);
+    if (!o || !(x.ngay < today)) return x;
+    const y = Object.assign({}, x);
+    if (y.s1 && !y.s2 && !y.s3 && !y.s4) y.s2 = o.ra;
+    else if (y.s3 && !y.s4) y.s4 = o.ra;
+    return y;
+  }, lateM2 = function(w, x, k) {
+    if (!x || loai(w) === "pl") return 0;
+    const gr = isP(w) ? 0 : 10;
+    if (loai(w) === "pc" && x.ngay) {
+      const wd = D(x.ngay).getDay();
+      if (wd < 1 || wd > 5) return 0;
+    }
+    if (k === "s1") {
+      const g = toM(gvOf(w)), t = toM(x.s1);
+      return g != null && t != null && t > g + gr ? t - g : 0;
+    }
+    if (k === "s3") {
+      const a = toM(x.s2), t = toM(x.s3);
+      if (t != null && isP(w)) {
+        const b = Math.max(a != null ? a + 60 : 0, 810);
+        return t > b + 10 ? t - b : 0;
+      }
+      return a != null && t != null && t > a + 70 ? t - a - 60 : 0;
+    }
+    return 0;
+  }, forgots2 = function(docs) {
+    const out = [];
+    docs.slice().map(eff2).sort((a, b) => a.ngay < b.ngay ? -1 : 1).forEach((x) => {
+      const past = x.ngay < today, miss = [];
+      if (!x.s1 && x.s2) miss.push("s1");
+      if (x.s1 && !x.s2 && (past || x.s3 || x.s4)) miss.push("s2");
+      if (!x.s3 && x.s4) miss.push("s3");
+      if (x.s3 && !x.s4 && past) miss.push("s4");
+      miss.forEach((k) => {
+        const n = out.length + 1;
+        out.push({ ngay: x.ngay, k, n, phat: fFine(n) });
+      });
+    });
+    return out;
+  }, regOf2 = function(w, d) {
+    if (loai(w) === "pc") {
+      const k = D(d).getDay();
+      return { s: k >= 1 && k <= 5, c: k >= 1 && k <= 5 };
+    }
+    if (loai(w) === "pl") return { s: false, c: false };
+    const r = lich[wkStart(d) + "_" + w.id], v = r && r.d && r.d[d];
+    return { s: !!(v && v.s), c: !!(v && v.c) };
+  }, weekEval2 = function(w, wk, map) {
+    const end = addD(wk, 6), done = end < today, miss = [], lv = [], ok = [], regd = [], bus = [];
+    let credit = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = addD(wk, i), v = regOf2(w, d), x = map[d];
+      for (const ca of ["s", "c"]) {
+        const p = phep[d + "_" + w.id + "_" + ca], ap = p && p.tt === "duyet", b = bu[d + "_" + ca + "_" + w.id];
+        if (v[ca]) regd.push({ ngay: d, ca });
+        const z = xet[d + "_" + w.id + "_" + ca], ex = v[ca] && z && z.kq === "mien";
+        if (ap || ex) lv.push({ ngay: d, ca });
+        if (v[ca] && !ap && !ex && d <= today) {
+          if (caOk(x, ca, w)) ok.push({ ngay: d, ca });
+          else if (d < today) miss.push({ ngay: d, ca });
+        }
+        if (!v[ca] && b && b.tt === "duyet") {
+          bus.push({ ngay: d, ca });
+          if (caOk(x, ca, w)) credit++;
+        }
+      }
+    }
+    const cov = Math.min(credit, miss.length);
+    return { regd, ok, miss, lv, bus, credit, left: credit - cov, need: miss.length - cov, unc: done ? miss.slice(cov) : [], done };
+  }, loi2 = function(w, docs, m, mp) {
+    const ev = forgots2(docs).map((e) => ({ ngay: e.ngay, k: e.k, t: "quen" }));
+    if (loai(w) === "pc") docs.forEach((x) => {
+      const k = D(x.ngay).getDay();
+      if (k < 1 || k > 5) return;
+      if (x.s1 && x.s2 && toM(x.s2) < 660) ev.push({ ngay: x.ngay, k: "s", t: "som" });
+      if (x.s3 && x.s4 && toM(x.s4) < 960) ev.push({ ngay: x.ngay, k: "c", t: "som" });
+    });
+    if (loai(w) === "pt" && m) {
+      const map = mp || {};
+      if (!mp) docs.forEach((x) => map[x.ngay] = x);
+      const endM = addD(addD(m + "-01", 32).slice(0, 7) + "-01", -1);
+      for (let wk = wkStart(m + "-01"); wk <= endM; wk = addD(wk, 7)) weekEval2(w, wk, map).unc.forEach((u) => {
+        if (u.ngay.slice(0, 7) === m) ev.push({ ngay: u.ngay, k: u.ca, t: "thieu" });
+      });
+    }
+    docs.forEach((x) => {
+      if (ngOpen(x) && x.ngay < today) ev.push({ ngay: x.ngay, k: "ng", t: "ngoai" });
+    });
+    if (loai(w) === "pt" || loai(w) === "pl") outsOf(docs).slice(3).forEach((o) => ev.push({ ngay: o.ngay, k: "ng", t: "ngoai3" }));
+    ev.sort((a, b) => a.ngay < b.ngay ? -1 : a.ngay > b.ngay ? 1 : 0);
+    return ev.map((e, i) => Object.assign(e, { n: i + 1, phat: fFine(i + 1) }));
+  }, phepPT2 = function(w, docs, m, mp) {
+    const L2 = Object.values(phep).filter((p) => p.nv === w.id && p.ca && p.tt === "duyet" && String(p.ngay).slice(0, 7) === m).sort((a, b) => a.ngay < b.ngay ? -1 : 1);
+    const map = mp || {};
+    if (!mp) docs.forEach((x) => map[x.ngay] = x);
+    const left3 = {};
+    const over = L2.slice(3).map((p) => {
+      const wk = wkStart(p.ngay);
+      if (!(wk in left3)) left3[wk] = weekEval2(w, wk, map).left;
+      if (left3[wk] > 0) {
+        left3[wk]--;
+        return { ngay: p.ngay, ca: p.ca, phat: 0 };
+      }
+      return { ngay: p.ngay, ca: p.ca, phat: 4e4 };
+    });
+    return { n: L2.length, over, phat: over.reduce((s, o) => s + o.phat, 0), xx: L2.length > 7 };
+  }, absPC2 = function(w, m, map) {
+    if (loai(w) !== "pc") return [];
+    const endM = addD(addD(m + "-01", 32).slice(0, 7) + "-01", -1), end = [addD(today, -1), endM].sort()[0];
+    let d = [m + "-01", w.bd || START, START].sort()[2];
+    const out = [];
+    while (d <= end) {
+      const wd = D(d).getDay();
+      if (wd >= 1 && wd <= 5) {
+        const x = map[d] || {};
+        for (const ca of ["s", "c"]) {
+          const has = ca === "s" ? x.s1 || x.s2 : x.s3 || x.s4;
+          if (has) continue;
+          const p = phep[d + "_" + w.id + "_" + ca];
+          if (p && p.tt === "duyet") continue;
+          const z = xet[d + "_" + w.id + "_" + ca];
+          out.push({ ngay: d, ca, cho: !!(p && p.tt === "cho"), kq: z ? z.kq : "" });
+        }
+      }
+      d = addD(d, 1);
+    }
+    return out;
+  }, absPT2 = function(w, m, map) {
+    if (loai(w) !== "pt") return [];
+    const endM = addD(addD(m + "-01", 32).slice(0, 7) + "-01", -1), end = [addD(today, -1), endM].sort()[0];
+    let d = [m + "-01", w.bd || START, START].sort()[2];
+    const out = [];
+    while (d <= end) {
+      const x = map[d] || {}, v = regOf2(w, d);
+      for (const ca of ["s", "c"]) {
+        if (!v[ca]) continue;
+        const has = ca === "s" ? x.s1 || x.s2 : x.s3 || x.s4;
+        if (has) continue;
+        const p = phep[d + "_" + w.id + "_" + ca];
+        if (p && p.tt === "duyet") continue;
+        const z = xet[d + "_" + w.id + "_" + ca];
+        out.push({ ngay: d, ca, pt: 1, cho: !!(p && p.tt === "cho"), kq: z ? z.kq : "" });
+      }
+      d = addD(d, 1);
+    }
+    return out;
+  }, pcSum2 = function(w, docs, m) {
+    const map = {};
+    docs.forEach((x) => map[x.ngay] = x);
+    const L2 = Object.values(phep).filter((p) => p.nv === w.id && p.ca && p.tt === "duyet" && String(p.ngay).slice(0, 7) === m).length;
+    const ab = absPC2(w, m, map), kp = ab.filter((a) => a.kq === "loi").length, xx = ab.filter((a) => !a.kq).length;
+    const ngx = Math.max(0, outsOf(docs).length - 3), tot = L2 * 0.5 + kp + ngx;
+    return { phep: L2 * 0.5, kp: kp * 0.5, ngx, xx, ab, tot, warn: tot > 2 };
+  }, shortPT2 = function(w, docs, m, map) {
+    if (loai(w) !== "pt") return { B: 0, phat: 0, xx: false };
+    map = map || (() => {
+      const o = {};
+      docs.forEach((x) => o[x.ngay] = x);
+      return o;
+    })();
+    const endM = addD(addD(m + "-01", 32).slice(0, 7) + "-01", -1);
+    let B = 0;
+    for (let wk = wkStart(m + "-01"); wk <= endM; wk = addD(wk, 7)) {
+      const e = addD(wk, 6);
+      if (e.slice(0, 7) !== m || e >= today || wk < [w.bd || START, START].sort()[1]) continue;
+      const ev = weekEval2(w, wk, map);
+      if (ev.lv.length) continue;
+      B += Math.max(0, 7 - ev.ok.length - ev.credit);
+    }
+    return { B, phat: B >= 4 && B <= 7 ? 4e4 + (B - 4) * 2e4 : 0, xx: B >= 8 };
+  }, lates2 = function(w, docs) {
+    const out = [];
+    docs.slice().sort((a, b) => a.ngay < b.ngay ? -1 : 1).forEach((x) => ["s1", "s3"].forEach((k) => {
+      const m = lateM2(w, x, k);
+      if (m) {
+        const n = out.length + 1;
+        out.push({ ngay: x.ngay, k, m, n, phat: fine(n) });
+      }
+    }));
+    return out;
+  }, toast2 = function(t) {
+    const e = document.createElement("div");
+    e.className = "toast";
+    e.textContent = t;
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 2600);
+  }, err2 = function(t) {
+    const e = $("#err");
+    e.textContent = t || "";
+    e.hidden = !t;
+  }, beep2 = function(ok = true) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = ok ? 880 : 300;
+      g.gain.value = 0.25;
+      o.connect(g);
+      g.connect(ac.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(1e-3, ac.currentTime + 0.35);
+      o.stop(ac.currentTime + 0.4);
+    } catch (e) {
+    }
+  }, pickVoice2 = function() {
+    try {
+      viVoice = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang)) || null;
+    } catch (e) {
+    }
+  }, ensureAC2 = function() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state !== "running") ac.resume();
+    } catch (e) {
+    }
+  }, playB642 = function(d) {
+    try {
+      ensureAC2();
+      const bin = atob(d.split(",")[1]), buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      ac.decodeAudioData(buf.buffer, (b) => {
+        const s = ac.createBufferSource();
+        s.buffer = b;
+        s.connect(ac.destination);
+        s.start(0);
+      }, () => {
+      });
+    } catch (e) {
+    }
+  }, phrases2 = function() {
+    const o = [], add = (t) => parts(t).forEach((x) => {
+      if (o.indexOf(x) < 0) o.push(x);
+    }), raw = (k) => (cfg.loi || {})[k] || LOI_DEF[k], ppl = active2();
+    const per = (k, v) => {
+      if (/\{ten\}/.test(raw(k)) && k !== "don15") ppl.forEach((w) => add(L(k, Object.assign({ ten: w.ten }, v))));
+      else add(L(k, v || {}));
+    };
+    ["vao_sang", "vao_chieu", "ra_trua", "ra_toi", "trung", "hoi", "ngoai_ra", "ngoai_vao", "ngoai_qua", "dangngoai", "ngoailich", "thieu"].forEach((k) => per(k));
+    ["v\xE0o s\xE1ng", "ra tr\u01B0a", "v\xE0o chi\u1EC1u", "ra t\u1ED1i"].forEach((ca) => per("quen", { ca }));
+    add("Ra ngo\xE0i kh\xF4ng quay l\u1EA1i (qu\xEAn ch\u1EA5m)");
+    ["s\xE1ng", "chi\u1EC1u"].forEach((c) => {
+      add("V\u1EC1 s\u1EDBm ca " + c);
+      add("Thi\u1EBFu ca " + c + ", kh\xF4ng b\xF9");
+    });
+    add("\u0110\xE3 xo\xE1. M\u1EDDi ch\u1EA5m l\u1EA1i");
+    chList().forEach((c) => {
+      if (c.gio) add(L("don15", { phut: 15, ten: c.ten }));
+      add("\u0110\xE3 ghi " + c.ten + " \u0111\u1EE7 h\xE0ng");
+      add("\u0110\xE3 ghi " + c.ten + " thi\u1EBFu h\xE0ng");
+    });
+    for (let i = 1; i <= 60; i++) add(L("muon", { phut: i, ten: "" }));
+    return o;
+  }, say2 = function(t) {
+    if (cfg.giong === false || !t) return;
+    try {
+      if (!viVoice) pickVoice2();
+      if (viVoice) {
+        const u = new SpeechSynthesisUtterance(t);
+        u.voice = viVoice;
+        u.lang = viVoice.lang;
+        u.rate = 0.9;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+        return;
+      }
+    } catch (e) {
+    }
+    sayNet(t);
+  }, show2 = function(id) {
+    for (const s of ["#pick", "#done", "#lich", "#cam", "#ask", "#don", "#dnPick", "#dn2"]) $(s).hidden = s !== id;
+    $("#camv").className = ["#pick", "#ask", "#done"].includes(id) ? "" : "off";
+  }, closeOv2 = function() {
+    if (!$("#pick").hidden || !$("#ask").hidden) camStop2();
+    show2(null);
+    cur = null;
+    clearTimeout(tm.ov);
+  }, autoClose2 = function(ms) {
+    clearTimeout(tm.ov);
+    tm.ov = setTimeout(closeOv2, ms);
+  }, tick2 = function() {
+    const d = /* @__PURE__ */ new Date();
+    $("#clock").textContent = hm(d);
+    $("#today").textContent = THU[d.getDay()] + ", " + p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear();
+    const t = ymd(d);
+    if (t !== today) {
+      today = t;
+      cham = {};
+      subToday2();
+    }
+  }, active2 = function() {
+    return nv.filter((w) => !w.an).sort(byOrder);
+  }, tst2 = function(c) {
+    const o = ngOpen(c);
+    if (o) return ["n", "Ra ngo\xE0i " + o.ra];
+    if (c.s4) return ["o", "\u0110\xE3 v\u1EC1 " + c.s4];
+    if (c.s3) return ["i", "\u0110\xE3 v\xE0o " + c.s3];
+    if (c.s2) return ["o", "\u0110\xE3 ra " + c.s2];
+    if (c.s1) return ["i", "\u0110\xE3 v\xE0o " + c.s1];
+    return ["", "Ch\u01B0a ch\u1EA5m"];
+  }, renderK2 = function() {
+    const L2 = active2(), g = $("#grid");
+    if (!L2.length) {
+      kHtml = "";
+      g.innerHTML = '<p class="empty">Ch\u01B0a c\xF3 c\xF4ng nh\xE2n n\xE0o. Anh v\xE0o m\u1EE5c Qu\u1EA3n l\xFD \u2192 C\xF4ng nh\xE2n \u0111\u1EC3 th\xEAm.</p>';
+      return;
+    }
+    const h = L2.map((w) => {
+      const c = cham[w.id] || {};
+      return '<button class="tile '.concat(tst2(c)[0] === "i" ? "i" : "", '" data-id="').concat(esc(w.id), '">').concat(av(w, "face"), "<b>").concat(esc(w.ten), '</b><span class="st ').concat(tst2(c)[0], '">').concat(tst2(c)[1], "</span></button>");
+    }).join("");
+    if (h !== kHtml) {
+      kHtml = h;
+      g.innerHTML = h;
+    }
+  }, applyView2 = function() {
+    viewOnly = true;
+    $("#kHint").textContent = "Ch\u1EA1m v\xE0o \u1EA3nh c\u1EE7a m\xECnh \u0111\u1EC3 xem c\xF4ng v\xE0 \u0111\u0103ng k\xFD l\u1ECBch";
+    closeOv2();
+    if (!$("#vNote")) {
+      const p = document.createElement("p");
+      p.id = "vNote";
+      p.className = "ptoday";
+      p.style.cssText = "margin:0 24px 8px;font-size:18px";
+      p.textContent = "\u0110i\u1EC7n tho\u1EA1i n\xE0y ch\u1EC9 xem c\xF4ng, \u0111\u0103ng k\xFD l\u1ECBch v\xE0 xin ngh\u1EC9. Ch\u1EA5m c\xF4ng tr\xEAn iPad \u1EDF x\u01B0\u1EDFng.";
+      $("#kHint").after(p);
+    }
+  }, setMode2 = function(m) {
+    if (!$("#kXem")) return;
+    kMode = m;
+    const h = $("#kHint"), b = $("#kXem");
+    clearTimeout(tm.k);
+    if (m === "xem") {
+      h.textContent = "Ch\u1EA1m v\xE0o \u1EA3nh c\u1EE7a m\xECnh \u0111\u1EC3 XEM C\xD4NG v\xE0 \u0110\u0102NG K\xDD L\u1ECACH";
+      h.classList.add("xem");
+      b.textContent = "Hu\u1EF7, quay l\u1EA1i ch\u1EA5m c\xF4ng";
+      b.classList.add("on");
+      tm.k = setTimeout(() => setMode2("cham"), 3e4);
+      window.scrollTo(0, 0);
+    } else {
+      h.textContent = "Ch\u1EA1m v\xE0o \u1EA3nh c\u1EE7a m\xECnh \u0111\u1EC3 ch\u1EA5m c\xF4ng";
+      h.classList.remove("xem");
+      b.textContent = "Xem c\xF4ng th\xE1ng \xB7 \u0110\u0103ng k\xFD l\u1ECBch \xB7 Xin ngh\u1EC9";
+      b.classList.remove("on");
+    }
+  }, openPick2 = function(id) {
+    const w = nv.find((x) => x.id === id);
+    if (!w) return;
+    cur = w;
+    const c = cham[id] || {};
+    $("#pFace").innerHTML = av(w, "big");
+    $("#pName").textContent = w.ten;
+    $("#pToday").textContent = SL.filter((s) => c[s[0]]).map((s) => s[1] + " " + c[s[0]]).join(" \xB7 ");
+    let wn = c.lt && Date.now() - c.lt < 18e4 ? "V\u1EEBa ch\u1EA5m l\xFAc " + hm(new Date(c.lt)) + " r\u1ED3i" : "";
+    if (!wn && loai(w) === "pt") {
+      const ev = weekEval2(w, wkStart(today), wmap(w.id));
+      if (!lich[wkStart(today) + "_" + w.id]) wn = "Tu\u1EA7n n\xE0y ch\u01B0a \u0111\u0103ng k\xFD l\u1ECBch";
+      else if (ev.need) wn = "Tu\u1EA7n n\xE0y c\xF2n thi\u1EBFu " + ev.need + " ca, ph\u1EA3i \u0111\u0103ng k\xFD l\xE0m b\xF9";
+    }
+    const oo = ngOpen(c);
+    if (oo) wn = "\u0110ang ra ngo\xE0i t\u1EEB " + oo.ra + ". Quay l\u1EA1i th\xEC b\u1EA5m V\xC0O";
+    $("#pWarn").textContent = wn;
+    drawP2(guess2(w, c));
+    camWarm2(w);
+    show2("#pick");
+    autoClose2(25e3);
+  }, guess2 = function(w, c) {
+    if (cfgRaw.nut2) return "";
+    const n = toM(hm(/* @__PURE__ */ new Date()));
+    if (ngOpen(c)) return "in";
+    if (c.lt && Date.now() - c.lt < 18e4) return "";
+    if (c.s4) return "";
+    if (c.s3) return "out";
+    if (c.s2) return n < 930 ? n - toM(c.s2) < 30 ? "" : "in" : "";
+    if (c.s1) return n < 750 ? "out" : "";
+    return n < 630 || n >= 720 && n < 900 ? "in" : "";
+  }, drawP2 = function(dir) {
+    const w = cur, c = cham[w.id] || {}, b = $("#p1");
+    $("#p2").hidden = !!dir;
+    b.hidden = !dir;
+    $("#pAlt").hidden = !dir;
+    if (!dir) return;
+    const back = !!ngOpen(c), r = back ? "" : slotFor2(c, dir);
+    b.className = "go " + dir;
+    b.dataset.dir = dir;
+    b.innerHTML = (dir === "in" ? "V\xC0O" : "RA") + "<small>" + (back ? "Quay l\u1EA1i l\xE0m vi\u1EC7c" : typeof r === "string" ? { s1: "B\u1EAFt \u0111\u1EA7u bu\u1ED5i s\xE1ng", s2: "Ngh\u1EC9 tr\u01B0a", s3: "B\u1EAFt \u0111\u1EA7u bu\u1ED5i chi\u1EC1u", s4: "Tan l\xE0m" }[r] : "") + "</small>";
+  }, ngSave2 = function(w, c, ng) {
+    const patch = { ng, lt: Date.now() };
+    const x = cham[w.id] = Object.assign({}, c, patch, { ngay: today, nv: w.id });
+    (mon[w.id] = mon[w.id] || {})[today] = x;
+    (wkd[w.id] = wkd[w.id] || {})[today] = x;
+    renderK2();
+    save2(today, w, patch, c).catch(() => {
+      err2("Ch\u01B0a l\u01B0u \u0111\u01B0\u1EE3c l\u1EA7n ra ngo\xE0i c\u1EE7a " + w.ten + ". Ki\u1EC3m tra wifi r\u1ED3i b\xE1o qu\u1EA3n l\xFD.");
+      beep2(false);
+    });
+    return x;
+  }, doneBg2 = function(c) {
+    const d = $("#done");
+    d.className = "ov " + c;
+  }, ngDone2 = function(w, icon, msg, lines, speech, big) {
+    doneBg2(icon === "in" ? "fi" : "fn");
+    $("#dName").textContent = w.ten;
+    $("#dMsg").textContent = msg;
+    $("#dBig").textContent = big || "";
+    const dl = $("#dLate");
+    if (lines.length) {
+      dl.innerHTML = lines.map((l) => "<p>".concat(esc(l[0]), "<small>").concat(esc(l[1]), "</small></p>")).join("");
+      dl.hidden = false;
+    } else dl.hidden = true;
+    $("#dHours").hidden = true;
+    $("#dUndo").hidden = true;
+    $("#recent").hidden = true;
+    last = null;
+    show2("#done");
+    beep2(!lines.length);
+    say2(speech);
+    autoClose2(lines.length ? 12e3 : 6e3);
+  }, goOut2 = function(w) {
+    camStop2();
+    const t = hm(/* @__PURE__ */ new Date()), c = cham[w.id] || {};
+    const fb = loi2(w, monDocs(w.id), today.slice(0, 7), wmap(w.id));
+    ngSave2(w, c, (c.ng || []).slice().concat([{ ra: t, vao: "" }]));
+    const n = outsOf(monDocs(w.id)).length, lines = [], sp = [L("ngoai_ra", { ten: w.ten })];
+    if (n > 3) {
+      const L0 = loai(w);
+      let sub;
+      if (L0 === "pt" || L0 === "pl") {
+        const e = loi2(w, monDocs(w.id), today.slice(0, 7), wmap(w.id)).filter((z) => !fb.some((b) => b.ngay === z.ngay && b.k === z.k && b.t === z.t && b.n === z.n)).find((z) => z.t === "ngoai3");
+        sub = "L\u1EA7n th\u1EE9 " + n + " trong th\xE1ng: " + (e ? fTxt(e.phat) : "t\xEDnh l\u1ED7i");
+      } else sub = "L\u1EA7n th\u1EE9 " + n + " trong th\xE1ng: t\xEDnh 1 ng\xE0y ngh\u1EC9" + (L0 === "pc" ? " v\xE0o t\u1ED5ng ng\xE0y ngh\u1EC9" : " ph\xE9p (chuy\xEAn c\u1EA7n)");
+      lines.push(["\u0110\xE3 ra ngo\xE0i qu\xE1 3 l\u1EA7n trong th\xE1ng", sub]);
+      sp.push(L("ngoai_qua", { ten: w.ten }));
+    }
+    ngDone2(w, "out", "Ra ngo\xE0i m\u1ED9t l\xFAc. Quay l\u1EA1i nh\u1EDB b\u1EA5m V\xC0O", lines, sp.join(". "), t);
+  }, backIn2 = function(w) {
+    camStop2();
+    const t = hm(/* @__PURE__ */ new Date()), c = cham[w.id] || {};
+    const ng = (c.ng || []).map((n) => Object.assign({}, n));
+    const o = ng[ng.length - 1];
+    o.vao = t;
+    ngSave2(w, c, ng);
+    const mi = Math.max(0, toM(t) - toM(o.ra));
+    ngDone2(w, "in", "Quay l\u1EA1i l\xE0m vi\u1EC7c (ra ngo\xE0i " + (fmtH(mi) || "0h00") + ")", [], L("ngoai_vao", { ten: w.ten }), t);
+  }, slotFor2 = function(c, dir) {
+    const d = /* @__PURE__ */ new Date(), h = d.getHours(), now = toM(hm(d));
+    if (dir === "in") {
+      if (!c.s1 && !c.s2 && !c.s3 && !c.s4 && h < 12) return "s1";
+      if (c.s1 && !c.s2 && !c.s3 && now - toM(c.s1) < 180) return { dup: "s1" };
+      if (!c.s3 && !c.s4) return "s3";
+      return { dup: c.s3 ? "s3" : "s4" };
+    }
+    if (c.s4) return { dup: "s4" };
+    if (c.s3) return "s4";
+    if (!c.s2 && h < 15) return "s2";
+    if (c.s2 && now - toM(c.s2) < 30) return { dup: "s2" };
+    return "s4";
+  }, needAsk2 = function(w, r) {
+    const L0 = loai(w);
+    if (L0 === "pl") return false;
+    const nm = toM(hm(/* @__PURE__ */ new Date()));
+    if (r === "s2") return nm < 650;
+    if (r === "s4") return L0 !== "pt" ? nm < 955 : nm < 960;
+    return false;
+  }, tapDir2 = function(dir) {
+    ensureAC2();
+    const w = cur;
+    if (!w) return;
+    const c0 = cham[w.id] || {}, o = ngOpen(c0);
+    if (dir === "in" && o) {
+      backIn2(w);
+      return;
+    }
+    if (dir === "out" && o) {
+      $("#pWarn").textContent = "B\u1EA1n \u0111ang ra ngo\xE0i t\u1EEB " + o.ra + ". Quay l\u1EA1i th\xEC b\u1EA5m V\xC0O";
+      say2(L("dangngoai", { ten: w.ten }));
+      beep2(false);
+      autoClose2(25e3);
+      return;
+    }
+    const r = slotFor2(c0, dir);
+    if (typeof r !== "object" && dir === "out" && needAsk2(w, r)) {
+      askR = r;
+      $("#askFace").innerHTML = av(w, "big");
+      $("#askName").textContent = w.ten;
+      show2("#ask");
+      say2(L("hoi", { ten: w.ten }));
+      autoClose2(3e4);
+      return;
+    }
+    if (typeof r === "object") {
+      const s = SL.find((x) => x[0] === r.dup), t = (cham[w.id] || {})[r.dup];
+      $("#pWarn").textContent = "\u0110\xE3 ch\u1EA5m " + s[1] + " l\xFAc " + t + " r\u1ED3i";
+      say2(L("trung", { ten: w.ten }));
+      beep2(false);
+      autoClose2(25e3);
+      return;
+    }
+    punch2(r);
+  }, save2 = function(day, w, patch, base) {
+    return db.doc("cham/" + day + "_" + w.id).update(Object.assign({}, patch, { ngay: day, nv: w.id }));
+  }, punch2 = function(k) {
+    const w = cur;
+    if (!w || !db) return;
+    $("#dUndo").hidden = false;
+    const t = hm(/* @__PURE__ */ new Date()), c = cham[w.id] || {}, prev = c[k] || "", s = SL.find((x2) => x2[0] === k);
+    const mth = today.slice(0, 7), fb = loi2(w, monDocs(w.id), mth, wmap(w.id));
+    const patch = { [k]: t, lt: Date.now(), ["t_" + k]: Date.now(), ["np_" + k]: 0 };
+    const x = cham[w.id] = Object.assign({}, c, patch, { ngay: today, nv: w.id });
+    (mon[w.id] = mon[w.id] || {})[today] = x;
+    (wkd[w.id] = wkd[w.id] || {})[today] = x;
+    renderK2();
+    save2(today, w, patch, c).catch(() => {
+      err2("Ch\u01B0a l\u01B0u \u0111\u01B0\u1EE3c l\u1EA7n ch\u1EA5m c\u1EE7a " + w.ten + ". Ki\u1EC3m tra wifi r\u1ED3i b\xE1o qu\u1EA3n l\xFD.");
+      beep2(false);
+    });
+    last = { w, k, prev, day: today, t, at: Date.now() };
+    doneBg2(s[2] ? "fi" : "fo");
+    $("#dName").textContent = w.ten;
+    $("#dMsg").textContent = "\u0110\xE3 ch\u1EA5m " + s[1].toLowerCase();
+    $("#dBig").textContent = t;
+    const sp = [L({ s1: "vao_sang", s2: "ra_trua", s3: "vao_chieu", s4: "ra_toi" }[k], { ten: w.ten })];
+    let ms = 6e3;
+    const lm = lateM2(w, x, k), dl = $("#dLate"), dh = $("#dHours"), lines = [];
+    if (lm) {
+      const e = lates2(w, Object.values(mon[w.id])).find((z) => z.ngay === today && z.k === k) || { n: 1, phat: fine(1) };
+      lines.push(["\u0110\u1EBFn mu\u1ED9n " + lm + " ph\xFAt", "L\u1EA7n th\u1EE9 " + e.n + " trong th\xE1ng: " + money(e.phat)]);
+      sp.push(L("muon", { ten: w.ten, phut: lm }));
+    }
+    loi2(w, monDocs(w.id), mth, wmap(w.id)).filter((e) => !fb.some((b) => b.ngay === e.ngay && b.k === e.k && b.t === e.t)).forEach((e) => {
+      const tx = loiTxt(e);
+      lines.push([tx, "L\u1EA7n th\u1EE9 " + e.n + " trong th\xE1ng: " + fTxt(e.phat)]);
+      sp.push(e.t === "quen" ? L("quen", { ten: w.ten, ca: SL.find((q) => q[0] === e.k)[1].toLowerCase() }) : tx);
+    });
+    if (loai(w) === "pt" && (k === "s2" || k === "s4")) {
+      const ca = k === "s2" ? "s" : "c";
+      if (regOf2(w, today)[ca] && !caOk(x, ca, w)) {
+        lines.push(["Ch\u01B0a \u0111\u1EE7 ca " + CA[ca].toLowerCase(), (ca === "s" ? "Ca s\xE1ng ph\u1EA3i l\xE0m \u0111\u1EBFn 11:00" : "Ca chi\u1EC1u ph\u1EA3i l\xE0m \u0111\u1EBFn 16:30") + ". Ph\u1EA3i \u0111\u0103ng k\xFD l\xE0m b\xF9 trong tu\u1EA7n."]);
+        sp.push(L("thieu", { ten: w.ten }));
+      }
+    }
+    if ((loai(w) === "pt" || loai(w) === "pc") && (k === "s1" || k === "s3")) {
+      const ca = k === "s1" ? "s" : "c", bb = bu[today + "_" + ca + "_" + w.id];
+      if (!regOf2(w, today)[ca] && !(bb && bb.tt !== "tuchoi")) {
+        lines.push(["H\xF4m nay b\u1EA1n kh\xF4ng c\xF3 l\u1ECBch l\xE0m ca " + CA[ca].toLowerCase(), "Nh\u1EDB b\xE1o qu\u1EA3n l\xFD \u0111\u1EC3 \u0111\u01B0\u1EE3c t\xEDnh l\xE0 ca b\xF9."]);
+        sp.push(L("ngoailich", { ten: w.ten }));
+      }
+    }
+    if (lines.length) {
+      dl.innerHTML = lines.map((l) => "<p>".concat(esc(l[0]), "<small>").concat(esc(l[1]), "</small></p>")).join("");
+      dl.hidden = false;
+      ms = 12e3;
+    } else dl.hidden = true;
+    if (!s[2] && dayM(x)) {
+      dh.textContent = "H\xF4m nay \u0111\xE3 l\xE0m: " + fmtH(dayM(x));
+      dh.hidden = false;
+    } else dh.hidden = true;
+    const speech = sp.filter(Boolean).join(". ");
+    const finish = () => {
+      pend = null;
+      show2("#done");
+      beep2(!lines.length);
+      say2(speech);
+      autoClose2(ms);
+    };
+    const md = w.cam === "no" ? "off" : w.cam === "yes" ? "all" : cfg.anhMode || "all";
+    finish();
+    if (md === "all" || md === "rand" && Math.random() < 0.25) camSnap(w, k, today);
+    else camStop2();
+    $("#rTxt").textContent = "V\u1EEBa ch\u1EA5m: " + w.ten + " \xB7 " + s[1] + " " + t;
+    $("#recent").hidden = false;
+    clearTimeout(tm.r);
+    tm.r = setTimeout(() => {
+      $("#recent").hidden = true;
+    }, 15e3);
+    clearTimeout(tm.r2);
+    tm.r2 = setTimeout(() => {
+      last = null;
+    }, 6e4);
+  }, camStart2 = function() {
+    clearTimeout(camOff);
+    if (camS && camS.active) return Promise.resolve(true);
+    if (camP) return camP;
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return Promise.resolve(false);
+    camP = navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } }).then((s) => {
+      camS = s;
+      camBad = false;
+      const v = $("#camv");
+      v.srcObject = s;
+      v.hidden = false;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {
+      });
+      return true;
+    }).catch(() => {
+      camBad = true;
+      return false;
+    }).then((r) => {
+      camP = null;
+      return r;
+    });
+    return camP;
+  }, camStop2 = function() {
+    clearTimeout(camOff);
+    const kill = () => {
+      const v = $("#camv");
+      v.hidden = true;
+      v.srcObject = null;
+      if (camS) {
+        camS.getTracks().forEach((t) => t.stop());
+        camS = null;
+      }
+    };
+    if (camP) camP.then(kill);
+    else kill();
+  }, camWarm2 = function(w) {
+    if (viewOnly || camMode(w) === "off") {
+      return;
+    }
+    camStart2();
+    camOff = setTimeout(camStop2, 3e4);
+  }, skipPhoto2 = function(timeout) {
+    const p = pend;
+    if (!p) return;
+    clearTimeout(tm.cam);
+    const c = cham[p.w.id] || {};
+    if (p.day === today) cham[p.w.id] = Object.assign({}, c, { ["np_" + p.k]: 1 });
+    save2(p.day, p.w, { ["np_" + p.k]: 1 }, c).catch(() => {
+    });
+    if (timeout) {
+      pend = null;
+      closeOv2();
+    } else p.finish();
+  }, logEdit2 = function(day, w, k, cu, moi, ai) {
+    if (!db || cu === moi) return;
+    const ts = Date.now();
+    db.doc("nk/" + day + "_" + w.id + "_" + k + "_" + ts).set({ ngay: day, nv: w.id, k, cu: cu || "", moi: moi || "", ai, tb: devName(), ts }).catch(() => {
+    });
+  }, undo2 = function() {
+    if (!last || !db) return;
+    camTk++;
+    const { w, k, prev, day } = last;
+    const c = day === today ? cham[w.id] || {} : {};
+    const patch = { [k]: prev, lt: 0, ["t_" + k]: 0, ["np_" + k]: 0 };
+    logEdit2(day, w, k, last.t, prev, "C\xF4ng nh\xE2n b\u1EA5m l\u1EA1i");
+    db.doc("anh/" + day + "_" + w.id + "_" + k).delete().catch(() => {
+    });
+    if (day === today) {
+      cham[w.id] = Object.assign({}, c, patch);
+      (mon[w.id] = mon[w.id] || {})[today] = cham[w.id];
+      renderK2();
+    }
+    save2(day, w, patch, c).catch(() => err2("Ch\u01B0a xo\xE1 \u0111\u01B0\u1EE3c, th\u1EED l\u1EA1i."));
+    last = null;
+    $("#recent").hidden = true;
+    say2("\u0110\xE3 xo\xE1. M\u1EDDi ch\u1EA5m l\u1EA1i");
+    openPick2(w.id);
+  }, subToday2 = function() {
+    if (!db) return;
+    if (unT) unT();
+    const day = today;
+    const mm = day.slice(0, 7);
+    unT = db.collection("cham").where("ngay", ">=", addD(mm + "-01", -6)).onSnapshot((sn) => {
+      if (day !== today) return;
+      const m = {}, mo = {}, wk = {};
+      sn.docs.forEach((d) => {
+        const x = d.data();
+        if (!x.ngay) return;
+        (wk[x.nv] = wk[x.nv] || {})[x.ngay] = x;
+        if (x.ngay.slice(0, 7) !== mm) return;
+        (mo[x.nv] = mo[x.nv] || {})[x.ngay] = x;
+        if (x.ngay === day) m[x.nv] = x;
+      });
+      cham = m;
+      mon = mo;
+      wkd = wk;
+      renderK2();
+      renderLA2();
+      if (aDayVal === today) {
+        dayData = m;
+        renderDay2();
+      }
+    }, () => {
+    });
+  }, subDay2 = function() {
+    if (!db) return;
+    if (unD) {
+      unD();
+      unD = null;
+    }
+    if (unA) unA();
+    if (unN) unN();
+    const dd = aDayVal;
+    anhD = {};
+    nkD = {};
+    unA = db.collection("anh").where("ngay", "==", dd).onSnapshot((sn) => {
+      if (dd !== aDayVal) return;
+      anhD = {};
+      sn.docs.forEach((d) => {
+        const x = d.data();
+        if (x && typeof x.img === "string" && /^data:image\/jpeg;base64,/.test(x.img)) anhD[x.nv + "_" + x.k] = x.img;
+      });
+      renderDay2();
+    });
+    unN = db.collection("nk").where("ngay", "==", dd).onSnapshot((sn) => {
+      if (dd !== aDayVal) return;
+      nkD = {};
+      sn.docs.forEach((d) => nkD[d.id] = d.data());
+      renderLog2();
+    });
+    if (aDayVal === today) {
+      dayData = cham;
+      renderDay2();
+      return;
+    }
+    const day = aDayVal;
+    unD = db.collection("cham").where("ngay", "==", day).onSnapshot((sn) => {
+      if (day !== aDayVal) return;
+      const m = {};
+      sn.docs.forEach((d) => {
+        const x = d.data();
+        m[x.nv] = x;
+      });
+      dayData = m;
+      renderDay2();
+    });
+  }, anomalies2 = function(day, dd) {
+    const out = [], ev = [], name = (id) => {
+      const w = nv.find((x) => x.id === id);
+      return w ? w.ten : "?";
+    };
+    Object.values(dd).forEach((x) => {
+      const w = nv.find((z) => z.id === x.nv) || { id: x.nv };
+      SL.forEach(([k, l]) => {
+        if (!x[k]) return;
+        if (x["t_" + k]) ev.push({ nv: x.nv, k, ts: x["t_" + k], t: x[k] });
+        const m = toM(x[k]);
+        if (m < 300 || m >= 1320) out.push(name(x.nv) + " ch\u1EA5m " + l.toLowerCase() + " l\xFAc " + x[k] + " (ngo\xE0i gi\u1EDD l\xE0m)");
+        const ca = k === "s1" || k === "s2" ? "s" : "c", pa = phep[day + "_" + x.nv], pb = phep[day + "_" + x.nv + "_" + ca];
+        if (pa && pa.tt === "duyet" || pb && pb.tt === "duyet") out.push(name(x.nv) + " ch\u1EA5m " + l.toLowerCase() + " l\xFAc " + x[k] + " trong l\xFAc \u0111ang ngh\u1EC9 ph\xE9p");
+        if (x["np_" + k]) out.push(name(x.nv) + " kh\xF4ng ch\u1EE5p \u1EA3nh khi ch\u1EA5m " + l.toLowerCase() + " l\xFAc " + x[k]);
+      });
+      const o = ngOpen(x);
+      if (o) out.push(day < today ? name(x.nv) + " ra ngo\xE0i l\xFAc " + o.ra + " kh\xF4ng quay l\u1EA1i (t\xEDnh qu\xEAn ch\u1EA5m)" : name(x.nv) + " \u0111ang ra ngo\xE0i t\u1EEB " + o.ra);
+    });
+    ev.sort((a, b) => a.ts - b.ts);
+    let g = [];
+    const flush = () => {
+      const ids = [...new Set(g.map((e) => e.nv))];
+      if (ids.length >= 3) out.unshift(ids.length + " ng\u01B0\u1EDDi ch\u1EA5m li\xEAn ti\u1EBFp trong " + Math.max(1, Math.round((g[g.length - 1].ts - g[0].ts) / 1e3)) + " gi\xE2y l\xFAc " + g[0].t + ": " + ids.map(name).join(", ") + ". C\xF3 th\u1EC3 ch\u1EA5m h\u1ED9, anh ki\u1EC3m tra \u1EA3nh ho\u1EB7c camera.");
+      g = [];
+    };
+    ev.forEach((e) => {
+      if (g.length && e.ts - g[g.length - 1].ts > 2e4) flush();
+      g.push(e);
+    });
+    flush();
+    return out;
+  }, ptDay2 = function(day) {
+    const out = [], nm = toM(hm(/* @__PURE__ */ new Date()));
+    nv.filter((w) => !w.an && loai(w) === "pt").sort(byOrder).forEach((w) => {
+      const x = dayData[w.id] || {}, v = regOf2(w, day);
+      ["s", "c"].forEach((ca) => {
+        const has = ca === "s" ? x.s1 || x.s2 : x.s3 || x.s4, past = day < today || day === today && nm > (ca === "s" ? 660 : 990);
+        if (v[ca] && !has && past) {
+          const p = phep[day + "_" + w.id + "_" + ca];
+          if (p && p.tt === "duyet") return;
+          const z = xet[day + "_" + w.id + "_" + ca];
+          out.push({ t: "vang", w, ca, kq: z ? z.kq : "", cho: !!(p && p.tt === "cho") });
+        }
+        if (!v[ca] && has) out.push({ t: "ngoai", w, ca, b: bu[day + "_" + ca + "_" + w.id] || null });
+      });
+    });
+    return out;
+  }, renderLog2 = function() {
+    if ($("#admin").hidden) return;
+    const L2 = Object.values(nkD).sort((a, b) => b.ts - a.ts);
+    $("#aLog").innerHTML = L2.map((x) => {
+      const w = nv.find((z) => z.id === x.nv);
+      const d = new Date(x.ts);
+      return '<div class="lrow"><b>'.concat(esc(w ? w.ten : "?"), "</b><span>").concat(esc((SL.find((q) => q[0] === x.k) || ["", ""])[1]), ": ").concat(esc(x.cu || "tr\u1ED1ng"), " \u2192 <b>").concat(esc(x.moi || "tr\u1ED1ng"), '</b></span><span class="note">').concat(esc(x.ai), " \xB7 ").concat(esc(x.tb || ""), " \xB7 l\xFAc ").concat(hm(d), " ").concat(p2(d.getDate()), "/").concat(p2(d.getMonth() + 1), "</span></div>");
+    }).join("") || '<p class="note">Ch\u01B0a c\xF3 l\u1EA7n s\u1EEDa n\xE0o.</p>';
+  }, renderDay2 = function() {
+    if ($("#admin").hidden) return;
+    const an = anomalies2(aDayVal, dayData), pd = ptDay2(aDayVal);
+    const pdH = pd.map((o) => {
+      const ca = CA[o.ca].toLowerCase(), at = 'data-d="'.concat(aDayVal, '" data-id="').concat(esc(o.w.id), '" data-ca="').concat(o.ca, '"');
+      if (o.t === "vang") return '<div class="lrow"><b>'.concat(esc(o.w.ten), "</b><span>\u0111\u0103ng k\xFD ca ").concat(ca, " nh\u01B0ng kh\xF4ng ch\u1EA5m c\xF4ng").concat(o.cho ? " (c\xF3 \u0111\u01A1n ngh\u1EC9 ch\u1EDD duy\u1EC7t)" : "", "</span>").concat(o.kq ? '<span class="pill '.concat(o.kq === "mien" ? "ok" : "no", '">').concat(o.kq === "mien" ? "B\u1EA5t kh\u1EA3 kh\xE1ng, kh\xF4ng ph\u1EA1t" : "T\xEDnh thi\u1EBFu ca", "</span>") : '<span class="pill cho">\u0110ang xem x\xE9t</span>', '<span class="acts"><button class="btn" data-xk="mien" ').concat(at, '>B\u1EA5t kh\u1EA3 kh\xE1ng</button><button class="btn alt" data-xk="loi" ').concat(at, ">T\xEDnh l\u1ED7i</button></span></div>");
+      return '<div class="lrow"><b>'.concat(esc(o.w.ten), "</b><span>l\xE0m ca ").concat(ca, " ngo\xE0i l\u1ECBch</span>").concat(o.b ? '<span class="pill '.concat(o.b.tt === "duyet" ? "ok" : o.b.tt === "tuchoi" ? "no" : "cho", '">').concat(o.b.tt === "duyet" ? "\u0110\xE3 t\xEDnh l\xE0 ca b\xF9" : o.b.tt === "tuchoi" ? "Kh\xF4ng t\xEDnh b\xF9" : "B\xF9 ch\u1EDD duy\u1EC7t", "</span>") : "").concat(!o.b || o.b.tt !== "duyet" ? '<span class="acts"><button class="btn" data-bu="1" '.concat(at, ">T\xEDnh l\xE0 ca b\xF9</button></span>") : "", "</div>");
+    }).join("");
+    $("#aAnom").innerHTML = (an.length ? '<div class="anom"><b class="miss">C\u1EA3nh b\xE1o b\u1EA5t th\u01B0\u1EDDng ('.concat(an.length, ")</b>").concat(an.map((t) => '<p style="margin:6px 0 0">'.concat(esc(t), "</p>")).join(""), "</div>") : "") + (pd.length ? '<div class="anom"><b class="miss">Partime v\u1EAFng ca / l\xE0m ngo\xE0i l\u1ECBch ('.concat(pd.length, ")</b>").concat(pdH, "</div>") : "");
+    const L2 = nv.slice().sort(byOrder).filter((w) => !w.an || dayData[w.id]);
+    const came = L2.filter((w) => {
+      const c = dayData[w.id];
+      return c && SL.some((s) => c[s[0]]);
+    });
+    const not = L2.filter((w) => !w.an && !came.includes(w));
+    $("#aStat").innerHTML = "<div><b>".concat(came.length, "/").concat(L2.filter((w) => !w.an).length, "</b><span>ng\u01B0\u1EDDi \u0111\xE3 ch\u1EA5m</span></div>") + (not.length ? '<div style="flex:1 1 260px"><span>Ch\u01B0a ch\u1EA5m</span><br><strong>'.concat(not.map((w) => esc(w.ten)).join(", "), "</strong></div>") : "");
+    const tb = $("#aRows"), foc = document.activeElement;
+    const html = L2.map((w) => {
+      const c = dayData[w.id] || {};
+      const m = dayM(c);
+      return '<tr data-id="'.concat(esc(w.id), '"><td><span class="who">').concat(av(w, "face"), "<span>").concat(esc(w.ten), '<br><small class="note">').concat(LOAI[loai(w)][0]).concat(loai(w) === "pl" ? "" : " \xB7 " + (isP(w) ? "mu\u1ED9n nh\u1EA5t" : "v\xE0o") + " " + esc(gvOf(w)), "</small></span></span></td>").concat(SL.map((s) => {
+        const lm = lateM2(w, c, s[0]), fg = c.ngay && forgots2([c]).some((e) => e.k === s[0]);
+        return '<td><input type="time" data-k="'.concat(s[0], '" value="').concat(esc(c[s[0]] || ""), '" aria-label="').concat(s[1], " ").concat(esc(w.ten), '">').concat(lm ? '<br><small class="miss">mu\u1ED9n '.concat(lm, "p</small>") : "").concat(fg ? '<br><small class="miss">qu\xEAn ch\u1EA5m</small>' : "").concat(anhD[w.id + "_" + s[0]] ? '<button class="th" data-ph="'.concat(esc(w.id + "_" + s[0]), '" aria-label="Xem \u1EA3nh"><img src="').concat(esc(anhD[w.id + "_" + s[0]]), '" alt=""></button>') : c["np_" + s[0]] && c[s[0]] ? '<small class="miss">kh\xF4ng \u1EA3nh</small>' : "", "</td>");
+      }).join(""), "<td><b>").concat(fmtH(m), "</b>").concat(c.ng && c.ng.length ? '<br><small class="note">'.concat(esc(outTxt(c)), "</small>") : "", "</td></tr>");
+    }).join("");
+    if (foc && foc.closest && foc.closest("#aRows")) return;
+    tb.innerHTML = html || '<tr><td colspan="6">Ch\u01B0a c\xF3 c\xF4ng nh\xE2n.</td></tr>';
+  }, copy3 = function(t) {
+    navigator.clipboard.writeText(t).then(() => toast2("\u0110\xE3 ch\xE9p, d\xE1n v\xE0o Google Sheet"), () => toast2("M\xE1y kh\xF4ng cho ch\xE9p"));
+  }, renderNv2 = function() {
+    if ($("#admin").hidden) return;
+    const L2 = nv.slice().sort((a, b) => (a.an ? 1 : 0) - (b.an ? 1 : 0) || byOrder(a, b));
+    if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#nList")) return;
+    const opt = (w) => Object.keys(LOAI).map((k) => '<option value="'.concat(k, '"').concat(loai(w) === k ? " selected" : "", ">").concat(LOAI[k][0], "</option>")).join("");
+    $("#nList").innerHTML = L2.map((w) => '<div class="nvrow'.concat(w.an ? " off" : "", '" data-id="').concat(esc(w.id), '"><label title="\u0110\u1ED5i \u1EA3nh">').concat(av(w, "face"), '<input type="file" accept="image/*" hidden></label><div><input class="fld" data-f="ten" value="').concat(esc(w.ten), '" aria-label="T\xEAn" style="width:100%"><div class="note" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px"><select class="fld" data-f="loai" aria-label="Lo\u1EA1i c\xF4ng nh\xE2n" style="min-height:40px">').concat(opt(w), "</select>").concat(loai(w) === "pl" ? "<span>Gi\u1EDD t\u1EF1 do</span>" : "<span>".concat(isP(w) ? "Mu\u1ED9n nh\u1EA5t" : "Gi\u1EDD v\xE0o", ' <input class="fld" type="time" data-f="gv" value="').concat(esc(gvOf(w)), '" style="min-height:40px" aria-label="Gi\u1EDD v\xE0o"></span>'), '<span>Th\u1EE9 t\u1EF1 <input class="fld" data-f="tt" type="number" inputmode="numeric" value="').concat(esc(w.tt || 0), '" style="width:4.5em;min-height:40px" aria-label="Th\u1EE9 t\u1EF1 hi\u1EC3n th\u1ECB"></span><span>Ch\u1EE5p \u1EA3nh <select class="fld" data-f="cam" style="min-height:40px" aria-label="Ch\u1EE5p \u1EA3nh khi ch\u1EA5m">').concat([["", "Theo c\xE0i \u0111\u1EB7t chung"], ["no", "Kh\xF4ng ch\u1EE5p"], ["yes", "Lu\xF4n ch\u1EE5p"]].map(([v, l]) => '<option value="'.concat(v, '"').concat((w.cam || "") === v ? " selected" : "", ">").concat(l, "</option>")).join(""), '</select></span></div></div><div class="acts"><button class="btn alt" data-a="an">').concat(w.an ? "\u0110i l\xE0m l\u1EA1i" : "Cho ngh\u1EC9", "</button></div></div>")).join("") || '<p class="note">Ch\u01B0a c\xF3 ai. Th\xEAm ng\u01B0\u1EDDi \u0111\u1EA7u ti\xEAn \u1EDF tr\xEAn.</p>';
+  }, shrink2 = function(f, S0, Q) {
+    return new Promise((ok, no) => {
+      const img = new Image();
+      img.onload = () => {
+        const S = S0 || 240, c = document.createElement("canvas");
+        c.width = c.height = S;
+        const r = Math.min(img.width, img.height);
+        c.getContext("2d").drawImage(img, (img.width - r) / 2, (img.height - r) / 2, r, r, 0, 0, S, S);
+        URL.revokeObjectURL(img.src);
+        ok(c.toDataURL("image/jpeg", Q || 0.78));
+      };
+      img.onerror = no;
+      img.src = URL.createObjectURL(f);
+    });
+  }, upd2 = function(id, patch) {
+    const w = nv.find((x) => x.id === id);
+    if (!w || !db) return;
+    const d = Object.assign({}, w, patch);
+    delete d.id;
+    Object.assign(w, patch);
+    return db.doc("nv/" + id).set(d).then(() => toast2("\u0110\xE3 l\u01B0u")).catch(() => toast2("L\u01B0u kh\xF4ng \u0111\u01B0\u1EE3c"));
+  }, saveCfg2 = function(patch, msg) {
+    if (!db) return;
+    const d = Object.assign({}, cfgRaw, patch);
+    db.doc("cfg/main").set(d).then(() => {
+      cfgRaw = d;
+      Object.assign(cfg, patch);
+      toast2(msg);
+    }).catch(() => toast2("Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c"));
+  }, renderVoice2 = function() {
+    pickVoice2();
+    $("#vState").textContent = viVoice ? "M\xE1y n\xE0y c\xF3 gi\u1ECDng ti\u1EBFng Vi\u1EC7t: " + viVoice.name + "." : "M\xE1y n\xE0y kh\xF4ng c\xF3 gi\u1ECDng ti\u1EBFng Vi\u1EC7t c\xE0i s\u1EB5n, app d\xF9ng gi\u1ECDng \u0111\u1ECDc ti\u1EBFng Vi\u1EC7t c\u1EE7a Google. \u0110\xE3 l\u01B0u s\u1EB5n trong m\xE1y " + preN + "/" + (preAll || "\u2026") + " c\xE2u, c\xE2u \u0111\xE3 l\u01B0u th\xEC m\u1EA5t m\u1EA1ng v\u1EABn \u0111\u1ECDc \u0111\u01B0\u1EE3c.";
+    $("#vOn").checked = cfg.giong !== false;
+    const lo = cfg.loi || {};
+    $("#vList").innerHTML = Object.keys(LOI_DEF).map((k) => '<div class="bar" style="margin-bottom:8px"><label for="v_'.concat(k, '" style="flex:1 1 200px">').concat(LOI_LBL[k], '</label><input class="fld" id="v_').concat(k, '" data-v="').concat(k, '" value="').concat(esc(lo[k] || ""), '" placeholder="').concat(esc(LOI_DEF[k]), '" style="flex:2 1 260px"><button class="btn alt" data-vt="').concat(k, '">Nghe th\u1EED</button></div>')).join("");
+  }, absents2 = function(w, m, map) {
+    if (isP(w)) return [];
+    const last2 = addD(today, -1), endM = addD(addD(m + "-01", 32).slice(0, 7) + "-01", -1);
+    let d = [m + "-01", w.bd || START, START].sort()[2];
+    const out = [];
+    const end = [last2, endM].sort()[0];
+    while (d <= end) {
+      const x = map[d];
+      if (!(x && SL.some((s) => x[s[0]]))) {
+        const ok = (k) => {
+          const p = phep[k];
+          return p && p.tt === "duyet";
+        }, ch = (k) => {
+          const p = phep[k];
+          return p && p.tt === "cho";
+        }, b = d + "_" + w.id;
+        if (!(ok(b) || ok(b + "_s") && ok(b + "_c"))) {
+          const z = xet[b];
+          out.push({ ngay: d, cho: !!(ch(b) || ch(b + "_s") || ch(b + "_c")), kq: z ? z.kq : "" });
+        }
+      }
+      d = addD(d, 1);
+    }
+    return out;
+  }, cc2 = function(w, docs, m) {
+    if (isP(w)) return { t: "Kh\xF4ng \xE1p d\u1EE5ng", c: "", why: "", xx: 0, n: 0, ph: 0, ab: [] };
+    const n = lates2(w, docs).length, map = {};
+    docs.forEach((x) => map[x.ngay] = x);
+    const ngx = Math.max(0, outsOf(docs).length - 3), ph = phepDays(w.id, m) + ngx;
+    const ab = absents2(w, m, map), loi3 = ab.filter((a) => a.kq === "loi").length, xx = ab.filter((a) => !a.kq).length;
+    let t = "\u0110\u1EE7 chuy\xEAn c\u1EA7n", c = "okc";
+    if (ph > 2 || loi3 || n >= 5) {
+      t = "Kh\xF4ng c\xF3 chuy\xEAn c\u1EA7n";
+      c = "miss";
+    } else if (n >= 3) {
+      t = "Tr\u1EEB \xBD chuy\xEAn c\u1EA7n";
+      c = "miss";
+    }
+    const why = [];
+    if (n) why.push(n + " l\u1EA7n mu\u1ED9n");
+    if (ph) why.push("ph\xE9p " + nd(ph) + "/2 ng\xE0y" + (ngx ? " (c\xF3 " + ngx + " ng\xE0y do ra ngo\xE0i qu\xE1 3 l\u1EA7n)" : ""));
+    if (loi3) why.push(loi3 + " ng\xE0y v\u1EAFng kh\xF4ng ph\xE9p");
+    if (xx) why.push(xx + " ng\xE0y v\u1EAFng \u0111ang xem x\xE9t");
+    return { t: t + (xx && c !== "miss" ? " \xB7 \u0111ang xem x\xE9t" : ""), c: xx && c !== "miss" ? "cho" : c, why: why.join(" \xB7 "), xx, n, ph, ab };
+  }, openLich2 = function(id, force, mode) {
+    const w = nv.find((x) => x.id === id);
+    if (!w) return;
+    lw = w;
+    lForce = !!force;
+    lMode = mode || "lich";
+    pm = force ? "xem" : "";
+    lowAsk = false;
+    selC = /* @__PURE__ */ new Set();
+    selP = /* @__PURE__ */ new Set();
+    selLy = "";
+    lWk = addD(wkStart(today), 7);
+    loadDraft2();
+    $("#lFace").innerHTML = av(w, "face");
+    $("#lName").textContent = w.ten;
+    $("#lType").textContent = LOAI[loai(w)][0] + ({ pt: " \xB7 \u0111\u1EBFn mu\u1ED9n nh\u1EA5t " + gvOf(w), pc: " \xB7 th\u1EE9 2 \u2013 th\u1EE9 6, \u0111\u1EBFn mu\u1ED9n nh\u1EA5t " + gvOf(w), pl: " \xB7 l\xE0m khi qu\u1EA3n l\xFD g\u1ECDi" }[loai(w)] || " \xB7 v\xE0o l\xFAc " + gvOf(w) + ", l\xE0m t\u1EA5t c\u1EA3 c\xE1c ng\xE0y");
+    renderLich2();
+    show2("#lich");
+    if (!force) autoClose2(12e4);
+    $("#lich").scrollTop = 0;
+  }, loadDraft2 = function() {
+    const r = lich[lWk + "_" + lw.id];
+    dr = {};
+    for (let i = 0; i < 7; i++) {
+      const d = addD(lWk, i);
+      const v = r && r.d && r.d[d];
+      dr[d] = { s: !!(v && v.s), c: !!(v && v.c) };
+    }
+  }, renderLich2 = function() {
+    const w = lw;
+    if (!w) return;
+    const tabs = '<div class="chips"><button class="chip" data-lm="cong" aria-pressed="'.concat(lMode === "cong", '">C\xF4ng th\xE1ng n\xE0y</button><button class="chip" data-lm="lich" aria-pressed="').concat(lMode === "lich", '">').concat({ pt: "L\u1ECBch l\xE0m vi\u1EC7c / Ngh\u1EC9 ph\xE9p", pc: "Ngh\u1EC9 ph\xE9p", pl: "L\u1ECBch l\xE0m vi\u1EC7c" }[loai(w)] || "Ngh\u1EC9 ph\xE9p", "</button></div>");
+    const L2 = loai(w);
+    if (lMode !== "cong" && L2 !== "pt") pm = "nghi";
+    $("#lBody").innerHTML = tabs + (lMode === "cong" ? congHtml2(w) : L2 === "pt" ? ptHtml2(w) : L2 === "pc" ? pcHtml2(w) : L2 === "pl" ? plHtml2(w) : ftHtml2(w));
+  }, ftHtml2 = function(w) {
+    pm = "nghi";
+    const m = today.slice(0, 7), s = cc2(w, monDocs(w.id), m), first = addD(today, 3), days = [];
+    for (let i = 0; i < 21; i++) days.push(addD(first, i));
+    const can = (d, ca) => {
+      const p = phep[d + "_" + w.id + "_" + ca], q = phep[d + "_" + w.id];
+      return !(p && p.tt !== "tuchoi") && !(q && q.tt !== "tuchoi");
+    };
+    const cnt = {};
+    Object.values(phep).filter((p) => p.nv === w.id && p.tt !== "tuchoi").forEach((p) => {
+      const k = String(p.ngay).slice(0, 7);
+      cnt[k] = (cnt[k] || 0) + (p.ca ? 0.5 : 1);
+    });
+    [...selC].forEach((k) => {
+      const mm = k.slice(0, 7);
+      cnt[mm] = (cnt[mm] || 0) + 0.5;
+    });
+    const over = Object.keys(cnt).some((k) => cnt[k] > 2);
+    return '<div class="card" style="margin-top:14px"><h3>Th\xE1ng n\xE0y</h3><p class="cnt '.concat(s.c, '" style="margin:0">').concat(esc(s.t), '</p>\n  <p class="note" style="font-size:17px;margin:6px 0 0">\u0110i mu\u1ED9n ').concat(s.n, " l\u1EA7n \xB7 Ngh\u1EC9 ph\xE9p \u0111\xE3 duy\u1EC7t ").concat(nd(s.ph), "/2 ng\xE0y").concat(s.xx ? " \xB7 " + s.xx + " ng\xE0y v\u1EAFng \u0111ang xem x\xE9t" : "", '</p>\n  <p class="note">Mu\u1ED9n 3 l\u1EA7n tr\u1EEB \xBD chuy\xEAn c\u1EA7n, 5 l\u1EA7n m\u1EA5t chuy\xEAn c\u1EA7n. Ngh\u1EC9 ph\xE9p qu\xE1 2 ng\xE0y m\u1EA5t chuy\xEAn c\u1EA7n. Ngh\u1EC9 n\u1EEDa ng\xE0y t\xEDnh 0,5 ng\xE0y.</p></div>\n  <div class="card"><h3>Xin ngh\u1EC9</h3><p class="note" style="font-size:16px">Ch\u1EA1m ch\u1ECDn bu\u1ED5i mu\u1ED1n ngh\u1EC9: S\xE1ng, Chi\u1EC1u ho\u1EB7c C\u1EA3 ng\xE0y. Ph\u1EA3i xin tr\u01B0\u1EDBc \xEDt nh\u1EA5t 3 ng\xE0y.</p>\n  <div class="wk">').concat(days.map((d) => "<b>".concat(dLbl(d), '</b><div class="chips">').concat(["s", "c"].map((ca) => '<button class="chip" data-sel="'.concat(d, "|").concat(ca, '" aria-pressed="').concat(selC.has(d + "|" + ca), '" ').concat(can(d, ca) ? "" : "disabled", ">").concat(CA[ca]).concat(can(d, ca) ? "" : "<br><small>\u0111\xE3 xin</small>", "</button>")).join("")).concat(can(d, "s") && can(d, "c") ? '<button class="chip" data-all="'.concat(d, '" aria-pressed="').concat(selC.has(d + "|s") && selC.has(d + "|c"), '">C\u1EA3 ng\xE0y</button>') : "", "</div>")).join(""), '</div>\n  <p class="note" style="font-size:16px;margin-top:14px">L\xFD do</p><div class="chips">').concat(LY.map((l) => '<button class="chip" data-ly="'.concat(esc(l), '" aria-pressed="').concat(selLy === l, '">').concat(esc(l), "</button>")).join(""), "</div>\n  ").concat(over ? '<p class="warn" style="font-size:20px;margin-top:12px">Qu\xE1 2 ng\xE0y ph\xE9p trong th\xE1ng s\u1EBD m\u1EA5t chuy\xEAn c\u1EA7n</p>' : "", '\n  <button class="go out" id="lSendC" style="min-height:90px;font-size:30px;margin-top:14px;width:100%" ').concat(selC.size ? "" : "disabled", ">").concat(selC.size ? "G\u1EECI \u0110\u01A0N NGH\u1EC8 " + nd(selC.size / 2) + " NG\xC0Y" : "CH\u1ECCN BU\u1ED4I NGH\u1EC8", "</button></div>").concat(myReqs2(w));
+  }, myReqs2 = function(w) {
+    const mine = Object.values(phep).filter((p) => p.nv === w.id && p.ca && p.ngay >= addD(today, -7)).map((p) => ({ id: "phep/" + p.id, lbl: "Ngh\u1EC9 " + CA[p.ca].toLowerCase() + " " + dLbl(p.ngay), tt: p.tt, ngay: p.ngay })).concat(Object.values(bu).filter((b) => b.nv === w.id && b.ngay >= addD(today, -7)).map((b) => ({ id: "bu/" + b.id, lbl: "B\xF9 " + CA[b.ca].toLowerCase() + " " + dLbl(b.ngay), tt: b.tt, ngay: b.ngay }))).concat(Object.values(doi).filter((z) => z.nv === w.id && z.tuan >= wkStart(today)).map((z) => ({ id: "doi/" + z.id, lbl: "\u0110\u1ED5i l\u1ECBch tu\u1EA7n " + dLbl(z.tuan), tt: z.tt, ngay: addD(z.tuan, 6) }))).sort((a, b) => a.ngay < b.ngay ? -1 : 1);
+    return mine.length ? '<div class="card"><h3>\u0110\u01A1n \u0111\xE3 g\u1EEDi</h3>'.concat(mine.map((o) => '<div class="lrow"><b>'.concat(esc(o.lbl), "</b>").concat(pill(o.tt)).concat(o.tt === "cho" && o.ngay >= today ? '<button class="sm" data-del="'.concat(esc(o.id), '">Hu\u1EF7</button>') : "", "</div>")).join(""), "</div>") : "";
+  }, pcHtml2 = function(w) {
+    pm = "nghi";
+    const s = pcSum2(w, monDocs(w.id), today.slice(0, 7)), first = addD(today, 3), days = [];
+    for (let i = 0; days.length < 15; i++) {
+      const d = addD(first, i), wd = D(d).getDay();
+      if (wd >= 1 && wd <= 5) days.push(d);
+    }
+    const can = (d, ca) => {
+      const p = phep[d + "_" + w.id + "_" + ca];
+      return !(p && p.tt !== "tuchoi");
+    };
+    return '<div class="card" style="margin-top:14px"><h3>Th\xE1ng n\xE0y</h3><p class="cnt '.concat(s.warn ? "miss" : "okc", '" style="margin:0">\u0110\xE3 ngh\u1EC9 ').concat(nd(s.tot), "/2 ng\xE0y").concat(s.warn ? " \xB7 Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng" : "", '</p>\n  <p class="note" style="font-size:17px;margin:6px 0 0">Ngh\u1EC9 c\xF3 ph\xE9p ').concat(nd(s.phep), " ng\xE0y \xB7 Ngh\u1EC9 kh\xF4ng ph\xE9p ").concat(nd(s.kp), " ng\xE0y (t\xEDnh g\u1EA5p \u0111\xF4i)").concat(s.xx ? " \xB7 " + s.xx + " ca v\u1EAFng \u0111ang xem x\xE9t" : "", '</p>\n  <p class="note">L\u1ECBch c\u1ED1 \u0111\u1ECBnh th\u1EE9 2 \u2013 th\u1EE9 6, c\u1EA3 s\xE1ng v\xE0 chi\u1EC1u. Xin ngh\u1EC9 tr\u01B0\u1EDBc \xEDt nh\u1EA5t 3 ng\xE0y. 1 ng\xE0y ngh\u1EC9 kh\xF4ng ph\xE9p t\xEDnh b\u1EB1ng 2 ng\xE0y c\xF3 ph\xE9p.</p></div>\n  <div class="card"><h3>Xin ngh\u1EC9</h3><p class="note" style="font-size:16px">Ch\u1EA1m ch\u1ECDn bu\u1ED5i mu\u1ED1n ngh\u1EC9: S\xE1ng, Chi\u1EC1u ho\u1EB7c C\u1EA3 ng\xE0y.</p>\n  <div class="wk">').concat(days.map((d) => "<b>".concat(dLbl(d), '</b><div class="chips">').concat(["s", "c"].map((ca) => '<button class="chip" data-sel="'.concat(d, "|").concat(ca, '" aria-pressed="').concat(selC.has(d + "|" + ca), '" ').concat(can(d, ca) ? "" : "disabled", ">").concat(CA[ca]).concat(can(d, ca) ? "" : "<br><small>\u0111\xE3 xin</small>", "</button>")).join("")).concat(can(d, "s") && can(d, "c") ? '<button class="chip" data-all="'.concat(d, '" aria-pressed="').concat(selC.has(d + "|s") && selC.has(d + "|c"), '">C\u1EA3 ng\xE0y</button>') : "", "</div>")).join(""), '</div>\n  <p class="note" style="font-size:16px;margin-top:14px">L\xFD do</p><div class="chips">').concat(LY.map((l) => '<button class="chip" data-ly="'.concat(esc(l), '" aria-pressed="').concat(selLy === l, '">').concat(esc(l), "</button>")).join(""), '</div>\n  <button class="go out" id="lSendC" style="min-height:90px;font-size:30px;margin-top:14px;width:100%" ').concat(selC.size ? "" : "disabled", ">").concat(selC.size ? "G\u1EECI \u0110\u01A0N NGH\u1EC8 " + nd(selC.size / 2) + " NG\xC0Y" : "CH\u1ECCN BU\u1ED4I NGH\u1EC8", "</button></div>").concat(myReqs2(w));
+  }, plHtml2 = function(w) {
+    return '<div class="card" style="margin-top:14px"><h3>Partime linh ho\u1EA1t</h3><p style="font-size:20px;margin:0">B\u1EA1n \u0111i l\xE0m khi qu\u1EA3n l\xFD g\u1ECDi, kh\xF4ng c\u1EA7n \u0111\u0103ng k\xFD l\u1ECBch hay xin ngh\u1EC9. Nh\u1EDB ch\u1EA5m V\xC0O v\xE0 RA m\u1ED7i bu\u1ED5i, qu\xEAn ch\u1EA5m v\u1EABn b\u1ECB t\xEDnh l\u1ED7i.</p></div>';
+  }, ptStat2 = function(w, d, ca) {
+    const v = regOf2(w, d), p = phep[d + "_" + w.id + "_" + ca], b = bu[d + "_" + ca + "_" + w.id], x = wmap(w.id)[d];
+    if (p && p.tt === "duyet") return ["Ngh\u1EC9 ph\xE9p", "okc"];
+    if (p && p.tt === "cho") return ["Ch\u1EDD duy\u1EC7t ngh\u1EC9", "cho"];
+    if (!v[ca]) {
+      if (b) return [b.tt === "duyet" ? caOk(x, ca, w) ? "\u0110\xE3 b\xF9" : "B\xF9 \u0111\xE3 duy\u1EC7t" : b.tt === "cho" ? "B\xF9 ch\u1EDD duy\u1EC7t" : "B\xF9 kh\xF4ng duy\u1EC7t", b.tt === "tuchoi" ? "miss" : "okc"];
+      return null;
+    }
+    if (d < today) return caOk(x, ca, w) ? ["\u0110\u1EE7 ca", "okc"] : ["Thi\u1EBFu ca", "miss"];
+    if (d === today) return caOk(x, ca, w) ? ["\u0110\u1EE7 ca", "okc"] : ["H\xF4m nay", ""];
+    return ["\u0110\xE3 \u0111\u0103ng k\xFD", ""];
+  }, ptHtml2 = function(w) {
+    const nm = addD(wkStart(today), 7), cw = wkStart(today), isNext = lWk === nm, tmr = addD(today, 1);
+    const days = [];
+    for (let i = 0; i < 7; i++) days.push(addD(lWk, i));
+    const saved = lich[lWk + "_" + w.id], dl = addD(nm, -1);
+    const modes = isNext ? [["dk", "\u0110\u0103ng k\xFD l\u1ECBch"], ["nghi", "Xin ngh\u1EC9"]] : [["xem", "Xem tu\u1EA7n n\xE0y"], ["nghi", "Xin ngh\u1EC9"], ["doi", "Xin \u0111\u1ED5i l\u1ECBch"], ["bu", "\u0110\u0103ng k\xFD l\xE0m b\xF9"]];
+    if (!modes.some((m) => m[0] === pm)) pm = modes[0][0];
+    const head = '<div class="chips" style="margin:14px 0 12px"><button class="chip" data-wk="'.concat(cw, '" aria-pressed="').concat(lWk === cw, '">Tu\u1EA7n n\xE0y<br><small>').concat(dLbl(cw), '</small></button><button class="chip" data-wk="').concat(nm, '" aria-pressed="').concat(isNext, '">Tu\u1EA7n sau<br><small>').concat(dLbl(nm), '</small></button></div>\n  <div class="chips" style="margin-bottom:12px">').concat(modes.map(([k, l]) => '<button class="chip" data-pm="'.concat(k, '" aria-pressed="').concat(pm === k, '">').concat(l, "</button>")).join(""), "</div>");
+    const map = wmap(w.id);
+    let body = "";
+    if (pm === "dk" || pm === "doi" || lForce && pm === "xem") {
+      const edit = (d) => lForce || pm === "dk" || d >= tmr;
+      const n = days.reduce((s, d) => s + caN(dr[d]), 0), hasLv = days.some((d) => ["s", "c"].some((ca) => phep[d + "_" + w.id + "_" + ca] && phep[d + "_" + w.id + "_" + ca].tt !== "tuchoi"));
+      const dz = doi[lWk + "_" + w.id];
+      body = '<p class="note" style="font-size:16px;margin:0 0 10px">'.concat(pm === "dk" ? "\u0110\u0103ng k\xFD mu\u1ED9n nh\u1EA5t h\u1EBFt " + dLbl(dl) + ". C\u1EA7n \u0111\u1EE7 7 ca m\u1ED7i tu\u1EA7n, m\u1ED7i bu\u1ED5i l\xE0 1 ca." : pm === "doi" ? "Ch\u1ECDn l\u1EA1i l\u1ECBch cho c\xE1c ng\xE0y t\u1EEB mai tr\u1EDF \u0111i. Qu\u1EA3n l\xFD duy\u1EC7t th\xEC l\u1ECBch m\u1EDBi c\xF3 hi\u1EC7u l\u1EF1c." : "Qu\u1EA3n l\xFD \u0111ang s\u1EEDa l\u1ECBch tu\u1EA7n n\xE0y.", '</p>\n    <div class="wk">').concat(days.map((d) => "<b>".concat(dLbl(d), '</b><div class="chips">').concat(["s", "c"].map((ca) => '<button class="chip" data-ca="'.concat(ca, '" data-d="').concat(d, '" aria-pressed="').concat(!!dr[d][ca], '" ').concat(edit(d) ? "" : "disabled", ">").concat(CA[ca], "</button>")).join(""), "</div>")).join(""), '</div>\n    <p class="cnt ').concat(n < 7 && !hasLv ? "miss" : "okc", '" style="margin:14px 0 6px">\u0110\xE3 ch\u1ECDn ').concat(n, " ca").concat(n < 7 ? hasLv ? " \xB7 tu\u1EA7n c\xF3 ngh\u1EC9 ph\xE9p" : " \xB7 c\xF2n thi\u1EBFu " + (7 - n) + " ca \u0111\u1EC3 \u0111\u1EE7 7" : "", "</p>\n    ").concat(pm === "doi" && dz && dz.tt === "cho" ? '<p class="warn" style="font-size:18px">\u0110ang c\xF3 \u0111\u01A1n \u0111\u1ED5i l\u1ECBch ch\u1EDD duy\u1EC7t. G\u1EEDi l\u1EA1i s\u1EBD thay \u0111\u01A1n c\u0169.</p>' : "", "\n    ").concat(lowAsk ? '<div class="late" style="max-width:none;margin-top:6px"><p>B\u1EA1n m\u1EDBi \u0111\u0103ng k\xFD '.concat(n, " ca, ch\u01B0a \u0111\u1EE7 7 ca.<small>B\u1EA1n ph\u1EA3i \u0111\u0103ng k\xFD l\xE0m b\xF9 ").concat(7 - n, ' ca trong tu\u1EA7n \u0111\u1EC3 \u0111\u1EE7 7 ca. Kh\xF4ng b\xF9 s\u1EBD b\u1ECB t\xEDnh l\u1ED7i thi\u1EBFu ca.</small></p></div>\n    <div class="pbtns" style="width:100%;margin-top:12px"><button class="go in" id="lLowYes" style="min-height:90px;font-size:28px">\u0110\u1ED2NG \xDD G\u1EECI</button><button class="go" id="lLowNo" style="min-height:90px;font-size:28px;background:var(--card);color:var(--ink);border:3px solid var(--line)">CH\u1ECCN TH\xCAM CA</button></div>') : '<button class="go in" id="lSendL" style="min-height:90px;font-size:30px;width:100%" '.concat(n ? "" : "disabled", ">").concat(pm === "doi" ? "G\u1EECI \u0110\u01A0N \u0110\u1ED4I L\u1ECACH" : saved ? "L\u01AFU L\u1EA0I L\u1ECACH" : "G\u1EECI L\u1ECACH TU\u1EA6N", "</button>"), "\n    ").concat(pm === "dk" && saved ? '<p class="note" style="font-size:16px">\u0110\xE3 g\u1EEDi l\xFAc '.concat(hm(new Date(saved.gui || 0)), " ").concat(dLbl(ymd(new Date(saved.gui || 0))), ". S\u1EEDa \u0111\u01B0\u1EE3c \u0111\u1EBFn h\u1EBFt ").concat(dLbl(dl), ".</p>") : "");
+    } else if (pm === "nghi" || pm === "bu") {
+      const can = (d, ca) => {
+        const v = regOf2(w, d);
+        if (pm === "nghi") {
+          const p = phep[d + "_" + w.id + "_" + ca];
+          return v[ca] && d >= tmr && !(p && p.tt !== "tuchoi");
+        }
+        const b = bu[d + "_" + ca + "_" + w.id];
+        return !v[ca] && d >= today && !(b && b.tt !== "tuchoi");
+      };
+      const used = phepPT2(w, monDocs(w.id), today.slice(0, 7)).n;
+      body = '<p class="note" style="font-size:16px;margin:0 0 10px">'.concat(pm === "nghi" ? "Ch\u1ECDn ca \u0111\xE3 \u0111\u0103ng k\xFD mu\u1ED1n ngh\u1EC9. G\u1EEDi tr\u01B0\u1EDBc \xEDt nh\u1EA5t 1 ng\xE0y, qu\u1EA3n l\xFD duy\u1EC7t m\u1EDBi \u0111\u01B0\u1EE3c ngh\u1EC9. M\u1ED7i th\xE1ng ngh\u1EC9 ph\xE9p t\u1ED1i \u0111a 3 ca (th\xE1ng n\xE0y \u0111\xE3 duy\u1EC7t " + used + " ca); t\u1EEB ca th\u1EE9 4 m\xE0 kh\xF4ng b\xF9 th\xEC tr\u1EEB 40.000\u0111/ca." : "Ch\u1ECDn ca ch\u01B0a \u0111\u0103ng k\xFD \u0111\u1EC3 l\xE0m b\xF9 trong tu\u1EA7n n\xE0y. Qu\u1EA3n l\xFD duy\u1EC7t th\xEC ca b\xF9 m\u1EDBi \u0111\u01B0\u1EE3c t\xEDnh.", '</p>\n    <div class="wk">').concat(days.map((d) => "<b>".concat(dLbl(d), '</b><div class="chips">').concat(["s", "c"].map((ca) => {
+        const k = d + "|" + ca;
+        return '<button class="chip" data-sel="'.concat(k, '" aria-pressed="').concat(selC.has(k), '" ').concat(can(d, ca) ? "" : "disabled", ">").concat(CA[ca], "</button>");
+      }).join(""), "</div>")).join(""), "</div>\n    ").concat(pm === "nghi" ? '<p class="note" style="font-size:16px;margin-top:14px">L\xFD do</p><div class="chips">'.concat(LY.map((l) => '<button class="chip" data-ly="'.concat(esc(l), '" aria-pressed="').concat(selLy === l, '">').concat(esc(l), "</button>")).join(""), "</div>") : "", '\n    <button class="go ').concat(pm === "nghi" ? "out" : "in", '" id="lSendC" style="min-height:90px;font-size:30px;margin-top:14px;width:100%" ').concat(selC.size ? "" : "disabled", ">").concat(selC.size ? (pm === "nghi" ? "G\u1EECI \u0110\u01A0N NGH\u1EC8 " : "G\u1EECI \u0110\u0102NG K\xDD B\xD9 ") + selC.size + " CA" : "CH\u1ECCN CA", "</button>");
+    } else {
+      const ev = weekEval2(w, lWk, map);
+      body = '<p class="cnt '.concat(ev.need ? "miss" : "okc", '" style="margin:0 0 6px">').concat(ev.need ? "C\xF2n thi\u1EBFu " + ev.need + " ca, ph\u1EA3i \u0111\u0103ng k\xFD l\xE0m b\xF9" : "Tu\u1EA7n n\xE0y ch\u01B0a thi\u1EBFu ca n\xE0o", '</p>\n    <p class="note" style="font-size:17px;margin:0 0 6px">\u0110\u0103ng k\xFD ').concat(ev.regd.length, " ca \xB7 \u0110\u1EE7 ").concat(ev.ok.length, " \xB7 Thi\u1EBFu ").concat(ev.miss.length, " \xB7 \u0110\xE3 b\xF9 ").concat(ev.credit, " \xB7 Ngh\u1EC9 ph\xE9p ").concat(ev.lv.length, "</p>\n    ").concat(!ev.lv.length && ev.regd.length + ev.bus.length < 7 ? '<p class="warn" style="font-size:19px;margin:0 0 12px">Tu\u1EA7n n\xE0y m\u1EDBi c\xF3 '.concat(ev.regd.length + ev.bus.length, " ca. C\u1EA7n \u0111\u0103ng k\xFD l\xE0m b\xF9 th\xEAm ").concat(7 - ev.regd.length - ev.bus.length, " ca \u0111\u1EC3 \u0111\u1EE7 7.</p>") : "", '\n    <div class="wk">').concat(days.map((d) => "<b>".concat(dLbl(d), "</b><div>").concat(["s", "c"].map((ca) => {
+        const s = ptStat2(w, d, ca);
+        return s ? '<span class="pill2 '.concat(s[1], '">').concat(CA[ca], ": ").concat(s[0], "</span>") : "";
+      }).join(" ") || '<span class="note">Kh\xF4ng \u0111\u0103ng k\xFD</span>', "</div>")).join(""), "</div>\n    ").concat(saved ? "" : '<p class="warn" style="font-size:18px">Tu\u1EA7n n\xE0y ch\u01B0a \u0111\u0103ng k\xFD l\u1ECBch</p>');
+    }
+    return '<div class="card">'.concat(head).concat(body, "</div>").concat(myReqs2(w));
+  }, congHtml2 = function(w) {
+    const m = today.slice(0, 7), docs = monDocs(w.id).sort((a, b) => a.ngay < b.ngay ? 1 : -1);
+    const Lt = lates2(w, docs), F = loi2(w, docs, m, wmap(w.id)), tot = docs.reduce((s, x) => s + dayM(x), 0);
+    const pL = Lt.reduce((s, e) => s + e.phat, 0), pF = F.filter((e) => e.phat > 0).reduce((s, e) => s + e.phat, 0), hF = F.filter((e) => e.phat < 0).length;
+    const c = cc2(w, docs, m);
+    const note = (x) => (outTxt(x) ? [outTxt(x)] : []).concat(Lt.filter((e) => e.ngay === x.ngay).map((e) => "Mu\u1ED9n " + (e.k === "s1" ? "s\xE1ng" : "chi\u1EC1u") + " " + e.m + "p: " + money(e.phat))).concat(F.filter((e) => e.ngay === x.ngay).map((e) => loiTxt(e) + ": " + fTxt(e.phat))).join("; ");
+    return '<div class="card"><h3>Th\xE1ng '.concat(esc(m.slice(5)), "/").concat(esc(m.slice(0, 4)), '</h3><p class="cnt" style="margin:0">T\u1ED5ng gi\u1EDD l\xE0m: ').concat(fmtH(tot) || "0h00", "</p>\n  ").concat((() => {
+      const no = outsOf(docs).length;
+      return no ? '<p style="font-size:20px;margin:8px 0 0">Ra ngo\xE0i: <b class="'.concat(no > 3 ? "miss" : "", '">').concat(no, " l\u1EA7n</b> (t\u1ED1i \u0111a 3 l\u1EA7n/th\xE1ng)</p>") : "";
+    })(), '\n  <p style="font-size:20px;margin:8px 0 0">\u0110i mu\u1ED9n: <b class="').concat(Lt.length ? "miss" : "", '">').concat(Lt.length, " l\u1EA7n</b>").concat(pL ? " \xB7 tr\u1EEB " + pL.toLocaleString("vi-VN") + "\u0111" : "", '</p>\n  <p style="font-size:20px;margin:4px 0 0">').concat({ pt: "Qu\xEAn ch\u1EA5m / thi\u1EBFu ca", pc: "Qu\xEAn ch\u1EA5m / v\u1EC1 s\u1EDBm" }[loai(w)] || "Qu\xEAn ch\u1EA5m", ': <b class="').concat(F.length ? "miss" : "", '">').concat(F.length, " l\u1EA7n</b>").concat(pF ? " \xB7 tr\u1EEB " + pF.toLocaleString("vi-VN") + "\u0111" : "").concat(hF ? " \xB7 " + hF + " ng\xE0y tr\u1EEB \xBD l\u01B0\u01A1ng" : "", "</p>\n  ").concat(!isP(w) ? '<p style="font-size:20px;margin:4px 0 0">Chuy\xEAn c\u1EA7n: <b class="'.concat(c.c, '">').concat(esc(c.t), "</b></p>") : loai(w) === "pt" ? (() => {
+      const pp = phepPT2(w, docs, m, wmap(w.id)), sp = shortPT2(w, docs, m, wmap(w.id));
+      return '<p style="font-size:20px;margin:4px 0 0">Ngh\u1EC9 ph\xE9p: <b class="'.concat(pp.n > 3 ? "miss" : "", '">').concat(pp.n, "/3 ca</b>").concat(pp.phat ? " \xB7 tr\u1EEB " + pp.phat.toLocaleString("vi-VN") + "\u0111" : "").concat(pp.xx ? ' \xB7 <b class="miss">Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng</b>' : "", '</p><p style="font-size:20px;margin:4px 0 0">Bu\u1ED5i thi\u1EBFu so v\u1EDBi 7 ca/tu\u1EA7n: <b class="').concat(sp.B ? "miss" : "", '">').concat(sp.B, " bu\u1ED5i</b>").concat(sp.B ? " \xB7 " + spTxt(sp) : "", "</p>");
+    })() : loai(w) === "pc" ? (() => {
+      const s = pcSum2(w, docs, m);
+      return '<p style="font-size:20px;margin:4px 0 0">\u0110\xE3 ngh\u1EC9: <b class="'.concat(s.warn ? "miss" : "", '">').concat(nd(s.tot), "/2 ng\xE0y</b>").concat(s.warn ? ' \xB7 <b class="miss">Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng</b>' : "", "</p>");
+    })() : "", '</div>\n  <div class="card"><h3>T\u1EEBng ng\xE0y</h3><div class="scroll"><table class="stack"><thead><tr><th>Ng\xE0y</th><th>V\xE0o s\xE1ng</th><th>Ra tr\u01B0a</th><th>V\xE0o chi\u1EC1u</th><th>Ra t\u1ED1i</th><th>Gi\u1EDD l\xE0m</th><th>L\u1ED7i</th></tr></thead><tbody>').concat(docs.map((x) => {
+      const qk = F.filter((e) => e.ngay === x.ngay && e.t === "quen").map((e) => e.k);
+      return "<tr><td><b>".concat(dLbl(x.ngay), "</b></td>").concat(SL.map((s) => "<td>".concat(qk.includes(s[0]) ? '<span class="miss">Qu\xEAn</span>' : esc(x[s[0]] || ""), "</td>")).join(""), "<td><b>").concat(fmtH(dayM(x)), '</b></td><td class="miss">').concat(esc(note(x)), "</td></tr>");
+    }).join("") || '<tr><td colspan="7">Th\xE1ng n\xE0y ch\u01B0a c\xF3 ng\xE0y c\xF4ng n\xE0o.</td></tr>', "</tbody></table></div></div>");
+  }, renderLA2 = function() {
+    if ($("#admin").hidden || $("#t-lich").hidden) return;
+    const name = (id) => {
+      const w = nv.find((x) => x.id === id);
+      return w ? w.ten : "(\u0111\xE3 xo\xE1)";
+    };
+    const m = today.slice(0, 7);
+    const usedM = (id, mm, isCa) => Object.values(phep).filter((p) => p.nv === id && p.tt === "duyet" && !!p.ca === isCa && p.ngay.slice(0, 7) === mm).length;
+    const P = Object.values(phep).map((p) => ({ col: "phep", id: p.id, nv: p.nv, ngay: p.ngay, tt: p.tt, lbl: p.ca ? "Ngh\u1EC9 ca " + CA[p.ca].toLowerCase() + " " + dLbl(p.ngay) : "Ngh\u1EC9 c\u1EA3 ng\xE0y " + dLbl(p.ngay), ly: p.ly, info: p.ca ? loai(nv.find((x) => x.id === p.nv)) !== "pt" ? "th\xE1ng " + p.ngay.slice(5, 7) + " \u0111\xE3 ngh\u1EC9 " + nd(phepDays(p.nv, p.ngay.slice(0, 7))) + "/2 ng\xE0y" : "th\xE1ng " + p.ngay.slice(5, 7) + " \u0111\xE3 duy\u1EC7t " + usedM(p.nv, p.ngay.slice(0, 7), true) + "/3 ca" : "th\xE1ng " + p.ngay.slice(5, 7) + " \u0111\xE3 ngh\u1EC9 " + nd(phepDays(p.nv, p.ngay.slice(0, 7))) + "/2 ng\xE0y" })).concat(Object.values(bu).map((b) => ({ col: "bu", id: b.id, nv: b.nv, ngay: b.ngay, tt: b.tt, lbl: "L\xE0m b\xF9 ca " + CA[b.ca].toLowerCase() + " " + dLbl(b.ngay), info: "" }))).concat(Object.values(doi).map((z) => {
+      const w = nv.find((x) => x.id === z.nv) || { id: z.nv }, ch = [];
+      for (let i = 0; i < 7; i++) {
+        const d = addD(z.tuan, i), o = regOf2(w, d), n = z.d && z.d[d] || {};
+        if (!!o.s !== !!n.s || !!o.c !== !!n.c) ch.push(dLbl(d) + ": " + (caTxt(o) || "ngh\u1EC9") + " \u2192 " + (caTxt(n) || "ngh\u1EC9"));
+      }
+      return { col: "doi", id: z.id, nv: z.nv, ngay: z.tuan, tt: z.tt, lbl: "\u0110\u1ED5i l\u1ECBch tu\u1EA7n " + dLbl(z.tuan), info: ch.join(" \xB7 ") || "kh\xF4ng thay \u0111\u1ED5i" };
+    }));
+    const pend2 = P.filter((p) => p.tt === "cho").sort((a, b) => a.ngay < b.ngay ? -1 : 1), done = P.filter((p) => p.tt !== "cho" && p.ngay >= addD(today, -30)).sort((a, b) => a.ngay < b.ngay ? 1 : -1);
+    const act = (p) => 'data-col="'.concat(p.col, '" data-id="').concat(esc(p.id), '"');
+    $("#laPhep").innerHTML = (pend2.map((p) => '<div class="lrow"><b>'.concat(esc(name(p.nv)), "</b><span>").concat(esc(p.lbl)).concat(p.ly ? " \xB7 " + esc(p.ly) : "", '</span><span class="note">').concat(esc(p.info), '</span><span class="acts"><button class="btn" data-pa="duyet" ').concat(act(p), '>Duy\u1EC7t</button><button class="btn alt" data-pa="tuchoi" ').concat(act(p), ">Kh\xF4ng duy\u1EC7t</button></span></div>")).join("") || '<p class="note">Kh\xF4ng c\xF3 \u0111\u01A1n n\xE0o ch\u1EDD duy\u1EC7t.</p>') + (done.length ? '<details><summary>\u0110\u01A1n \u0111\xE3 x\u1EED l\xFD (30 ng\xE0y)</summary><div style="padding:0 14px 10px">'.concat(done.map((p) => '<div class="lrow"><b>'.concat(esc(name(p.nv)), "</b><span>").concat(esc(p.lbl), "</span>").concat(pill(p.tt)).concat(p.col !== "doi" ? '<button class="sm" data-pa="cho" '.concat(act(p), ">\u0110\u1ED5i l\u1EA1i</button>") : "", "</div>")).join(""), "</div></details>") : "");
+    const ft = nv.filter((w) => !w.an && loai(w) !== "pt").sort(byOrder);
+    const xs = [];
+    ft.forEach((w) => {
+      const map = {};
+      monDocs(w.id).forEach((x) => map[x.ngay] = x);
+      absents2(w, m, map).forEach((a) => xs.push(Object.assign({ w }, a)));
+    });
+    const pcs = nv.filter((w) => !w.an && loai(w) === "pc").sort(byOrder);
+    pcs.forEach((w) => absPC2(w, m, wmap(w.id)).forEach((a) => xs.push(Object.assign({ w }, a))));
+    nv.filter((w) => !w.an && loai(w) === "pt").forEach((w) => absPT2(w, m, wmap(w.id)).forEach((a) => xs.push(Object.assign({ w }, a))));
+    xs.sort((a, b) => a.ngay < b.ngay ? 1 : -1);
+    $("#laXet").innerHTML = xs.map((a) => '<div class="lrow"><b>'.concat(esc(a.w.ten), "</b><span>").concat(dLbl(a.ngay)).concat(a.ca ? " \xB7 ca " + CA[a.ca].toLowerCase() : "", " \xB7 kh\xF4ng ch\u1EA5m c\xF4ng").concat(a.cho ? " (c\xF3 \u0111\u01A1n ch\u1EDD duy\u1EC7t)" : "", "</span>").concat(a.kq ? '<span class="pill '.concat(a.kq === "mien" ? "ok" : "no", '">').concat(a.kq === "mien" ? "B\u1EA5t kh\u1EA3 kh\xE1ng, kh\xF4ng ph\u1EA1t" : a.pt ? "T\xEDnh thi\u1EBFu ca" : a.ca ? "Ngh\u1EC9 kh\xF4ng ph\xE9p, t\xEDnh g\u1EA5p \u0111\xF4i" : "T\xEDnh l\u1ED7i, m\u1EA5t chuy\xEAn c\u1EA7n", "</span>") : '<span class="pill cho">\u0110ang xem x\xE9t</span>', '<span class="acts"><button class="btn" data-xk="mien" data-d="').concat(a.ngay, '" data-id="').concat(esc(a.w.id), '" data-ca="').concat(a.ca || "", '">B\u1EA5t kh\u1EA3 kh\xE1ng</button><button class="btn alt" data-xk="loi" data-d="').concat(a.ngay, '" data-id="').concat(esc(a.w.id), '" data-ca="').concat(a.ca || "", '">').concat(a.pt ? "T\xEDnh l\u1ED7i" : a.ca ? "Kh\xF4ng ph\xE9p" : "T\xEDnh l\u1ED7i", "</button></span></div>")).join("") || '<p class="note">Th\xE1ng n\xE0y ch\u01B0a c\xF3 ng\xE0y v\u1EAFng n\xE0o c\u1EA7n xem x\xE9t.</p>';
+    $("#laCC").innerHTML = ft.length ? '<table class="stack"><thead><tr><th>C\xF4ng nh\xE2n</th><th>\u0110i mu\u1ED9n</th><th>Ph\xE9p \u0111\xE3 duy\u1EC7t</th><th>V\u1EAFng</th><th>Chuy\xEAn c\u1EA7n</th></tr></thead><tbody>'.concat(ft.map((w) => {
+      const s = cc2(w, monDocs(w.id), m);
+      return '<tr><td><span class="who">'.concat(av(w, "face")).concat(esc(w.ten), "</span></td><td>").concat(s.n, "</td><td>").concat(nd(s.ph), "/2 ng\xE0y</td><td>").concat(s.ab.length ? s.ab.length + (s.xx ? " (" + s.xx + " xem x\xE9t)" : "") : "", '</td><td class="').concat(s.c, '"><b>').concat(esc(s.t), "</b></td></tr>");
+    }).join(""), "</tbody></table>") : '<p class="note">Ch\u01B0a c\xF3 c\xF4ng nh\xE2n Fulltime.</p>';
+    const cw = wkStart(today), nm = addD(cw, 7), pts = nv.filter((w) => !w.an && loai(w) === "pt").sort(byOrder), dd = [];
+    for (let i = 0; i < 7; i++) dd.push(addD(nm, i));
+    $("#laPTnow").innerHTML = pts.length ? '<table class="stack"><thead><tr><th>C\xF4ng nh\xE2n</th><th>\u0110\u0103ng k\xFD</th><th>\u0110\u1EE7</th><th>Thi\u1EBFu</th><th>\u0110\xE3 b\xF9</th><th>C\xF2n ph\u1EA3i b\xF9</th><th>Th\xE1ng: l\u1ED7i thi\u1EBFu ca</th><th>Th\xE1ng: bu\u1ED5i thi\u1EBFu 7 ca</th><th>Th\xE1ng: ca ph\xE9p</th></tr></thead><tbody>'.concat(pts.map((w) => {
+      const map = wmap(w.id);
+      const ev = weekEval2(w, cw, map), L2 = loi2(w, monDocs(w.id), m, map).filter((e) => e.t === "thieu").length, pp = phepPT2(w, monDocs(w.id), m, map), sp = shortPT2(w, monDocs(w.id), m, map);
+      return "<tr><td><b>".concat(esc(w.ten), "</b></td><td>").concat(lich[cw + "_" + w.id] ? ev.regd.length : '<span class="miss">Ch\u01B0a \u0111\u0103ng k\xFD</span>', "</td><td>").concat(ev.ok.length, '</td><td class="').concat(ev.miss.length ? "miss" : "", '">').concat(ev.miss.length, "</td><td>").concat(ev.credit, '</td><td class="').concat(ev.need ? "miss" : "", '"><b>').concat(ev.need, "</b></td><td>").concat(L2, '</td><td class="').concat(sp.B ? "miss" : "", '">').concat(sp.B).concat(sp.B ? " \xB7 " + spTxt(sp) : "", '</td><td class="').concat(pp.n > 3 ? "miss" : "", '">').concat(pp.n, "/3").concat(pp.phat ? " \xB7 tr\u1EEB " + pp.phat.toLocaleString("vi-VN") + "\u0111" : "").concat(pp.xx ? " \xB7 <b>Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng</b>" : "", "</td></tr>");
+    }).join(""), "</tbody></table>") : '<p class="note">Ch\u01B0a c\xF3 c\xF4ng nh\xE2n Partime.</p>';
+    $("#laPC").innerHTML = pcs.length ? '<table class="stack"><thead><tr><th>C\xF4ng nh\xE2n</th><th>Ngh\u1EC9 c\xF3 ph\xE9p</th><th>Ngh\u1EC9 kh\xF4ng ph\xE9p (\xD72)</th><th>\u0110ang xem x\xE9t</th><th>T\u1ED5ng quy \u0111\u1ED5i</th></tr></thead><tbody>'.concat(pcs.map((w) => {
+      const s = pcSum2(w, monDocs(w.id), m);
+      return "<tr><td><b>".concat(esc(w.ten), "</b></td><td>").concat(nd(s.phep), " ng\xE0y</td><td>").concat(nd(s.kp), " ng\xE0y</td><td>").concat(s.xx ? s.xx + " ca" : "", '</td><td class="').concat(s.warn ? "miss" : "okc", '"><b>').concat(nd(s.tot), "/2 ng\xE0y").concat(s.warn ? " \xB7 Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng" : "", "</b></td></tr>");
+    }).join(""), "</tbody></table>") : '<p class="note">Ch\u01B0a c\xF3 c\xF4ng nh\xE2n Partime c\u1ED1 \u0111\u1ECBnh.</p>';
+    $("#laPT").innerHTML = pts.length ? '<p class="note">Tu\u1EA7n '.concat(dLbl(nm), " \u2013 ").concat(dLbl(dd[6]), ", h\u1EA1n \u0111\u0103ng k\xFD h\u1EBFt ").concat(dLbl(addD(nm, -1)), '.</p><div class="scroll"><table><thead><tr><th>C\xF4ng nh\xE2n</th>').concat(dd.map((d) => "<th>".concat(dLbl(d), "</th>")).join(""), "<th>Ca</th><th></th></tr></thead><tbody>").concat(pts.map((w) => {
+      const r = lich[nm + "_" + w.id], n = dd.reduce((s, d) => s + caN(r && r.d && r.d[d]), 0);
+      return "<tr><td><b>".concat(esc(w.ten), "</b></td>").concat(dd.map((d) => "<td>".concat(esc(caTxt(r && r.d && r.d[d])), "</td>")).join(""), '<td class="').concat(!r || n < 7 ? "miss" : "okc", '"><b>').concat(r ? n : "Ch\u01B0a \u0111\u0103ng k\xFD", '</b></td><td><button class="sm" data-pl="').concat(esc(w.id), '">S\u1EEDa</button></td></tr>');
+    }).join(""), "</tbody></table></div>") : '<p class="note">Ch\u01B0a c\xF3 c\xF4ng nh\xE2n Partime.</p>';
+  }, refreshL2 = function() {
+    if (lw && !$("#lich").hidden) renderLich2();
+    renderLA2();
+    renderDay2();
+  }, pinDots2 = function() {
+    [...document.querySelectorAll("#pinDots i")].forEach((d, i) => d.className = i < pinBuf.length ? "f" : "");
+  }, renderA2 = function() {
+    cleanPhotos();
+    renderLog2();
+    if (!$("#cPhat").value) $("#cPhat").value = (cfg.phat || [0, 2e4, 4e4]).join(",");
+    if (!$("#aDay").value) $("#aDay").value = aDayVal;
+    if (!$("#aMonth").value) $("#aMonth").value = today.slice(0, 7);
+    subDay2();
+    renderDay2();
+    renderNv2();
+  }, dayCh2 = function(d) {
+    const L2 = chList().map((c) => {
+      const r = donD[d + "_" + c.id];
+      return Object.assign({}, c, r && r.xong ? { ten: r.ten || c.ten, gio: r.gio != null ? r.gio : c.gio, ca: r.ca || c.ca } : {}, { r: r && r.xong ? r : null });
+    });
+    Object.keys(donD).forEach((k) => {
+      const r = donD[k];
+      if (r.ngay === d && r.ch && r.xong && !L2.some((c) => c.id === r.ch)) L2.push({ id: r.ch, ten: r.ten, gio: r.gio || "", ca: r.ca || "c", r });
+    });
+    return L2.sort((a, b) => (a.ca === b.ca ? 0 : a.ca === "s" ? -1 : 1) || (toM(a.gio) == null ? -1 : toM(a.gio)) - (toM(b.gio) == null ? -1 : toM(b.gio)));
+  }, thieuTxt2 = function(r) {
+    if (!r) return "";
+    if (r.du) return "\u0110\u1EE7 h\xE0ng";
+    const t = SPD.filter((p) => r.thieu && r.thieu[p[0]] > 0).map((p) => p[1] + " thi\u1EBFu " + r.thieu[p[0]] + " \u0111\u01A1n");
+    return t.length ? "Thi\u1EBFu: " + t.join(", ") : "\u0110\u1EE7 h\xE0ng";
+  }, left2 = function(c) {
+    const m = toM(c.gio);
+    if (m == null) return null;
+    const n = /* @__PURE__ */ new Date();
+    return m * 60 - (n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds());
+  }, cls2 = function(s) {
+    return s == null ? "" : s < 0 ? "q" : s <= 900 ? "r" : s <= 1800 ? "y" : "g";
+  }, fmtL2 = function(s) {
+    const a = Math.abs(s), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), x = a % 60;
+    return h ? h + " gi\u1EDD " + m + " ph\xFAt" : m + ":" + p2(x);
+  }, renderDon2 = function() {
+    try {
+      $("#kDon").hidden = !canDon();
+    } catch (e) {
+    }
+    kNext2();
+    if (!$("#don").hidden) drawDon2();
+    if (!$("#admin").hidden && !$("#t-don").hidden) renderG2();
+  }, drawDon2 = function() {
+    const L2 = dayCh2(today), pt = ptDoc(today);
+    let h = "";
+    ["s", "c"].forEach((ca) => {
+      const g = L2.filter((c) => c.ca === ca);
+      if (!g.length) return;
+      const who = names(pt[ca]);
+      h += '<h3 class="dca">'.concat(CA_T[ca], '</h3><div class="dpt">Ng\u01B0\u1EDDi ph\u1EE5 tr\xE1ch: <button data-pt="').concat(ca, '" class="').concat(who ? "" : "none", '">').concat(who ? esc(who) : "Ch\u1EA1m \u0111\u1EC3 ch\u1ECDn t\xEAn", "</button></div>");
+      g.forEach((c) => {
+        const nx = isSi(c) ? c.r ? names(c.r.ai) : names(pt["x_" + c.id]) : "";
+        const whoRow = isSi(c) ? '<div class="dwho">Ng\u01B0\u1EDDi x\u1EED l\xFD: '.concat(c.r ? "<b>".concat(esc(nx || "\u2013"), "</b>") : '<button data-nx="'.concat(esc(c.id), '" class="').concat(nx ? "" : "none", '">').concat(nx ? esc(nx) : "Ch\u1EA1m \u0111\u1EC3 ch\u1ECDn (kh\xF4ng b\u1EAFt bu\u1ED9c)", "</button>"), "</div>") : "";
+        if (c.r) {
+          h += '<div class="dc x"><div><span class="dst dn">\u2713 \u0110\xC3 XONG l\xFAc '.concat(esc(c.r.xong), "</span><h3>").concat(esc(c.ten), " ").concat(c.gio ? "<small>ship l\u1EA5y ".concat(esc(c.gio), "</small>") : "", '</h3></div><button class="dbtn alt" data-sua="').concat(esc(c.id), '">S\u1EEDa</button><div class="dres"><span class="').concat(c.r.du ? "" : "bad", '">').concat(esc(thieuTxt2(c.r)), "</span></div>").concat(whoRow, "</div>");
+          return;
+        }
+        const s = left2(c), k = cls2(s);
+        h += '<div class="dc '.concat(k, '" data-c="').concat(esc(c.id), '"><div><span class="dst">\u23F3 CH\u01AFA XONG</span><h3>').concat(esc(c.ten), " ").concat(c.gio ? "<small>ship l\u1EA5y ".concat(esc(c.gio), "</small>") : "", '</h3></div><button class="dbtn" data-xong="').concat(esc(c.id), '">B\u1EA4M KHI G\xD3I XONG</button>').concat(s == null ? "" : '<div class="dres"><span class="dcd">'.concat(s < 0 ? "QU\xC1 GI\u1EDC " + fmtL2(s) : "c\xF2n " + fmtL2(s), "</span></div>")).concat(whoRow, "</div>");
+      });
+    });
+    $("#dnBody").innerHTML = h || '<p class="note">Ch\u01B0a c\xF3 chuy\u1EBFn n\xE0o. Anh v\xE0o Qu\u1EA3n l\xFD \u2192 C\xE0i \u0111\u1EB7t \u0111\u1EC3 th\xEAm.</p>';
+  }, kNext2 = function() {
+    const b = $("#kNext");
+    if (!b) return;
+    if (!canDon()) {
+      b.hidden = true;
+      return;
+    }
+    const L2 = dayCh2(today).filter((c2) => !c2.r && left2(c2) != null && left2(c2) > -3600);
+    if (!L2.length) {
+      b.hidden = true;
+      return;
+    }
+    const c = L2[0], s = left2(c);
+    b.hidden = false;
+    b.className = "knext " + cls2(s);
+    b.textContent = (s < 0 ? "Qu\xE1 gi\u1EDD ship l\u1EA5y " : "Ship l\u1EA5y ") + c.ten + " l\xFAc " + c.gio + (s < 0 ? " \u2013 ch\u01B0a b\xE1o xong" : " \xB7 c\xF2n " + Math.ceil(s / 60) + " ph\xFAt") + "  \u203A";
+  }, openDon2 = function() {
+    if (!canDon()) return;
+    show2("#don");
+    drawDon2();
+    autoClose2(18e4);
+  }, openRep2 = function(id) {
+    const c = dayCh2(today).find((x) => x.id === id);
+    if (!c) return;
+    dnCur = c;
+    dnSel = {};
+    const r = c.r;
+    if (r && !r.du && r.thieu) SPD.forEach((p) => {
+      if (r.thieu[p[0]] > 0) dnSel[p[0]] = r.thieu[p[0]];
+    });
+    $("#dn2T").textContent = c.ten + (c.gio ? " (" + c.gio + ")" : "");
+    $("#dn2B").hidden = true;
+    $("#dn2B").style.display = "none";
+    if (isSi(c)) {
+      dnWho = arr(r ? r.ai : ptDoc(today)["x_" + c.id]).slice();
+      $("#dn2A").hidden = true;
+      $("#dn2W").hidden = false;
+      $("#dn2W").style.display = "flex";
+      $("#dn2WErr").textContent = "";
+      drawWho2();
+    } else {
+      $("#dn2W").hidden = true;
+      $("#dn2W").style.display = "none";
+      $("#dn2A").hidden = false;
+    }
+    show2("#dn2");
+    autoClose2(12e4);
+  }, whoPool2 = function(ca) {
+    const p = arr(ptDoc(today)[ca]);
+    return p.length ? active2().filter((w) => p.indexOf(w.id) >= 0) : active2();
+  }, drawWho2 = function() {
+    $("#dn2WL").innerHTML = whoPool2(dnCur.ca).map((w) => '<button class="chip" data-wh="'.concat(esc(w.id), '" aria-pressed="').concat(dnWho.indexOf(w.id) >= 0, '">').concat(esc(w.ten), "</button>")).join("");
+  }, drawSp2 = function() {
+    $("#dn2Sp").innerHTML = SPD.map((p) => {
+      const n = dnSel[p[0]];
+      return '<div class="spb'.concat(n ? " on" : "", '" data-sp="').concat(p[0], '">').concat(p[1]).concat(n ? '<div class="qty"><button data-q="-1" aria-label="B\u1EDBt">\u2212</button><b>'.concat(n, '</b><button data-q="1" aria-label="Th\xEAm">+</button></div><small style="font-size:16px;font-weight:600">\u0111\u01A1n thi\u1EBFu</small>') : "", "</div>");
+    }).join("");
+  }, saveRep2 = function(du) {
+    const c = dnCur;
+    if (!c || !db) return;
+    const th = {};
+    if (!du) SPD.forEach((p) => {
+      if (dnSel[p[0]] > 0) th[p[0]] = dnSel[p[0]];
+    });
+    if (!du && !Object.keys(th).length) {
+      toast2("Ch\u1EA1m v\xE0o s\u1EA3n ph\u1EA9m b\u1ECB thi\u1EBFu tr\u01B0\u1EDBc");
+      return;
+    }
+    const pt = ptDoc(today), old = c.r, d = { ngay: today, ch: c.id, ten: c.ten, gio: c.gio || "", ca: c.ca, xong: old ? old.xong : hm(/* @__PURE__ */ new Date()), du: !!du, thieu: th, ai: isSi(c) ? dnWho.slice() : arr(pt[c.ca]), sua: old ? hm(/* @__PURE__ */ new Date()) : "" };
+    const id = today + "_" + c.id;
+    donD[id] = d;
+    db.doc("don/" + id).set(d).catch(() => toast2("Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c, ki\u1EC3m tra wifi"));
+    say2(du ? "\u0110\xE3 ghi " + c.ten + " \u0111\u1EE7 h\xE0ng" : "\u0110\xE3 ghi " + c.ten + " thi\u1EBFu h\xE0ng");
+    toast2("\u0110\xE3 l\u01B0u");
+    openDon2();
+  }, drawPick2 = function(L2) {
+    $("#dnPickL").innerHTML = L2.map((w) => '<button class="chip" data-w="'.concat(esc(w.id), '" aria-pressed="').concat(pkSel.indexOf(w.id) >= 0, '">').concat(esc(w.ten), "</button>")).join("");
+  }, renderG2 = function() {
+    const d = $("#gDay").value || today;
+    if (!$("#gDay").value) $("#gDay").value = d;
+    const L2 = dayCh2(d), pt = ptDoc(d), nowS = (/* @__PURE__ */ new Date()).getHours() * 60 + (/* @__PURE__ */ new Date()).getMinutes();
+    let xong = 0, tre = 0, thieu = 0;
+    $("#gRows").innerHTML = L2.map((c) => {
+      const r = c.r, g = toM(c.gio);
+      if (r) xong++;
+      const late = g != null && (r ? toM(r.xong) > g : d < today || d === today && nowS > g);
+      if (late) tre++;
+      if (r && !r.du) thieu++;
+      return "<tr".concat(late ? ' style="background:#fff5f5"' : "", "><td><b>").concat(esc(c.ten), '</b><br><span class="note">').concat(CA_T[c.ca] || "", "</span></td><td>").concat(esc(c.gio || "\u2013"), '</td><td class="').concat(late ? "miss" : "", '">').concat(r ? esc(r.xong) + (r.sua ? ' <span class="note">(s\u1EEDa ' + esc(r.sua) + ")</span>" : "") : late ? "Ch\u01B0a xong \u2013 qu\xE1 gi\u1EDD" : "Ch\u01B0a xong", '</td><td class="').concat(r && !r.du ? "miss" : "", '">').concat(r ? esc(thieuTxt2(r)) : "", "</td><td>").concat(esc(names(r && arr(r.ai).length ? r.ai : pt[c.ca])), "</td><td>").concat(r ? '<button class="btn alt" data-gx="'.concat(esc(d + "_" + c.id), '">Xo\xE1 b\xE1o c\xE1o</button>') : "", "</td></tr>");
+    }).join("");
+    $("#gStat").innerHTML = "<div><b>".concat(xong, "/").concat(L2.length, '</b><span>chuy\u1EBFn \u0111\xE3 xong</span></div><div><b class="').concat(tre ? "miss" : "", '">').concat(tre, '</b><span>qu\xE1 gi\u1EDD</span></div><div><b class="').concat(thieu ? "miss" : "", '">').concat(thieu, '</b><span>chuy\u1EBFn thi\u1EBFu h\xE0ng</span></div><div><b style="font-size:20px">').concat(esc(names(pt.s) || "\u2013"), " / ").concat(esc(names(pt.c) || "\u2013"), "</b><span>ph\u1EE5 tr\xE1ch s\xE1ng / chi\u1EC1u</span></div>");
+    const m = d.slice(0, 7), sum = {}, cnt = { n: 0, tre: 0, th: 0 };
+    SPD.forEach((p) => sum[p[0]] = 0);
+    Object.values(donD).forEach((r) => {
+      if (!r.ch || !r.xong || String(r.ngay).slice(0, 7) !== m) return;
+      cnt.n++;
+      const g = toM(r.gio);
+      if (g != null && toM(r.xong) > g) cnt.tre++;
+      if (!r.du) {
+        cnt.th++;
+        SPD.forEach((p) => sum[p[0]] += r.thieu && r.thieu[p[0]] || 0);
+      }
+    });
+    $("#gMon").innerHTML = '<div class="stat"><div><b>'.concat(cnt.n, '</b><span>chuy\u1EBFn \u0111\xE3 b\xE1o</span></div><div><b class="').concat(cnt.tre ? "miss" : "", '">').concat(cnt.tre, '</b><span>b\xE1o xong sau gi\u1EDD l\u1EA5y</span></div><div><b class="').concat(cnt.th ? "miss" : "", '">').concat(cnt.th, "</b><span>chuy\u1EBFn thi\u1EBFu h\xE0ng</span></div>").concat(SPD.map((p) => '<div><b class="'.concat(sum[p[0]] ? "miss" : "", '">').concat(sum[p[0]], "</b><span>\u0111\u01A1n thi\u1EBFu ").concat(p[1], "</span></div>")).join(""), "</div>");
+  }, renderSCh2 = function() {
+    if (!sCh) sCh = JSON.parse(JSON.stringify(chList()));
+    $("#sChTieng").checked = cfgRaw.donTieng !== false;
+    $("#sCh").innerHTML = sCh.map((c, i) => '<div class="bar" style="margin-bottom:8px"><input class="fld" data-si="'.concat(i, '" data-f="ten" value="').concat(esc(c.ten), '" placeholder="T\xEAn chuy\u1EBFn" style="flex:2 1 180px"><input class="fld" type="time" data-si="').concat(i, '" data-f="gio" value="').concat(esc(c.gio), '" aria-label="Gi\u1EDD l\u1EA5y"><select class="fld" data-si="').concat(i, '" data-f="ca"><option value="s"').concat(c.ca === "s" ? " selected" : "", '>Ca s\xE1ng</option><option value="c"').concat(c.ca !== "s" ? " selected" : "", '>Ca chi\u1EC1u \u2013 t\u1ED1i</option></select><button class="btn alt" data-sx="').concat(i, '">Xo\xE1</button></div>')).join("");
+  }, route2 = function() {
+    const a = location.hash === "#quanly";
+    closeOv2();
+    $("#kiosk").hidden = a;
+    $("#admin").hidden = !a;
+    if (a) {
+      if (admOk) renderA2();
+      else {
+        pinBuf = "";
+        pinDots2();
+        $("#pin").hidden = false;
+      }
+    } else {
+      if (admOk) CC.logout();
+      admOk = false;
+      if (unD) {
+        unD();
+        unD = null;
+      }
+      renderK2();
+    }
+    window.scrollTo(0, 0);
+  }, renderKioskBox2 = function() {
+    const r = CC.role(), s = lastSt || {};
+    $("#kState").innerHTML = (r.kiosk ? '<b class="okc">M\xE1y n\xE0y l\xE0 m\xE1y ch\u1EA5m c\xF4ng.</b>' : "M\xE1y n\xE0y ch\u01B0a ph\u1EA3i m\xE1y ch\u1EA5m c\xF4ng.") + (r.kiosk ? "<br>" + (s.sw ? "\u2713 App \u0111\xE3 l\u01B0u trong m\xE1y, m\u1EDF \u0111\u01B0\u1EE3c khi m\u1EA5t m\u1EA1ng." : "\u0110ang l\u01B0u app v\xE0o m\xE1y, gi\u1EEF wifi\u2026") + (viVoice ? "" : "<br>Gi\u1ECDng \u0111\u1ECDc \u0111\xE3 l\u01B0u: " + preN + "/" + (preAll || "\u2026") + " c\xE2u.") + "<br>Ch\u1EDD g\u1EEDi: " + (s.q || 0) + " l\u1EA7n ch\u1EA5m, " + (s.qa || 0) + " \u1EA3nh.<br>M\xE1y \u1EA3nh: " + (camBad ? '<b class="miss">ch\u01B0a \u0111\u01B0\u1EE3c cho ph\xE9p</b>' : "b\u1EA5m Th\u1EED m\xE1y \u1EA3nh \u0111\u1EC3 ki\u1EC3m tra") + "." : "") + (s.rej ? '<br><b class="miss">' + s.rej + " m\u1EE5c m\xE1y ch\u1EE7 kh\xF4ng nh\u1EADn:</b> " + CC.rej().map((x) => esc((nv.find((w) => w.id === (x.data && x.data.nv)) || {}).ten || x.c) + " " + esc(x.data && x.data.ngay || "") + " (" + esc(x.ly || "") + ")").join("; ") + '<br><button class="btn alt" onclick="CC.rejRetry()">G\u1EEDi l\u1EA1i</button> <button class="btn alt" onclick="if(confirm(\'B\u1ECF c\xE1c m\u1EE5c n\xE0y?\'))CC.rejClear()">B\u1ECF</button>' : "");
+  }, copy22 = function(t, m) {
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast2(m), () => prompt("Ch\xE9p link n\xE0y:", t));
+  };
+  var eff = eff2, lateM = lateM2, forgots = forgots2, regOf = regOf2, weekEval = weekEval2, loi = loi2, phepPT = phepPT2, absPC = absPC2, absPT = absPT2, pcSum = pcSum2, shortPT = shortPT2, lates = lates2, toast = toast2, err = err2, beep = beep2, pickVoice = pickVoice2, ensureAC = ensureAC2, playB64 = playB642, phrases = phrases2, say = say2, show = show2, closeOv = closeOv2, autoClose = autoClose2, tick = tick2, active = active2, tst = tst2, renderK = renderK2, applyView = applyView2, setMode = setMode2, openPick = openPick2, guess = guess2, drawP = drawP2, ngSave = ngSave2, doneBg = doneBg2, ngDone = ngDone2, goOut = goOut2, backIn = backIn2, slotFor = slotFor2, needAsk = needAsk2, tapDir = tapDir2, save = save2, punch = punch2, camStart = camStart2, camStop = camStop2, camWarm = camWarm2, skipPhoto = skipPhoto2, logEdit = logEdit2, undo = undo2, subToday = subToday2, subDay = subDay2, anomalies = anomalies2, ptDay = ptDay2, renderLog = renderLog2, renderDay = renderDay2, copy = copy3, renderNv = renderNv2, shrink = shrink2, upd = upd2, saveCfg = saveCfg2, renderVoice = renderVoice2, absents = absents2, cc = cc2, openLich = openLich2, loadDraft = loadDraft2, renderLich = renderLich2, ftHtml = ftHtml2, myReqs = myReqs2, pcHtml = pcHtml2, plHtml = plHtml2, ptStat = ptStat2, ptHtml = ptHtml2, congHtml = congHtml2, renderLA = renderLA2, refreshL = refreshL2, pinDots = pinDots2, renderA = renderA2, dayCh = dayCh2, thieuTxt = thieuTxt2, left = left2, cls = cls2, fmtL = fmtL2, renderDon = renderDon2, drawDon = drawDon2, kNext = kNext2, openDon = openDon2, openRep = openRep2, whoPool = whoPool2, drawWho = drawWho2, drawSp = drawSp2, saveRep = saveRep2, drawPick = drawPick2, renderG = renderG2, renderSCh = renderSCh2, route = route2, renderKioskBox = renderKioskBox2, copy2 = copy22;
+  const $ = (s) => document.querySelector(s);
+  const p2 = (n) => String(n).padStart(2, "0");
+  const ymd = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  const hm = (d) => p2(d.getHours()) + ":" + p2(d.getMinutes());
+  const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SL = [["s1", "V\xE0o s\xE1ng", 1], ["s2", "Ra tr\u01B0a", 0], ["s3", "V\xE0o chi\u1EC1u", 1], ["s4", "Ra t\u1ED1i", 0]];
+  const COL = ["#1746d1", "#c2410c", "#7c3aed", "#0e7490", "#be185d", "#4d7c0f", "#b45309", "#0f766e"];
+  const THU = ["Ch\u1EE7 nh\u1EADt", "Th\u1EE9 hai", "Th\u1EE9 ba", "Th\u1EE9 t\u01B0", "Th\u1EE9 n\u0103m", "Th\u1EE9 s\xE1u", "Th\u1EE9 b\u1EA3y"];
+  let db = null, nv = [], today = ymd(/* @__PURE__ */ new Date()), cham = {}, unT = null, cfg = { pin: "1234" }, cur = null, last = null, tm = {};
+  let anhD = {}, nkD = {}, unA = null, unN = null, pend = null, cleaned = false, wkd = {}, phep = {}, xet = {}, lich = {}, bu = {}, doi = {}, pm = "", selC = /* @__PURE__ */ new Set();
+  let aDayVal = today, dayData = {}, unD = null, month = null, admOk = false, pinBuf = "", mon = {}, cfgRaw = {}, adding = false;
+  const LOAI = { ft: ["Fulltime", "07:00"], cm: ["Ch\u1EA1y m\xE1y fulltime", "06:30"], pt: ["Partime", "07:40"], pc: ["Partime c\u1ED1 \u0111\u1ECBnh", "07:40"], pl: ["Partime linh ho\u1EA1t", ""] };
+  const loai = (w) => LOAI[w && w.loai] ? w.loai : "ft";
+  const gvOf = (w) => loai(w) === "pl" ? "" : w.gv || LOAI[loai(w)][1];
+  const isP = (w) => ["pt", "pc", "pl"].includes(loai(w));
+  const hash = (s) => {
+    let h = 0;
+    for (const c of String(s)) h = h * 31 + c.charCodeAt(0) | 0;
+    return Math.abs(h);
+  };
+  const ini = (t) => {
+    const w = String(t || "?").trim().split(/\s+/);
+    return (w[w.length - 1] || "?")[0].toUpperCase();
+  };
+  const av = (w, c) => w.anh && /^data:image\//.test(w.anh) ? '<img class="'.concat(c, '" src="').concat(esc(w.anh), '" alt="">') : '<span class="'.concat(c, ' ini" style="background:').concat(COL[hash(w.id) % COL.length], '">').concat(esc(ini(w.ten)), "</span>");
+  const toM = (t) => {
+    if (!t) return null;
+    const [h, m] = t.split(":").map(Number);
+    return h * 60 + m;
+  };
+  const sh = (a, b) => {
+    const x = toM(a), y = toM(b);
+    return x != null && y != null && y > x ? y - x : null;
+  };
+  const fmtH = (m) => m ? Math.floor(m / 60) + "h" + p2(m % 60) : "";
+  const sayT = (t) => {
+    const [h, m] = t.split(":").map(Number);
+    return h + " gi\u1EDD" + (m ? " " + m + " ph\xFAt" : "");
+  };
+  const sayH = (m) => Math.floor(m / 60) + " gi\u1EDD" + (m % 60 ? " " + m % 60 + " ph\xFAt" : "");
+  const ngOpen = (x) => {
+    const a = x && x.ng || [], l = a[a.length - 1];
+    return l && l.ra && !l.vao ? l : null;
+  };
+  const outM = (x) => (x && x.ng || []).reduce((a, n) => {
+    const r = toM(n.ra), v = toM(n.vao);
+    return a + (r != null && v != null && v > r ? v - r : 0);
+  }, 0);
+  const outsOf = (docs) => docs.reduce((a, x) => a.concat((x && x.ng || []).map((n) => ({ ngay: x.ngay, ra: n.ra, vao: n.vao || "" }))), []).sort((a, b) => a.ngay + a.ra < b.ngay + b.ra ? -1 : 1);
+  const outTxt = (x) => (x && x.ng || []).map((n) => "ra ngo\xE0i " + n.ra + "\u2013" + (n.vao || "?")).join(", ");
+  const dayM = (x) => {
+    x = eff2(x);
+    return x ? Math.max(0, (sh(x.s1, x.s2) || 0) + (sh(x.s3, x.s4) || 0) - outM(x)) : 0;
+  };
+  const fine = (n) => {
+    const p = Array.isArray(cfg.phat) && cfg.phat.length ? cfg.phat : [0, 2e4, 4e4];
+    return Number(p[Math.min(n, p.length) - 1]) || 0;
+  };
+  const money = (v) => v ? "tr\u1EEB " + v.toLocaleString("vi-VN") + "\u0111" : "nh\u1EAFc nh\u1EDF";
+  const fFine = (n) => n === 1 ? 0 : n === 2 ? 2e4 : n === 3 ? 4e4 : -1;
+  const fTxt = (v) => v === 0 ? "nh\u1EAFc nh\u1EDF" : v < 0 ? "tr\u1EEB \xBD l\u01B0\u01A1ng ng\xE0y" : "tr\u1EEB " + v.toLocaleString("vi-VN") + "\u0111";
+  const CA = { s: "S\xE1ng", c: "Chi\u1EC1u" };
+  const caOk = (x, ca, w) => (x = eff2(x), !!x) && (ca === "s" ? !!x.s1 && toM(x.s2) >= 660 : !!x.s3 && toM(x.s4) >= (w && loai(w) === "pc" ? 960 : 990));
+  const loiTxt = (e) => e.t === "ngoai" ? "Ra ngo\xE0i kh\xF4ng quay l\u1EA1i (qu\xEAn ch\u1EA5m)" : e.t === "ngoai3" ? "Ra ngo\xE0i qu\xE1 3 l\u1EA7n trong th\xE1ng" : e.t === "quen" ? "Qu\xEAn ch\u1EA5m " + SL.find((q) => q[0] === e.k)[1].toLowerCase() : e.t === "som" ? "V\u1EC1 s\u1EDBm ca " + CA[e.k].toLowerCase() : "Thi\u1EBFu ca " + CA[e.k].toLowerCase() + ", kh\xF4ng b\xF9";
+  const nd = (v) => String(v).replace(".", ",");
+  const spTxt = (sp) => sp.B ? sp.xx ? "Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng" : sp.phat ? "tr\u1EEB " + sp.phat.toLocaleString("vi-VN") + "\u0111" : "nh\u1EAFc nh\u1EDF" : "";
+  const byOrder = (a, b) => (a.tt || 0) - (b.tt || 0) || String(a.ten).localeCompare(String(b.ten), "vi");
+  window.ccStart = (d) => {
+    START = d;
+  };
+  window.ccNoServer = () => {
+    clearTimeout(lt);
+    $("#grid").innerHTML = '<p class="empty">App ch\u01B0a \u0111\u01B0\u1EE3c n\u1ED1i v\u1EDBi x\u01B0\u1EDFng.<br>Anh m\u1EDF app b\u1EB1ng link qu\u1EA3n l\xFD \u0111\xE3 g\u1EEDi.</p><div class="empty"><input class="fld" id="svIn" placeholder="Ho\u1EB7c d\xE1n link m\xE1y ch\u1EE7 v\xE0o \u0111\xE2y" style="width:min(520px,100%)"> <button class="btn" id="svOk">N\u1ED1i</button></div>';
+    $("#svOk").onclick = () => {
+      if (CC.setServer($("#svIn").value)) {
+        location.hash = CC.home();
+        location.reload();
+      } else toast2("Link ch\u01B0a \u0111\xFAng");
+    };
+  };
+  let lastSt = null;
+  window.ccStatus = (s) => {
+    lastSt = s;
+    const n = $("#net"), t = $("#netT"), w = s.q + s.qa;
+    n.className = s.on ? "" : "off";
+    $("#tag").hidden = !s.thu;
+    t.textContent = !s.conf ? "Ch\u01B0a n\u1ED1i m\xE1y ch\u1EE7" : s.on ? s.q ? "\u0110ang g\u1EEDi " + s.q + "\u2026" : s.qa ? "\u0110ang g\u1EEDi \u1EA3nh\u2026" : "\u0110\xE3 l\u01B0u h\u1EBFt" : s.kiosk ? "M\u1EA5t m\u1EA1ng \xB7 v\u1EABn ch\u1EA5m b\xECnh th\u01B0\u1EDDng" + (s.q ? " \xB7 ch\u1EDD g\u1EEDi " + s.q : "") : "M\u1EA5t m\u1EA1ng \xB7 s\u1ED1 li\u1EC7u l\xFAc tr\u01B0\u1EDBc";
+    err2(s.need && s.on ? "M\xE1y ch\u1EE7 ch\u01B0a nh\u1EADn ra m\xE1y ch\u1EA5m c\xF4ng n\xE0y. V\u1EABn ch\u1EA5m \u0111\u01B0\u1EE3c, " + s.q + ' l\u1EA7n \u0111ang gi\u1EEF trong m\xE1y. Qu\u1EA3n l\xFD v\xE0o C\xE0i \u0111\u1EB7t, b\u1EA5m "\u0110\u1EB7t m\xE1y n\xE0y l\xE0m m\xE1y ch\u1EA5m c\xF4ng".' : s.rej && s.kiosk ? "C\xF3 " + s.rej + " m\u1EE5c m\xE1y ch\u1EE7 kh\xF4ng nh\u1EADn. Qu\u1EA3n l\xFD xem trong C\xE0i \u0111\u1EB7t." : Math.abs(s.skew) >= 2 && s.on && s.kiosk ? "\u0110\u1ED3ng h\u1ED3 iPad \u0111ang l\u1EC7ch " + Math.abs(s.skew) + " ph\xFAt. Qu\u1EA3n l\xFD ch\u1EC9nh l\u1EA1i gi\u1EDD trong C\xE0i \u0111\u1EB7t c\u1EE7a iPad." : "");
+    if (window.ccAdm) window.ccAdm(s);
+  };
+  window.ccBusy = () => ["#pick", "#done", "#cam", "#ask", "#dn2", "#dnPick", "#lich"].some((x) => {
+    const e = $(x);
+    return e && !e.hidden;
+  });
+  let ac = null;
+  const LOI_DEF = { vao_sang: "Ch\xE0o bu\u1ED5i s\xE1ng", vao_chieu: "Ch\xE0o bu\u1ED5i chi\u1EC1u", ra_trua: "Xin c\u1EA3m \u01A1n", ra_toi: "Xin c\u1EA3m \u01A1n, h\u1EB9n g\u1EB7p l\u1EA1i", muon: "B\u1EA1n mu\u1ED9n {phut} ph\xFAt", quen: "B\u1EA1n qu\xEAn ch\u1EA5m {ca}", thieu: "B\u1EA1n ch\u01B0a \u0111\u1EE7 ca, nh\u1EDB \u0111\u0103ng k\xFD l\xE0m b\xF9", trung: "B\u1EA1n \u0111\xE3 ch\u1EA5m r\u1ED3i", chup: "M\u1EDDi nh\xECn v\xE0o m\xE1y", ngoailich: "H\xF4m nay b\u1EA1n kh\xF4ng c\xF3 l\u1ECBch l\xE0m, nh\u1EDB b\xE1o qu\u1EA3n l\xFD", hoi: "B\u1EA1n v\u1EC1 h\u1EB3n hay ra ngo\xE0i m\u1ED9t l\xFAc", ngoai_ra: "\u0110\xE3 ghi ra ngo\xE0i, nh\u1EDB b\u1EA5m v\xE0o khi quay l\u1EA1i", ngoai_vao: "Ch\xE0o m\u1EEBng b\u1EA1n quay l\u1EA1i", ngoai_qua: "B\u1EA1n \u0111\xE3 ra ngo\xE0i qu\xE1 3 l\u1EA7n trong th\xE1ng", dangngoai: "B\u1EA1n \u0111ang ra ngo\xE0i, quay l\u1EA1i th\xEC b\u1EA5m v\xE0o", don15: "C\xF2n {phut} ph\xFAt n\u1EEFa ship {ten} t\u1EDBi l\u1EA5y h\xE0ng" };
+  const LOI_LBL = { vao_sang: "Ch\u1EA5m v\xE0o bu\u1ED5i s\xE1ng", vao_chieu: "Ch\u1EA5m v\xE0o bu\u1ED5i chi\u1EC1u", ra_trua: "Ch\u1EA5m ra tr\u01B0a", ra_toi: "Ch\u1EA5m ra v\u1EC1 bu\u1ED5i t\u1ED1i", muon: "\u0110i mu\u1ED9n ({phut} = s\u1ED1 ph\xFAt)", quen: "Qu\xEAn ch\u1EA5m ({ca} = t\xEAn l\u1EA7n ch\u1EA5m)", thieu: "Partime v\u1EC1 s\u1EDBm, ch\u01B0a \u0111\u1EE7 ca", trung: "B\u1EA5m tr\xF9ng, \u0111\xE3 ch\u1EA5m r\u1ED3i", chup: "L\xFAc m\u1EDF camera ch\u1EE5p \u1EA3nh", ngoailich: "Partime \u0111i l\xE0m ngo\xE0i l\u1ECBch", hoi: "H\u1ECFi v\u1EC1 h\u1EB3n hay ra ngo\xE0i", ngoai_ra: "B\u1EA5m ra ngo\xE0i", ngoai_vao: "Quay l\u1EA1i sau khi ra ngo\xE0i", ngoai_qua: "Ra ngo\xE0i qu\xE1 3 l\u1EA7n/th\xE1ng", dangngoai: "\u0110ang ra ngo\xE0i m\xE0 b\u1EA5m RA", don15: "Nh\u1EAFc l\u1EA5y h\xE0ng ({phut} = s\u1ED1 ph\xFAt, {ten} = t\xEAn chuy\u1EBFn)" };
+  const L = (k, v) => String((cfg.loi || {})[k] || LOI_DEF[k]).replace(/\{(\w+)\}/g, (m, x) => v && v[x] != null ? v[x] : "");
+  let viVoice = null;
+  try {
+    pickVoice2();
+    speechSynthesis.onvoiceschanged = pickVoice2;
+  } catch (e) {
+  }
+  const TTSC = {};
+  async function ttsGet(t) {
+    t = String(t || "").trim();
+    if (!t) return null;
+    if (TTSC[t]) return TTSC[t];
+    let d = await CC.tts.get(t);
+    if (!d) {
+      try {
+        d = await CC.RUN("api_tts", t);
+      } catch (e) {
+        d = null;
+      }
+      if (d) CC.tts.put(t, d);
+    }
+    if (d && d.length < 6e4) TTSC[t] = d;
+    return d || null;
+  }
+  let preOn = false, preN = 0, preAll = 0;
+  const parts = (t) => String(t).split(/\.\s+|\.$/).map((x) => x.trim()).filter(Boolean);
+  async function preloadTTS() {
+    if (preOn || viVoice || cfg.giong === false || !CC.role().kiosk || !nv.length) return;
+    preOn = true;
+    try {
+      const P = phrases2();
+      preAll = P.length;
+      preN = 0;
+      for (const t of P) {
+        if (TTSC[t] || await CC.tts.get(t)) {
+          preN++;
+          continue;
+        }
+        const d = await ttsGet(t);
+        if (!d) break;
+        preN++;
+        await new Promise((r) => setTimeout(r, 700));
+      }
+    } catch (e) {
+    }
+    preOn = false;
+  }
+  setInterval(() => {
+    if (preN < preAll || !preAll) preloadTTS();
+  }, 6e4);
+  let sayTk = 0;
+  async function sayNet(t) {
+    const tk = ++sayTk;
+    const L0 = await Promise.all(parts(t).map(ttsGet));
+    if (tk !== sayTk) return;
+    ensureAC2();
+    for (const d of L0) {
+      if (!d || tk !== sayTk) continue;
+      await new Promise((r) => {
+        let z = setTimeout(r, 6e3);
+        const end = () => {
+          clearTimeout(z);
+          r();
+        };
+        try {
+          const bin = atob(d.split(",")[1]), u = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          const pr = ac.decodeAudioData(u.buffer, (b) => {
+            const s = ac.createBufferSource();
+            s.buffer = b;
+            s.connect(ac.destination);
+            s.onended = end;
+            s.start(0);
+          }, end);
+          if (pr && pr.catch) pr.catch(() => {
+          });
+        } catch (e) {
+          end();
+        }
+      });
+    }
+  }
+  tick2();
+  setInterval(tick2, 1e4);
+  let kHtml = "";
+  let kMode = "cham", viewOnly = false;
+  $("#grid").addEventListener("click", (e) => {
+    const b = e.target.closest(".tile");
+    if (!b) return;
+    if (viewOnly) {
+      openLich2(b.dataset.id, false, "cong");
+    } else if (kMode === "xem") {
+      setMode2("cham");
+      openLich2(b.dataset.id, false, "cong");
+    } else openPick2(b.dataset.id);
+  });
+  $("#p1").onclick = () => tapDir2($("#p1").dataset.dir);
+  $("#pAlt").onclick = () => {
+    drawP2("");
+    autoClose2(25e3);
+  };
+  $("#askVe").onclick = () => {
+    if (cur && askR) punch2(askR);
+  };
+  $("#askNg").onclick = () => {
+    if (cur) goOut2(cur);
+  };
+  $("#askNo").onclick = closeOv2;
+  let askR = "";
+  $("#pIn").onclick = () => tapDir2("in");
+  $("#pOut").onclick = () => tapDir2("out");
+  $("#pNo").onclick = closeOv2;
+  let camS = null, camP = null, camTk = 0, camOff = 0, camBad = false;
+  const camMode = (w) => w.cam === "no" ? "off" : w.cam === "yes" ? "all" : cfg.anhMode || "all";
+  async function camSnap(w, k, day) {
+    const tk = ++camTk, sl = (ms) => new Promise((r) => setTimeout(r, ms));
+    let img = "";
+    try {
+      if (await camStart2()) {
+        const v = $("#camv");
+        for (let i = 0; i < 30 && !(v.readyState >= 2 && v.videoWidth); i++) await sl(100);
+        await sl(500);
+        if (v.videoWidth && tk === camTk) {
+          const c = document.createElement("canvas");
+          c.width = c.height = 240;
+          const r = Math.min(v.videoWidth, v.videoHeight);
+          c.getContext("2d").drawImage(v, (v.videoWidth - r) / 2, (v.videoHeight - r) / 2, r, r, 0, 0, 240, 240);
+          img = c.toDataURL("image/jpeg", 0.6);
+        }
+      }
+    } catch (e) {
+    }
+    if (tk !== camTk) return;
+    if (img.length > 1500) db.doc("anh/" + day + "_" + w.id + "_" + k).set({ ngay: day, nv: w.id, k, img, ts: Date.now() }).catch(() => {
+    });
+    else {
+      const p = { ["np_" + k]: 1 };
+      if (day === today) cham[w.id] = Object.assign({}, cham[w.id], p);
+      save2(day, w, p).catch(() => {
+      });
+    }
+    clearTimeout(camOff);
+    camOff = setTimeout(camStop2, 1200);
+  }
+  $("#cSkip").onclick = () => skipPhoto2(false);
+  $("#camIn").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0], p = pend;
+    e.target.value = "";
+    if (!f || !p) return;
+    clearTimeout(tm.cam);
+    $("#cWait").hidden = false;
+    try {
+      const img = await shrink2(f, 200, 0.6);
+      await db.doc("anh/" + p.day + "_" + p.w.id + "_" + p.k).set({ ngay: p.day, nv: p.w.id, k: p.k, img, ts: Date.now() });
+    } catch (x) {
+      const c = cham[p.w.id] || {};
+      save2(p.day, p.w, { ["np_" + p.k]: 1 }, c).catch(() => {
+      });
+    }
+    p.finish();
+  });
+  const devName = () => /iPad/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? "iPad" : /iPhone|Android/.test(navigator.userAgent) ? "\u0110i\u1EC7n tho\u1EA1i" : "M\xE1y t\xEDnh";
+  $("#dUndo").onclick = undo2;
+  $("#rUndo").onclick = undo2;
+  $("#dOk").onclick = closeOv2;
+  $("#aAnom").addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b || !db) return;
+    const d = b.dataset.d, id = b.dataset.id, ca = b.dataset.ca;
+    try {
+      if (b.dataset.xk) {
+        await db.doc("xet/" + d + "_" + id + "_" + ca).set({ ngay: d, nv: id, ca, kq: b.dataset.xk });
+        toast2("\u0110\xE3 l\u01B0u");
+      }
+      if (b.dataset.bu) {
+        await db.doc("bu/" + d + "_" + ca + "_" + id).set({ ngay: d, nv: id, ca, tt: "duyet", tao: Date.now(), sau: 1 });
+        toast2("\u0110\xE3 t\xEDnh l\xE0 ca b\xF9");
+      }
+    } catch (x) {
+      toast2("Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c");
+    }
+    renderDay2();
+  });
+  $("#aRows").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ph]");
+    if (!b) return;
+    const img = anhD[b.dataset.ph];
+    if (!img) return;
+    const [id, k] = b.dataset.ph.split("_");
+    const w = nv.find((z) => z.id === id);
+    const x = dayData[id] || {};
+    $("#phImg").src = img;
+    $("#phCap").textContent = (w ? w.ten : "") + " \xB7 " + (SL.find((q) => q[0] === k) || ["", ""])[1] + " " + (x[k] || "") + " \xB7 " + dLbl(aDayVal);
+    $("#photo").hidden = false;
+  });
+  $("#phClose").onclick = () => {
+    $("#photo").hidden = true;
+    $("#phImg").removeAttribute("src");
+  };
+  $("#aRows").addEventListener("change", (e) => {
+    const i = e.target.closest("input[data-k]");
+    if (!i) return;
+    const id = i.closest("tr").dataset.id, w = nv.find((x) => x.id === id);
+    if (!w) return;
+    const base = dayData[id] || {};
+    const patch = { [i.dataset.k]: i.value || "", ["e_" + i.dataset.k]: Date.now() };
+    logEdit2(aDayVal, w, i.dataset.k, base[i.dataset.k] || "", i.value || "", "Qu\u1EA3n l\xFD");
+    dayData[id] = Object.assign({}, base, patch);
+    save2(aDayVal, w, patch, base).then(() => toast2("\u0110\xE3 l\u01B0u")).catch(() => toast2("L\u01B0u kh\xF4ng \u0111\u01B0\u1EE3c"));
+  });
+  $("#aRows").addEventListener("focusout", () => setTimeout(renderDay2, 50));
+  $("#aDay").onchange = (e) => {
+    aDayVal = e.target.value || today;
+    subDay2();
+  };
+  $("#aToday").onclick = () => {
+    aDayVal = today;
+    $("#aDay").value = today;
+    subDay2();
+  };
+  async function loadMonth() {
+    const m = $("#aMonth").value;
+    if (!m || !db) return;
+    const [y, mo] = m.split("-").map(Number), end = m + "-" + p2(new Date(y, mo, 0).getDate());
+    $("#mList").innerHTML = '<p class="note">\u0110ang t\u1EA3i\u2026</p>';
+    try {
+      const sn = await db.collection("cham").where("ngay", ">=", addD(m + "-01", -6)).get();
+      const all = sn.docs.map((d) => d.data()).filter((x) => x.ngay && x.ngay <= end), rows = all.filter((x) => x.ngay >= m + "-01"), wm = {};
+      all.forEach((x) => (wm[x.nv] = wm[x.nv] || {})[x.ngay] = x);
+      const by = {};
+      rows.forEach((x) => {
+        (by[x.nv] = by[x.nv] || { days: [] }).days.push(x);
+      });
+      const L2 = nv.slice().sort(byOrder).filter((w) => !w.an || by[w.id]);
+      L2.forEach((w) => {
+        const r = by[w.id] = by[w.id] || { days: [] };
+        r.days.sort((a, b) => a.ngay < b.ngay ? -1 : 1);
+        r.min = r.days.reduce((s, x) => s + dayM(x), 0);
+        r.thieu = r.days.reduce((s, x) => s + ((x.s1 || x.s2) && !sh(x.s1, x.s2) ? 1 : 0) + ((x.s3 || x.s4) && !sh(x.s3, x.s4) ? 1 : 0), 0);
+        r.lates = lates2(w, r.days);
+        r.phat = r.lates.reduce((s, e) => s + e.phat, 0);
+        r.cc = cc2(w, r.days, m);
+        const mp = wm[w.id] || {};
+        r.fg = loi2(w, r.days, m, mp);
+        r.pp = phepPT2(w, r.days, m, mp);
+        r.sp = shortPT2(w, r.days, m, mp);
+        r.pcs = loai(w) === "pc" ? pcSum2(w, r.days, m) : null;
+        r.ng = outsOf(r.days).length;
+        r.xxl = r.pp.xx || r.sp.xx || !!(r.pcs && r.pcs.warn);
+        r.fgP = r.fg.filter((e) => e.phat > 0).reduce((s, e) => s + e.phat, 0);
+        r.fgH = r.fg.filter((e) => e.phat < 0).length;
+      });
+      month = { m, by, L: L2 };
+      const tot = L2.reduce((s, w) => s + by[w.id].min, 0), nl = L2.reduce((s, w) => s + by[w.id].lates.length, 0), th = L2.reduce((s, w) => s + by[w.id].fg.length, 0);
+      $("#mStat").innerHTML = "<div><b>".concat(fmtH(tot) || "0h00", '</b><span>t\u1ED5ng gi\u1EDD c\u1EA3 x\u01B0\u1EDFng</span></div><div><b class="').concat(nl ? "miss" : "", '">').concat(nl, '</b><span>l\u01B0\u1EE3t \u0111i mu\u1ED9n</span></div><div><b class="').concat(th ? "miss" : "", '">').concat(th, "</b><span>l\u1ED7i qu\xEAn ch\u1EA5m / thi\u1EBFu ca</span></div>");
+      $("#mList").innerHTML = L2.map((w) => {
+        const r = by[w.id];
+        const lt2 = (x, k) => {
+          const e = r.lates.find((z) => z.ngay === x.ngay && z.k === k);
+          return e ? "Mu\u1ED9n ".concat(k === "s1" ? "s\xE1ng" : "chi\u1EC1u", " ").concat(e.m, "p (l\u1EA7n ").concat(e.n, ": ").concat(money(e.phat), ")") : "";
+        };
+        const fq = (x) => r.fg.filter((z) => z.ngay === x.ngay).map((e) => "".concat(loiTxt(e), " (l\u1EA7n ").concat(e.n, ": ").concat(fTxt(e.phat), ")")).concat(r.pp.over.filter((o) => o.ngay === x.ngay && o.phat).map((o) => "Ngh\u1EC9 ph\xE9p v\u01B0\u1EE3t 3 ca: tr\u1EEB 40.000\u0111")).concat(outTxt(x) ? [outTxt(x)] : []);
+        return '<details><summary><span class="who">'.concat(av(w, "face"), "<span>").concat(esc(w.ten), '<br><small class="note">').concat(LOAI[loai(w)][0], "</small></span></span><span><b>").concat(fmtH(r.min) || "0h00", "</b> l\xE0m vi\u1EC7c</span>").concat(!isP(w) ? '<span class="'.concat(r.cc.c, '"><b>').concat(esc(r.cc.t), "</b></span>") : "").concat(r.lates.length ? '<span class="miss">'.concat(r.lates.length, " l\u1EA7n mu\u1ED9n \xB7 ").concat(r.phat ? "tr\u1EEB " + r.phat.toLocaleString("vi-VN") + "\u0111" : "nh\u1EAFc nh\u1EDF", "</span>") : "").concat(r.ng ? '<span class="'.concat(r.ng > 3 ? "miss" : "", '">Ra ngo\xE0i ').concat(r.ng, " l\u1EA7n</span>") : "").concat(r.sp.B ? '<span class="miss">Thi\u1EBFu '.concat(r.sp.B, " bu\u1ED5i so v\u1EDBi 7 ca \xB7 ").concat(spTxt(r.sp), "</span>") : "").concat(r.pcs ? '<span class="'.concat(r.pcs.warn ? "miss" : "", '">Ngh\u1EC9 ').concat(nd(r.pcs.tot), "/2 ng\xE0y").concat(r.pcs.warn ? " \xB7 Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng" : "", "</span>") : "").concat(loai(w) === "pt" && r.pp.n ? '<span class="'.concat(r.pp.n > 3 ? "miss" : "", '">Ph\xE9p ').concat(r.pp.n, "/3 ca").concat(r.pp.phat ? " \xB7 tr\u1EEB " + r.pp.phat.toLocaleString("vi-VN") + "\u0111" : "").concat(r.pp.xx ? " \xB7 Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng" : "", "</span>") : "").concat(r.fg.length ? '<span class="miss">'.concat(r.fg.length, " l\u1ED7i qu\xEAn ch\u1EA5m/thi\u1EBFu ca \xB7 ").concat([r.fgP ? "tr\u1EEB " + r.fgP.toLocaleString("vi-VN") + "\u0111" : "", r.fgH ? r.fgH + " ng\xE0y tr\u1EEB \xBD l\u01B0\u01A1ng" : ""].filter(Boolean).join(" + ") || "nh\u1EAFc nh\u1EDF", "</span>") : "", '</summary>\n      <div class="scroll"><table class="stack"><thead><tr><th>Ng\xE0y</th><th>V\xE0o s\xE1ng</th><th>Ra tr\u01B0a</th><th>V\xE0o chi\u1EC1u</th><th>Ra t\u1ED1i</th><th>Gi\u1EDD l\xE0m</th><th>L\u1ED7i</th></tr></thead><tbody>').concat(r.days.map((x) => {
+          const l = [lt2(x, "s1"), lt2(x, "s3")].concat(fq(x)).filter(Boolean).join("; ");
+          const qk = r.fg.filter((z) => z.ngay === x.ngay && z.t === "quen").map((z) => z.k);
+          return "<tr><td>".concat(esc(x.ngay.slice(8)), "/").concat(esc(x.ngay.slice(5, 7)), "</td>").concat(SL.map((s) => "<td>".concat(qk.includes(s[0]) ? '<span class="miss">Qu\xEAn</span>' : esc(x[s[0]] || ""), "</td>")).join(""), "<td><b>").concat(fmtH(dayM(x)), '</b></td><td class="miss">').concat(esc(l), "</td></tr>");
+        }).join("") || '<tr><td colspan="7">Kh\xF4ng c\xF3 ng\xE0y n\xE0o.</td></tr>', "</tbody></table></div></details>");
+      }).join("") || '<p class="note">Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u.</p>';
+    } catch (e) {
+      $("#mList").innerHTML = '<p class="miss">Kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c. Ki\u1EC3m tra m\u1EA1ng r\u1ED3i th\u1EED l\u1EA1i.</p>';
+    }
+  }
+  $("#aLoad").onclick = loadMonth;
+  $("#aMonth").onchange = loadMonth;
+  const dec = (m) => String(Math.round(m / 60 * 100) / 100).replace(".", ",");
+  $("#aCopy1").onclick = () => {
+    if (!month) return toast2("B\u1EA5m Xem b\u1EA3ng c\xF4ng tr\u01B0\u1EDBc");
+    copy3(["Th\xE1ng " + month.m + "	Lo\u1EA1i	T\u1ED5ng gi\u1EDD	T\u1ED5ng gi\u1EDD (s\u1ED1)	L\u1EA7n ra ngo\xE0i	L\u1EA7n \u0111i mu\u1ED9n	Ph\u1EA1t \u0111i mu\u1ED9n	L\u1ED7i qu\xEAn ch\u1EA5m/thi\u1EBFu ca	Ph\u1EA1t qu\xEAn ch\u1EA5m/thi\u1EBFu ca	S\u1ED1 ng\xE0y tr\u1EEB \xBD l\u01B0\u01A1ng	Ca ph\xE9p (Partime)	Ph\u1EA1t ph\xE9p v\u01B0\u1EE3t 3 ca	Bu\u1ED5i thi\u1EBFu 7 ca (Partime)	Ph\u1EA1t thi\u1EBFu 7 ca	Ng\xE0y ngh\u1EC9 quy \u0111\u1ED5i (Partime c\u1ED1 \u0111\u1ECBnh)	Xem x\xE9t l\u1EA1i l\u01B0\u01A1ng	Chuy\xEAn c\u1EA7n	Ghi ch\xFA chuy\xEAn c\u1EA7n"].concat(month.L.map((w) => {
+      const r = month.by[w.id];
+      return [w.ten, LOAI[loai(w)][0], fmtH(r.min) || "0h00", dec(r.min), r.ng, r.lates.length, r.phat, r.fg.length, r.fgP, r.fgH, loai(w) === "pt" ? r.pp.n : "", r.pp.phat || "", r.sp.B || "", r.sp.phat || "", r.pcs ? nd(r.pcs.tot) : "", r.xxl ? "C\xF3" : "", r.cc.t, r.cc.why].join("	");
+    })).join("\n"));
+  };
+  $("#aCopy2").onclick = () => {
+    if (!month) return toast2("B\u1EA5m Xem b\u1EA3ng c\xF4ng tr\u01B0\u1EDBc");
+    const out = ["Ng\xE0y	C\xF4ng nh\xE2n	V\xE0o s\xE1ng	Ra tr\u01B0a	V\xE0o chi\u1EC1u	Ra t\u1ED1i	Gi\u1EDD l\xE0m	Gi\u1EDD (s\u1ED1)	\u0110i mu\u1ED9n (ph\xFAt)	Ph\u1EA1t \u0111i mu\u1ED9n	Qu\xEAn ch\u1EA5m / thi\u1EBFu ca	Ph\u1EA1t"];
+    month.L.forEach((w) => {
+      const r = month.by[w.id];
+      r.days.forEach((x) => {
+        const ls = r.lates.filter((z) => z.ngay === x.ngay);
+        out.push([x.ngay, w.ten, x.s1 || "", x.s2 || "", x.s3 || "", x.s4 || "", fmtH(dayM(x)), dec(dayM(x)), ls.reduce((s, z) => s + z.m, 0) || "", ls.reduce((s, z) => s + z.phat, 0) || "", r.fg.filter((z) => z.ngay === x.ngay).map(loiTxt).join(", "), r.fg.filter((z) => z.ngay === x.ngay).map((z) => fTxt(z.phat)).join(", ")].join("	"));
+      });
+    });
+    copy3(out.join("\n"));
+  };
+  $("#nAdd").onclick = () => {
+    if (adding || !db) return;
+    const t = $("#nTen").value.trim();
+    if (!t) return $("#nTen").focus();
+    if (nv.some((w) => String(w.ten).trim().toLowerCase() === t.toLowerCase())) return toast2('\u0110\xE3 c\xF3 "' + t + '" trong danh s\xE1ch r\u1ED3i');
+    adding = true;
+    $("#nAdd").disabled = true;
+    const id = "n" + Date.now().toString(36), lo = $("#nLoai").value, tt = nv.reduce((m, w) => Math.max(m, w.tt || 0), 0) + 1;
+    db.doc("nv/" + id).set({ ten: t, tt, an: false, anh: "", loai: lo, gv: LOAI[lo][1], bd: today }).then(() => {
+      toast2("\u0110\xE3 th\xEAm " + t);
+      $("#nTen").value = "";
+    }).catch(() => toast2("Th\xEAm kh\xF4ng \u0111\u01B0\u1EE3c")).finally(() => {
+      setTimeout(() => {
+        adding = false;
+        $("#nAdd").disabled = false;
+      }, 800);
+    });
+  };
+  $("#nTen").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("#nAdd").click();
+    }
+  });
+  $("#nList").addEventListener("change", async (e) => {
+    const row = e.target.closest(".nvrow");
+    if (!row) return;
+    const id = row.dataset.id;
+    if (e.target.type === "file") {
+      const f2 = e.target.files[0];
+      if (!f2) return;
+      try {
+        const u = await shrink2(f2);
+        upd2(id, { anh: u });
+        renderK2();
+        row.querySelector("label").firstElementChild.outerHTML = av(Object.assign({}, nv.find((x) => x.id === id), { anh: u }), "face");
+      } catch (x) {
+        toast2("\u1EA2nh kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c");
+      }
+      return;
+    }
+    const f = e.target.dataset.f;
+    if (f === "ten" && e.target.value.trim()) upd2(id, { ten: e.target.value.trim() });
+    if (f === "tt") upd2(id, { tt: Number(e.target.value) || 0 });
+    if (f === "gv" && e.target.value) upd2(id, { gv: e.target.value });
+    if (f === "cam") upd2(id, { cam: e.target.value });
+    if (f === "loai") {
+      const v = e.target.value;
+      upd2(id, { loai: v, gv: LOAI[v][1] });
+      e.target.blur();
+      setTimeout(renderNv2, 0);
+    }
+  });
+  $("#nList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-a=an]");
+    if (!b) return;
+    const id = b.closest(".nvrow").dataset.id, w = nv.find((x) => x.id === id);
+    upd2(id, { an: !w.an });
+    setTimeout(renderNv2, 0);
+  });
+  $("#nList").addEventListener("focusout", () => setTimeout(renderNv2, 80));
+  $("#cSave").onclick = () => {
+    const p = $("#cPin").value.trim();
+    if (!/^\d{4}$/.test(p)) return toast2("M\xE3 PIN ph\u1EA3i \u0111\u1EE7 4 s\u1ED1");
+    saveCfg2({ pin: p }, "\u0110\xE3 \u0111\u1ED5i m\xE3 PIN");
+    $("#cPin").value = "";
+  };
+  $("#vList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-vt]");
+    if (!b) return;
+    const k = b.dataset.vt, v = $("#v_" + k).value.trim() || LOI_DEF[k];
+    ensureAC2();
+    const old = cfg.giong;
+    cfg.giong = true;
+    say2(v.replace(/\{phut\}/g, "14").replace(/\{ca\}/g, "ra tr\u01B0a").replace(/\{ten\}/g, "Trung"));
+    cfg.giong = old;
+  });
+  $("#vSave").onclick = () => {
+    const lo = {};
+    Object.keys(LOI_DEF).forEach((k) => {
+      const v = $("#v_" + k).value.trim();
+      if (v) lo[k] = v;
+    });
+    saveCfg2({ loi: lo, giong: $("#vOn").checked }, "\u0110\xE3 l\u01B0u gi\u1ECDng \u0111\u1ECDc");
+  };
+  $("#vReset").onclick = () => {
+    Object.keys(LOI_DEF).forEach((k) => $("#v_" + k).value = "");
+    toast2("B\u1EA5m L\u01B0u gi\u1ECDng \u0111\u1ECDc \u0111\u1EC3 \xE1p d\u1EE5ng");
+  };
+  $("#cAnhSave").onclick = () => saveCfg2({ anhMode: $("#cAnh").value, anhDays: Number($("#cDays").value) }, "\u0110\xE3 l\u01B0u c\xE0i \u0111\u1EB7t \u1EA3nh");
+  $("#cPhatSave").onclick = () => {
+    const a = $("#cPhat").value.split(/[,;\s]+/).filter(Boolean).map((v) => Number(v.replace(/\./g, "")));
+    if (!a.length || a.some((v) => !(v >= 0))) return toast2("Nh\u1EADp d\u1EA1ng 0,20000,40000");
+    saveCfg2({ phat: a }, "\u0110\xE3 l\u01B0u m\u1EE9c ph\u1EA1t");
+  };
+  const D = (s) => {
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const addD = (s, n) => {
+    const x = D(s);
+    x.setDate(x.getDate() + n);
+    return ymd(x);
+  };
+  const wkStart = (s) => {
+    const x = D(s);
+    x.setDate(x.getDate() - (x.getDay() + 6) % 7);
+    return ymd(x);
+  };
+  const TH = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+  const dLbl = (s) => {
+    const x = D(s);
+    return TH[x.getDay()] + " " + p2(x.getDate()) + "/" + p2(x.getMonth() + 1);
+  };
+  const LY = ["Vi\u1EC7c gia \u0111\xECnh", "\u1ED0m, \u0111i kh\xE1m", "Vi\u1EC7c ri\xEAng", "Kh\xE1c"];
+  let START = "2026-12-18";
+  let lowAsk = false, lMode = "lich", lw = null, lForce = false, lWk = "", dr = {}, selP = /* @__PURE__ */ new Set(), selLy = "", canPost = true;
+  const caN = (v) => v ? (v.s ? 1 : 0) + (v.c ? 1 : 0) : 0;
+  const caTxt = (v) => {
+    if (!v) return "";
+    const a = [];
+    if (v.s) a.push("S\xE1ng");
+    if (v.c) a.push("Chi\u1EC1u");
+    return a.join(" + ");
+  };
+  const pill = (t) => t === "duyet" ? '<span class="pill ok">\u0110\xE3 duy\u1EC7t</span>' : t === "tuchoi" ? '<span class="pill no">Kh\xF4ng duy\u1EC7t</span>' : '<span class="pill cho">Ch\u1EDD duy\u1EC7t</span>';
+  const phepDays = (id, mm) => Object.values(phep).filter((p) => p.nv === id && p.tt === "duyet" && String(p.ngay).slice(0, 7) === mm).reduce((a, p) => a + (p.ca ? 0.5 : 1), 0);
+  const monDocs = (id) => Object.values(mon[id] || {});
+  const wmap = (id) => Object.assign({}, wkd[id] || {}, mon[id] || {});
+  $("#lBody").addEventListener("click", async (e) => {
+    if (!lw) return;
+    if (!lForce) autoClose2(12e4);
+    const t = e.target.closest("button");
+    if (!t || t.disabled) return;
+    const w = lw;
+    if (t.dataset.pd) {
+      const d = t.dataset.pd;
+      selP.has(d) ? selP.delete(d) : selP.add(d);
+      renderLich2();
+      return;
+    }
+    if (t.dataset.all) {
+      const d = t.dataset.all, both = selC.has(d + "|s") && selC.has(d + "|c");
+      ["s", "c"].forEach((ca) => both ? selC.delete(d + "|" + ca) : selC.add(d + "|" + ca));
+      renderLich2();
+      return;
+    }
+    if (t.id === "lLowNo") {
+      lowAsk = false;
+      renderLich2();
+      return;
+    }
+    if (t.dataset.sel) {
+      const k = t.dataset.sel;
+      selC.has(k) ? selC.delete(k) : selC.add(k);
+      renderLich2();
+      return;
+    }
+    if (t.dataset.ly) {
+      selLy = t.dataset.ly;
+      renderLich2();
+      return;
+    }
+    if (t.dataset.lm) {
+      lMode = t.dataset.lm;
+      renderLich2();
+      return;
+    }
+    if (t.dataset.pm) {
+      pm = t.dataset.pm;
+      lowAsk = false;
+      selC = /* @__PURE__ */ new Set();
+      loadDraft2();
+      renderLich2();
+      return;
+    }
+    if (t.dataset.wk) {
+      lWk = t.dataset.wk;
+      pm = "";
+      lowAsk = false;
+      selC = /* @__PURE__ */ new Set();
+      loadDraft2();
+      renderLich2();
+      return;
+    }
+    if (t.dataset.ca) {
+      const v = dr[t.dataset.d], ca = t.dataset.ca;
+      v[ca] = !v[ca];
+      lowAsk = false;
+      renderLich2();
+      return;
+    }
+    if (t.dataset.cancel) {
+      try {
+        await db.doc("phep/" + t.dataset.cancel).delete();
+        toast2("\u0110\xE3 hu\u1EF7 \u0111\u01A1n");
+      } catch (x) {
+        toast2("Hu\u1EF7 kh\xF4ng \u0111\u01B0\u1EE3c");
+      }
+      return;
+    }
+    if (t.dataset.del) {
+      try {
+        await db.doc(t.dataset.del).delete();
+        toast2("\u0110\xE3 hu\u1EF7");
+      } catch (x) {
+        toast2("Hu\u1EF7 kh\xF4ng \u0111\u01B0\u1EE3c");
+      }
+      return;
+    }
+    if (t.id === "lSendP") {
+      if (!canPost || !selP.size) return;
+      canPost = false;
+      t.disabled = true;
+      const days = [...selP].filter((d) => d >= addD(today, 3)).sort();
+      try {
+        for (const d of days) await db.doc("phep/" + d + "_" + w.id).set({ ngay: d, nv: w.id, ly: selLy || "", tt: "cho", tao: Date.now() });
+        selP = /* @__PURE__ */ new Set();
+        say2("\u0110\xE3 g\u1EEDi \u0111\u01A1n xin ngh\u1EC9 " + days.length + " ng\xE0y. Ch\u1EDD qu\u1EA3n l\xFD duy\u1EC7t.");
+        toast2("\u0110\xE3 g\u1EEDi \u0111\u01A1n, ch\u1EDD duy\u1EC7t");
+      } catch (x) {
+        toast2("G\u1EEDi kh\xF4ng \u0111\u01B0\u1EE3c, th\u1EED l\u1EA1i");
+        beep2(false);
+      }
+      canPost = true;
+      renderLich2();
+      return;
+    }
+    if (t.id === "lSendC") {
+      if (!canPost || !selC.size) return;
+      canPost = false;
+      t.disabled = true;
+      const ks = [...selC].sort(), isN = pm === "nghi";
+      if (isN && loai(w) !== "pt" && ks.some((k) => k.split("|")[0] < addD(today, 3))) {
+        canPost = true;
+        return toast2("Ph\u1EA3i xin tr\u01B0\u1EDBc \xEDt nh\u1EA5t 3 ng\xE0y");
+      }
+      try {
+        for (const k of ks) {
+          const [d, ca] = k.split("|");
+          if (isN) await db.doc("phep/" + d + "_" + w.id + "_" + ca).set({ ngay: d, nv: w.id, ca, ly: selLy || "", tt: "cho", tao: Date.now() });
+          else await db.doc("bu/" + d + "_" + ca + "_" + w.id).set({ ngay: d, nv: w.id, ca, tt: "cho", tao: Date.now() });
+        }
+        selC = /* @__PURE__ */ new Set();
+        say2((isN ? "\u0110\xE3 g\u1EEDi \u0111\u01A1n ngh\u1EC9 " : "\u0110\xE3 g\u1EEDi \u0111\u0103ng k\xFD l\xE0m b\xF9 ") + ks.length + " ca. Ch\u1EDD qu\u1EA3n l\xFD duy\u1EC7t.");
+        toast2("\u0110\xE3 g\u1EEDi, ch\u1EDD duy\u1EC7t");
+      } catch (x) {
+        toast2("G\u1EEDi kh\xF4ng \u0111\u01B0\u1EE3c, th\u1EED l\u1EA1i");
+        beep2(false);
+      }
+      canPost = true;
+      renderLich2();
+      return;
+    }
+    if (t.id === "lSendL" || t.id === "lLowYes") {
+      if (!canPost) return;
+      const days = Object.keys(dr), n = days.reduce((s, d2) => s + caN(dr[d2]), 0);
+      const hasLv = days.some((d2) => ["s", "c"].some((ca) => phep[d2 + "_" + w.id + "_" + ca] && phep[d2 + "_" + w.id + "_" + ca].tt !== "tuchoi"));
+      if (t.id === "lSendL" && n < 7 && !hasLv && !lForce) {
+        lowAsk = true;
+        renderLich2();
+        say2("B\u1EA1n m\u1EDBi \u0111\u0103ng k\xFD " + n + " ca, ch\u01B0a \u0111\u1EE7 7 ca. Ph\u1EA3i l\xE0m b\xF9 " + (7 - n) + " ca trong tu\u1EA7n.");
+        return;
+      }
+      lowAsk = false;
+      canPost = false;
+      t.disabled = true;
+      const d = {};
+      days.forEach((k) => {
+        if (caN(dr[k])) d[k] = { s: !!dr[k].s, c: !!dr[k].c };
+      });
+      try {
+        if (pm === "doi" && !lForce) {
+          await db.doc("doi/" + lWk + "_" + w.id).set({ tuan: lWk, nv: w.id, d, tt: "cho", tao: Date.now() });
+          say2("\u0110\xE3 g\u1EEDi \u0111\u01A1n \u0111\u1ED5i l\u1ECBch. Ch\u1EDD qu\u1EA3n l\xFD duy\u1EC7t.");
+          toast2("\u0110\xE3 g\u1EEDi \u0111\u01A1n \u0111\u1ED5i l\u1ECBch");
+        } else {
+          await db.doc("lich/" + lWk + "_" + w.id).set({ tuan: lWk, nv: w.id, d, gui: Date.now() });
+          say2("\u0110\xE3 l\u01B0u l\u1ECBch " + n + " ca.");
+          toast2("\u0110\xE3 l\u01B0u l\u1ECBch " + n + " ca");
+        }
+      } catch (x) {
+        toast2("L\u01B0u kh\xF4ng \u0111\u01B0\u1EE3c, th\u1EED l\u1EA1i");
+        beep2(false);
+      }
+      canPost = true;
+      renderLich2();
+      return;
+    }
+  });
+  $("#lClose").onclick = () => {
+    const f = lForce;
+    closeOv2();
+    lw = null;
+    if (f) renderLA2();
+  };
+  $("#pCong").onclick = () => {
+    if (cur) openLich2(cur.id, false, "cong");
+  };
+  $("#t-lich").addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b || !db) return;
+    if (b.dataset.pa) {
+      const col = b.dataset.col, id = b.dataset.id, v = b.dataset.pa;
+      try {
+        if (col === "doi" && v === "duyet") {
+          const z = doi[id];
+          await db.doc("lich/" + z.tuan + "_" + z.nv).set({ tuan: z.tuan, nv: z.nv, d: z.d || {}, gui: Date.now() });
+        }
+        await db.doc(col + "/" + id).update({ tt: v });
+        toast2(v === "duyet" ? "\u0110\xE3 duy\u1EC7t" : v === "tuchoi" ? "\u0110\xE3 kh\xF4ng duy\u1EC7t" : "\u0110\xE3 chuy\u1EC3n v\u1EC1 ch\u1EDD duy\u1EC7t");
+      } catch (x) {
+        toast2("Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c");
+      }
+    }
+    if (b.dataset.xk) {
+      const ca = b.dataset.ca;
+      try {
+        await db.doc("xet/" + b.dataset.d + "_" + b.dataset.id + (ca ? "_" + ca : "")).set(Object.assign({ ngay: b.dataset.d, nv: b.dataset.id, kq: b.dataset.xk }, ca ? { ca } : {}));
+        toast2("\u0110\xE3 l\u01B0u");
+      } catch (x) {
+        toast2("Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c");
+      }
+    }
+    if (b.dataset.pl) openLich2(b.dataset.pl, true);
+  });
+  document.querySelector(".tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]");
+    if (!b) return;
+    for (const x of document.querySelectorAll(".tabs [data-t]")) {
+      const on = x === b;
+      x.setAttribute("aria-selected", on);
+      $("#t-" + x.dataset.t).hidden = !on;
+    }
+    if (b.dataset.t === "nv") renderNv2();
+    if (b.dataset.t === "cd") renderVoice2();
+    if (b.dataset.t === "lich") renderLA2();
+    if (b.dataset.t === "ngay") renderDay2();
+    if (b.dataset.t === "don") renderG2();
+    if (b.dataset.t === "cd") renderSCh2();
+  });
+  $("#pad").innerHTML = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "\u232B"].map((k) => k ? '<button data-p="'.concat(k, '" aria-label="').concat(k === "\u232B" ? "Xo\xE1" : k, '">').concat(k, "</button>") : "<span></span>").join("");
+  $("#pad").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-p]");
+    if (!b) return;
+    const k = b.dataset.p;
+    $("#pinErr").textContent = "";
+    if (k === "\u232B") pinBuf = pinBuf.slice(0, -1);
+    else if (pinBuf.length < 4) pinBuf += k;
+    pinDots2();
+    if (pinBuf.length === 4) {
+      const p = pinBuf;
+      pinBuf = "";
+      $("#pinErr").textContent = "\u0110ang ki\u1EC3m tra\u2026";
+      CC.login(p).then(() => {
+        $("#pinErr").textContent = "";
+        admOk = true;
+        $("#pin").hidden = true;
+        renderA2();
+        renderKioskBox2();
+      }).catch((e2) => {
+        $("#pinErr").textContent = e2 && e2.message || "Sai m\xE3, th\u1EED l\u1EA1i";
+        beep2(false);
+      });
+      setTimeout(pinDots2, 250);
+    }
+  });
+  async function cleanPhotos() {
+    if (cleaned || !db) return;
+    cleaned = true;
+    try {
+      const sn = await db.collection("anh").where("ngay", "<", addD(today, -(cfg.anhDays || 60))).get();
+      for (const d of sn.docs.slice(0, 40)) {
+        await db.doc("anh/" + d.id).delete();
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    } catch (x) {
+    }
+  }
+  const donD = {};
+  const CH_DEF = [{ id: "sis", ten: "\u0110\u01A1n s\u1EC9 s\xE1ng", gio: "", ca: "s" }, { id: "tt1", ten: "TikTok", gio: "10:45", ca: "s" }, { id: "sp1", ten: "Shopee trong ng\xE0y", gio: "11:00", ca: "s" }, { id: "sic", ten: "\u0110\u01A1n s\u1EC9 chi\u1EC1u", gio: "", ca: "c" }, { id: "sp2", ten: "Shopee trong ng\xE0y", gio: "14:45", ca: "c" }, { id: "ghn", ten: "Giao h\xE0ng nhanh", gio: "15:30", ca: "c" }, { id: "tt2", ten: "TikTok", gio: "15:45", ca: "c" }, { id: "spq", ten: "Shopee QC", gio: "19:00", ca: "c" }, { id: "sps", ten: "Shopee tr\xEAn s\xE0n", gio: "19:00", ca: "c" }];
+  const SPD = [["16", "16"], ["18", "18"], ["21", "21"], ["keo", "K\u1EB9o"]];
+  const CA_T = { s: "Ca s\xE1ng", c: "Ca chi\u1EC1u \u2013 t\u1ED1i" };
+  const chList = () => Array.isArray(cfgRaw.chuyen) && cfgRaw.chuyen.length ? cfgRaw.chuyen : CH_DEF;
+  const ptDoc = (d) => donD[d + "_pt"] || {};
+  const nvName = (id) => {
+    const w = nv.find((x) => x.id === id);
+    return w ? w.ten : "";
+  };
+  const arr = (v) => Array.isArray(v) ? v.filter(Boolean) : v ? [v] : [];
+  const names = (v) => arr(v).map(nvName).filter(Boolean).join(", ");
+  const isSi = (c) => !c.gio;
+  const canDon = () => {
+    try {
+      return CC.role().kiosk || CC.role().admin;
+    } catch (e) {
+      return false;
+    }
+  };
+  let dnCur = null, dnSel = {}, dnWho = [], pkMode = null, pkSel = [];
+  $("#kDon").onclick = () => {
+    ensureAC2();
+    openDon2();
+  };
+  $("#kNext").onclick = () => {
+    ensureAC2();
+    openDon2();
+  };
+  $("#dnBack").onclick = closeOv2;
+  $("#dnBody").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    autoClose2(18e4);
+    if (b.dataset.xong) openRep2(b.dataset.xong);
+    else if (b.dataset.sua) openRep2(b.dataset.sua);
+    else if (b.dataset.pt || b.dataset.nx) {
+      const pt = ptDoc(today);
+      if (b.dataset.pt) {
+        const ca = b.dataset.pt;
+        pkMode = ca;
+        pkSel = arr(pt[ca]).slice();
+        $("#dnPickT").textContent = "Ai ph\u1EE5 tr\xE1ch g\xF3i " + CA_T[ca].toLowerCase() + "?";
+        drawPick2(active2());
+      } else {
+        const c = dayCh2(today).find((x) => x.id === b.dataset.nx);
+        if (!c) return;
+        pkMode = "x_" + c.id;
+        pkSel = arr(pt[pkMode]).slice();
+        $("#dnPickT").textContent = "Ai \u0111ang l\xE0m " + c.ten.toLowerCase() + "?";
+        drawPick2(whoPool2(c.ca));
+      }
+      show2("#dnPick");
+      autoClose2(12e4);
+    }
+  });
+  $("#dnPickL").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-w]");
+    if (!b) return;
+    autoClose2(12e4);
+    const id = b.dataset.w, i = pkSel.indexOf(id);
+    if (i >= 0) pkSel.splice(i, 1);
+    else pkSel.push(id);
+    b.setAttribute("aria-pressed", i < 0);
+  });
+  $("#dnPickOk").onclick = () => {
+    if (!db || !pkMode) return;
+    const id = today + "_pt", d = Object.assign({ ngay: today, pt: true }, ptDoc(today));
+    d[pkMode] = pkSel.slice();
+    donD[id] = d;
+    db.doc("don/" + id).set(d).catch(() => toast2("Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c"));
+    openDon2();
+  };
+  $("#dnPickX").onclick = openDon2;
+  $("#dn2Du").onclick = () => saveRep2(true);
+  $("#dn2Thieu").onclick = () => {
+    $("#dn2A").hidden = true;
+    $("#dn2B").hidden = false;
+    $("#dn2B").style.display = "flex";
+    drawSp2();
+  };
+  $("#dn2Sp").addEventListener("click", (e) => {
+    autoClose2(12e4);
+    const q = e.target.closest("[data-q]"), t = e.target.closest("[data-sp]");
+    if (!t) return;
+    const k = t.dataset.sp;
+    if (q) {
+      dnSel[k] = Math.max(0, (dnSel[k] || 0) + Number(q.dataset.q));
+      if (!dnSel[k]) delete dnSel[k];
+    } else if (!dnSel[k]) dnSel[k] = 1;
+    drawSp2();
+  });
+  $("#dn2Luu").onclick = () => saveRep2(false);
+  $("#dn2X").onclick = openDon2;
+  $("#dn2WL").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-wh]");
+    if (!b) return;
+    autoClose2(12e4);
+    const id = b.dataset.wh, i = dnWho.indexOf(id);
+    if (i >= 0) dnWho.splice(i, 1);
+    else dnWho.push(id);
+    b.setAttribute("aria-pressed", i < 0);
+    $("#dn2WErr").textContent = "";
+  });
+  $("#dn2WOk").onclick = () => {
+    if (!dnWho.length) {
+      $("#dn2WErr").textContent = "Ch\u1ECDn \xEDt nh\u1EA5t 1 ng\u01B0\u1EDDi";
+      return;
+    }
+    $("#dn2W").hidden = true;
+    $("#dn2W").style.display = "none";
+    $("#dn2A").hidden = false;
+  };
+  setInterval(() => {
+    if (!$("#don").hidden) {
+      for (const el of document.querySelectorAll("#dnBody .dc[data-c]")) {
+        const c = dayCh2(today).find((x) => x.id === el.dataset.c);
+        if (!c || c.r) continue;
+        const s = left2(c);
+        if (s == null) continue;
+        el.className = "dc " + cls2(s);
+        const n = el.querySelector(".dcd");
+        if (n) n.textContent = s < 0 ? "QU\xC1 GI\u1EDC " + fmtL2(s) : "c\xF2n " + fmtL2(s);
+      }
+    }
+  }, 1e3);
+  setInterval(() => {
+    kNext2();
+    let k = false;
+    try {
+      k = CC.role().kiosk;
+    } catch (e) {
+    }
+    if (!k || cfgRaw.donTieng === false) return;
+    const busy = ["#pick", "#done", "#cam", "#ask", "#dn2"].some((x) => !$(x).hidden);
+    if (busy) return;
+    dayCh2(today).forEach((c) => {
+      if (c.r) return;
+      const s = left2(c);
+      if (s == null || s > 900 || s <= 0) return;
+      const key = "cc2_don_" + today + "_" + c.id;
+      try {
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, "1");
+      } catch (e) {
+      }
+      const t = L("don15", { phut: Math.ceil(s / 60), ten: c.ten });
+      try {
+        if (!viVoice) pickVoice2();
+        if (viVoice) {
+          const u = new SpeechSynthesisUtterance(t);
+          u.voice = viVoice;
+          u.lang = viVoice.lang;
+          u.rate = 0.9;
+          speechSynthesis.speak(u);
+        } else sayNet(t);
+      } catch (e) {
+      }
+    });
+  }, 1e4);
+  $("#gDay").onchange = renderG2;
+  $("#gToday").onclick = () => {
+    $("#gDay").value = today;
+    renderG2();
+  };
+  $("#gRows").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-gx]");
+    if (!b || !db) return;
+    if (!confirm("Xo\xE1 b\xE1o c\xE1o n\xE0y \u0111\u1EC3 nh\xE2n vi\xEAn b\xE1o l\u1EA1i?")) return;
+    const id = b.dataset.gx;
+    delete donD[id];
+    db.doc("don/" + id).delete().then(() => {
+      toast2("\u0110\xE3 xo\xE1");
+      renderG2();
+    }).catch(() => toast2("Kh\xF4ng xo\xE1 \u0111\u01B0\u1EE3c"));
+  });
+  let sCh = null;
+  $("#sCh").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset.si == null) return;
+    sCh[+t.dataset.si][t.dataset.f] = t.value;
+  });
+  $("#sCh").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.si == null) return;
+    sCh[+t.dataset.si][t.dataset.f] = t.value;
+  });
+  $("#sCh").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sx]");
+    if (!b) return;
+    sCh.splice(+b.dataset.sx, 1);
+    renderSCh2();
+  });
+  $("#sChAdd").onclick = () => {
+    sCh.push({ id: "c" + Date.now().toString(36), ten: "", gio: "", ca: "c" });
+    renderSCh2();
+  };
+  $("#sChDef").onclick = () => {
+    sCh = JSON.parse(JSON.stringify(CH_DEF));
+    renderSCh2();
+    toast2("B\u1EA5m L\u01B0u chuy\u1EBFn \u0111\u1EC3 \xE1p d\u1EE5ng");
+  };
+  $("#sChSave").onclick = () => {
+    const L2 = sCh.filter((c) => c.ten.trim()).map((c) => ({ id: c.id, ten: c.ten.trim(), gio: c.gio || "", ca: c.ca === "s" ? "s" : "c" }));
+    saveCfg2({ chuyen: L2, donTieng: $("#sChTieng").checked }, "\u0110\xE3 l\u01B0u c\xE1c chuy\u1EBFn");
+    sCh = null;
+    setTimeout(() => {
+      renderSCh2();
+      renderDon2();
+    }, 300);
+  };
+  addEventListener("hashchange", () => {
+    if (location.hash !== "#quanly" && !/s=/.test(location.hash)) history.replaceState(null, "", CC.home());
+    route2();
+  });
+  route2();
+  window.ccAdm = (s) => {
+    if ($("#admin").hidden) return;
+    renderKioskBox2();
+    const h = $("#hb");
+    if (!h) return;
+    if (!s.hb) {
+      h.textContent = "iPad ch\u01B0a g\u1EEDi d\u1EEF li\u1EC7u l\u1EA7n n\xE0o.";
+      return;
+    }
+    const d = new Date(s.hb.t), old = Date.now() - s.hb.t > 6e5;
+    h.className = "note" + (old ? " miss" : "");
+    h.textContent = "iPad g\u1EEDi d\u1EEF li\u1EC7u l\u1EA7n cu\u1ED1i l\xFAc " + hm(d) + (ymd(d) === today ? "" : " ng\xE0y " + p2(d.getDate()) + "/" + p2(d.getMonth() + 1)) + (old ? ". iPad \u0111ang m\u1EA5t m\u1EA1ng ho\u1EB7c t\u1EAFt, s\u1ED1 li\u1EC7u c\xF3 th\u1EC3 thi\u1EBFu." : s.hb.q ? ". C\xF2n " + s.hb.q + " m\u1EE5c ch\u1EDD g\u1EEDi." : ".");
+  };
+  setInterval(() => CC.status(), 5e3);
+  $("#kCam").onclick = () => camStart2().then((ok) => {
+    toast2(ok ? "M\xE1y \u1EA3nh ch\u1EA1y t\u1ED1t" : "Ch\u01B0a m\u1EDF \u0111\u01B0\u1EE3c m\xE1y \u1EA3nh");
+    renderKioskBox2();
+    setTimeout(camStop2, 4e3);
+  });
+  $("#kLinkW").onclick = () => copy22(CC.link(false), "\u0110\xE3 ch\xE9p link cho c\xF4ng nh\xE2n");
+  $("#n2").onchange = (e) => saveCfg2({ nut2: e.target.checked }, "\u0110\xE3 l\u01B0u");
+  $("#kSet").onclick = () => CC.setKiosk().then(() => {
+    toast2("\u0110\xE3 \u0111\u1EB7t. App s\u1EBD t\u1EA3i l\u1EA1i.");
+    setTimeout(() => {
+      location.hash = CC.home();
+      location.reload();
+    }, 1200);
+  }).catch((e) => toast2(e && e.message || "Kh\xF4ng \u0111\u1EB7t \u0111\u01B0\u1EE3c"));
+  $("#kOff").onclick = () => CC.unKiosk().then(() => {
+    toast2("\u0110\xE3 b\u1ECF. App s\u1EBD t\u1EA3i l\u1EA1i.");
+    setTimeout(() => {
+      location.hash = CC.home();
+      location.reload();
+    }, 1200);
+  }).catch((e) => toast2(e && e.message || "Kh\xF4ng b\u1ECF \u0111\u01B0\u1EE3c"));
+  (window.claude ? claude.use("user") : Promise.resolve(null)).then(async (u) => {
+    if (!u) return;
+    let ce = null;
+    try {
+      ce = await u.canEdit();
+    } catch (x) {
+    }
+    if (ce === false) applyView2();
+  }).catch(() => {
+  });
+  const lt = setTimeout(() => {
+    if (!db) $("#grid").innerHTML = '<p class="empty">L\u1EA7n \u0111\u1EA7u m\u1EDF app c\u1EA7n c\xF3 wifi. App \u0111ang t\u1EF1 th\u1EED l\u1EA1i\u2026</p>';
+  }, 1e4);
+  (window.claude ? claude.use("db") : Promise.resolve(null)).then((d) => {
+    clearTimeout(lt);
+    if (!d) {
+      $("#grid").innerHTML = '<p class="empty">Kh\xF4ng k\u1EBFt n\u1ED1i \u0111\u01B0\u1EE3c d\u1EEF li\u1EC7u.</p>';
+      return;
+    }
+    db = d;
+    db.collection("nv").onSnapshot((sn) => {
+      nv = sn.docs.map((x) => Object.assign({ id: x.id }, x.data()));
+      renderK2();
+      renderDay2();
+      renderNv2();
+    }, () => {
+    });
+    db.doc("cfg/main").onSnapshot((s) => {
+      if (!s.exists) return;
+      cfgRaw = Object.assign({}, s.data());
+      if (cfgRaw.pin) cfg.pin = cfgRaw.pin;
+      if (cfgRaw.anhMode) cfg.anhMode = cfgRaw.anhMode;
+      cfg.loi = cfgRaw.loi || {};
+      $("#n2").checked = !!cfgRaw.nut2;
+      setTimeout(preloadTTS, 500);
+      if (cfgRaw.giong === false || cfgRaw.giong === true) cfg.giong = cfgRaw.giong;
+      if (cfgRaw.anhDays) cfg.anhDays = cfgRaw.anhDays;
+      $("#cAnh").value = cfg.anhMode || "all";
+      $("#cDays").value = String(cfg.anhDays || 60);
+      if (Array.isArray(cfgRaw.phat)) cfg.phat = cfgRaw.phat;
+      if (document.activeElement !== $("#cPhat")) $("#cPhat").value = (cfg.phat || [0, 2e4, 4e4]).join(",");
+      renderDon2();
+    });
+    subToday2();
+    setTimeout(preloadTTS, 4e3);
+    setTimeout(() => {
+      if (CC.role().kiosk && (cfg.anhMode || "all") !== "off" && !camS) camStart2().then(() => {
+        if ($("#pick").hidden && $("#done").hidden) camStop2();
+      });
+    }, 1500);
+    const keep = (sn, o) => {
+      for (const k in o) delete o[k];
+      sn.docs.forEach((d2) => o[d2.id] = Object.assign({ id: d2.id }, d2.data()));
+      refreshL2();
+    };
+    db.collection("phep").onSnapshot((sn) => keep(sn, phep));
+    db.collection("xet").onSnapshot((sn) => keep(sn, xet));
+    db.collection("lich").onSnapshot((sn) => keep(sn, lich));
+    db.collection("bu").onSnapshot((sn) => keep(sn, bu));
+    db.collection("doi").onSnapshot((sn) => keep(sn, doi));
+    db.collection("don").onSnapshot((sn) => {
+      for (const k in donD) delete donD[k];
+      sn.docs.forEach((d2) => donD[d2.id] = d2.data());
+      renderDon2();
+    });
+  }).catch(() => {
+    $("#grid").innerHTML = '<p class="empty">Kh\xF4ng k\u1EBFt n\u1ED1i \u0111\u01B0\u1EE3c d\u1EEF li\u1EC7u.</p>';
+  });
+}
+</script>
+</body>
+</html>
